@@ -1,0 +1,23 @@
+/* Desktop-only decorative cursor companion. */
+.cursor-bird {
+  position:fixed;top:0;left:0;z-index:25;
+  width:32px;height:28px;image-rendering:pixelated;
+  pointer-events:none;user-select:none;filter:drop-shadow(0 1px 1px #18201770);
+}
+.cursor-bird[hidden] {display:none}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  .cursor-bird {display:none!important}
+}
+
+.cursor-bird-toggle {
+  display:inline-grid;place-items:center;min-width:36px;min-height:36px;padding:0;
+  background:transparent;color:inherit;border:1px solid currentColor;border-radius:4px;
+  cursor:pointer;vertical-align:middle;
+}
+.cursor-bird-toggle svg{width:20px;height:20px}
+.cursor-bird-toggle[aria-pressed="false"] svg{opacity:.55}
+.cursor-bird-toggle:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.cursor-bird-toggle[hidden]{display:none}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  .cursor-bird-toggle{display:none!important}
+}

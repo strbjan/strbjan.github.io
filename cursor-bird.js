@@ -8,6 +8,19 @@
   canvas.height = 24;
   canvas.hidden = true;
   canvas.setAttribute("aria-hidden", "true");
+  const preference = "jnstbr-cursor-bird";
+  let optedIn=true;
+  try { optedIn=localStorage.getItem(preference)!=="off"; } catch {}
+  const themeSwitch=document.querySelector(".theme-switch");
+  if(!themeSwitch) return;
+  const toggle=document.createElement("button");
+  const isEnglish=document.documentElement.lang.toLowerCase().startsWith("en");
+  toggle.className="cursor-bird-toggle";
+  toggle.type="button";
+  toggle.setAttribute("aria-label",isEnglish ? "Cursor bird" : "Cursor-Vogel");
+  toggle.title=isEnglish ? "Toggle the cursor bird" : "Cursor-Vogel ein- oder ausblenden";
+  toggle.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M5 2h7v1h2v4h1v3h-2v3h-2v1H5v-2H3V7h1V4h1z"/><path fill="#dca064" d="M7 5h5v2h2v2h-2v3H7z"/><path fill="#84b89a" d="M6 3h6v1H6zM4 7h3v4H4z"/><path fill="#d9ed86" d="M5 8h1v2H5z"/><path fill="#303941" d="M11 7h1v1h-1z"/></svg>';
+  themeSwitch.insertAdjacentElement("afterend",toggle);
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   document.body.append(canvas);
@@ -74,7 +87,8 @@
   }
   let raf=0,last=0,moved=0,x=0,y=0,px=0,py=0,heading=1,face=1,visible=false,index=-1;
   const clamp=(n,lo,hi)=>Math.min(Math.max(n,lo),Math.max(lo,hi));
-  const enabled=()=>pointerReady.matches && !motion.matches && !document.hidden;
+  const supported=()=>pointerReady.matches && !motion.matches;
+  const enabled=()=>optedIn && supported() && !document.hidden;
   function hide() {
     visible=false;canvas.hidden=true;last=0;
     cancelAnimationFrame(raf);raf=0;index=-1;
@@ -102,6 +116,22 @@
     canvas.style.transform=`translate3d(${Math.round(x)-16}px,${Math.round(y)-14}px,0) scaleX(${face})`;
     raf=requestAnimationFrame(frame);
   }
+  function syncToggle() {
+    toggle.hidden=!supported();
+    toggle.setAttribute("aria-pressed",String(optedIn));
+    if(!enabled()) hide();
+  }
+  toggle.addEventListener("click",()=>{
+    optedIn=!optedIn;
+    try { localStorage.setItem(preference,optedIn ? "on" : "off"); } catch {}
+    syncToggle();
+  });
+  window.addEventListener("storage",e=>{
+    if(e.key!==preference && e.key!==null) return;
+    try { optedIn=localStorage.getItem(preference)!=="off"; } catch {}
+    syncToggle();
+  });
+  syncToggle();
   window.addEventListener("pointermove",e=>{
     if(e.pointerType!=="mouse" || !enabled()) return;
     if(visible && Math.abs(e.clientX-px)>2) heading=Math.sign(e.clientX-px);
@@ -115,6 +145,6 @@
   document.documentElement.addEventListener("pointerleave",hide);
   window.addEventListener("blur",hide);
   document.addEventListener("visibilitychange",()=>{if(document.hidden) hide();});
-  pointerReady.addEventListener("change",()=>{if(!enabled()) hide();});
-  motion.addEventListener("change",()=>{if(!enabled()) hide();});
+  pointerReady.addEventListener("change",syncToggle);
+  motion.addEventListener("change",syncToggle);
 })();

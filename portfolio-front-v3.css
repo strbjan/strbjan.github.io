@@ -40,14 +40,3 @@
 @media(max-width:760px){.front-grid{grid-template-columns:1fr;gap:28px;padding-block:30px 34px}.front h1{font-size:clamp(3.55rem,13.4vw,6.35rem)}.front-tag{margin-bottom:13px}.front-roles{margin-top:16px}.front-links{margin-top:15px}.front-trace .wrap{letter-spacing:.07em;padding-block:.55rem}.front-trace .wrap span:nth-child(2){display:none}.desk-image{aspect-ratio:2.1}}
 @media(max-width:370px){.front h1{font-size:3.3rem}}
 @media(prefers-reduced-motion:no-preference){.desk-image img{transition:transform .28s ease}.desk-image:hover img{transform:scale(1.035)}}
-
-/* Desktop-only decorative cursor companion. */
-.cursor-bird {
-  position:fixed;top:0;left:0;z-index:25;
-  width:32px;height:28px;image-rendering:pixelated;
-  pointer-events:none;user-select:none;filter:drop-shadow(0 1px 1px #18201770);
-}
-.cursor-bird[hidden] {display:none}
-@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
-  .cursor-bird {display:none!important}
-}
