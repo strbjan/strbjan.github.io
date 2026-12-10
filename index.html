@@ -13,7 +13,9 @@ h1,h2,h3,h4{margin:0;line-height:1.04}.hero{display:grid;grid-template-columns:m
 .field-note{margin-top:24px;border-block:1px solid var(--rule)}.field-note summary{list-style:none;padding:.73rem .25rem;display:flex;align-items:center;gap:.75rem;cursor:pointer;font-weight:710;min-height:46px}.field-note summary::-webkit-details-marker{display:none}.field-note summary:before{content:"+";display:grid;place-items:center;flex:0 0 24px;height:24px;color:#294536;border:1px solid #879386}.field-note[open] summary:before{content:"−"}.field-note .note-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 0 16px 2.2rem}.note-inner h5{margin:0 0 .4rem;color:#315437}.note-inner p{font-size:.88rem;color:#3e483c}.note-inner a{font-weight:680}
 .profile{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,7vw,105px);padding:clamp(38px,7vw,90px) 0}.profile .meta{color:#c7e37c}.profile-lead{font-size:1.04rem;color:#d7dfd4;margin:0 0 20px;max-width:58ch}.profile-skills>div{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,1fr);border-top:1px solid var(--darkline);padding:.55rem 0;gap:12px;font-size:.87rem}.profile-skills dt{font-weight:690}.profile-skills dd{margin:0;color:var(--hint)}.profile-side{color:var(--hint);font-size:.86rem;margin-top:15px}.profile-side a:hover,.foot a:hover{color:var(--signal)}.foot{border-top:1px solid var(--darkline);padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--hint);font-size:.83rem}.foot>span>span{margin-left:.5rem}.foot div{display:flex;gap:1rem}
 @media(max-width:810px){.wrap{width:calc(100% - 42px)}.hero{gap:25px}.hero h1{font-size:clamp(3.7rem,9.5vw,6.5rem)}.hero-role{margin-top:18px}.feature-top{font-size:.61rem}}@media(max-width:680px){.wrap{width:calc(100% - 36px)}.top{min-height:62px}.top nav{gap:12px;font-size:.8rem}.word .wordname{display:none}.hero,.case-grid,.profile,.section-bar{grid-template-columns:minmax(0,1fr)}.hero{gap:31px;padding-top:45px;padding-bottom:25px}.hero h1{font-size:clamp(3.55rem,12.8vw,6.65rem)}.quick-index{grid-template-columns:1fr}.quick-index a+a{border-left:0;border-top:1px solid var(--darkline)}.section-bar{gap:9px}.section-intro{font-size:.9rem}.lab-source,.field-note .note-inner{grid-template-columns:1fr}.trace-steps{grid-template-columns:1fr}.trace-steps li{min-height:0}.scenario button{flex:1 1 auto}.foot>span>span{display:none}}@media(max-width:370px){.wrap{width:calc(100% - 30px)}.hero h1{font-size:clamp(2.9rem,13.4vw,3.6rem)}.feature-top{letter-spacing:.044em}.profile-skills>div{grid-template-columns:1fr;gap:3px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.trace-result{margin-top:14px;padding-top:13px;border-top:1px dashed #7e8f80}.trace-result dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trace-result dt{font:650 .67rem/1.35 var(--mono);letter-spacing:.085em;color:#d9e7c7}.trace-result dd{margin:2px 0 0;font-weight:690;font-size:.95rem}.trace-result p{font-size:.84rem;margin-top:8px;color:#d2ddd0}</style>
+.trace-result{margin-top:14px;padding-top:13px;border-top:1px dashed #7e8f80}.trace-result dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trace-result dt{font:650 .67rem/1.35 var(--mono);letter-spacing:.085em;color:#d9e7c7}.trace-result dd{margin:2px 0 0;font-weight:690;font-size:.95rem}.trace-result p{font-size:.84rem;margin-top:8px;color:#d2ddd0}
+.console{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:clamp(14px,3vw,34px);margin:1.55rem 0 0}.console-picker .meta{margin-bottom:6px}.console-picker button{display:grid;grid-template-columns:20px minmax(0,1fr) 12px;gap:7px;align-items:center;width:100%;min-height:45px;padding:.44rem .6rem;border:1px solid #718477;background:transparent;color:#f1f3ea;text-align:left;margin-bottom:.35rem;cursor:pointer;font-size:.81rem;line-height:1.3}.console-picker button span{font:650 .67rem var(--mono)}.console-picker button[aria-pressed=true]{color:#172820;background:#e2fd8d;border-color:#e2fd8d}.console-picker button:hover:not([aria-pressed=true]){background:#32473a}.console-state{min-width:0;background:#17231b;border:1px solid #718477;padding:clamp(12px,2.1vw,22px)}.console-state header p{font:400 clamp(1.25rem,2.7vw,2.1rem)/1.07 var(--serif);letter-spacing:-.043em;margin:.48rem 0 .65rem}.console-status{display:inline-block;padding:.22rem .45rem;border:1px solid currentColor;color:#dbf198;font:650 .63rem var(--mono);letter-spacing:.045em}.console-status.warn{color:#ffd2a9}.console-state ol{list-style:none;padding:0;margin:0}.console-state li{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;padding:.46rem 0;border-top:1px solid #486052}.console-state li>span,.console-state dt{color:#c6dbba;font:650 .64rem/1.5 var(--mono);letter-spacing:.065em}.console-state li strong{font-size:.87rem}.console-state li p,.console-lesson{font-size:.83rem;color:#cddacf;line-height:1.35}.console-state dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:.45rem 0 .55rem}.console-state dl>div{background:#2b3d30;padding:.42rem .55rem}.console-state dd{font-size:.79rem;margin:0;font-weight:690}.console-lesson{margin-top:.7rem}.console-picker button,.console-status{transition:background-color .15s ease,color .15s ease}@media(max-width:680px){.console{grid-template-columns:1fr}.console-picker [role=group]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.console-picker button{margin:0;grid-template-columns:minmax(0,1fr);padding:.38rem .55rem}.console-picker button span,.console-picker button b{display:none}}@media(prefers-reduced-motion:reduce){.console-picker button,.console-status{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Zum Inhalt</a>
@@ -61,7 +63,7 @@ h1,h2,h3,h4{margin:0;line-height:1.04}.hero{display:grid;grid-template-columns:m
 <section class="lab-proof" aria-labelledby="lab-proof-title">
 <p class="meta">LABRELAY / FAILURE LAB</p>
 <h4 id="lab-proof-title">Die Praxis hat gespeichert. Das Labor weiß es noch nicht.</h4>
-<div class="trace">
+<div id="delivery-console"><div class="trace">
 <div class="trace-head"><p class="meta">01 / SZENARIO WÄHLEN</p></div>
 <div class="scenario" role="group" aria-label="Zustellszenario wählen"><button type="button" aria-pressed="false" data-scenario="normal">Normal</button><button type="button" aria-pressed="false" data-scenario="outage">Dienst nicht erreichbar</button><button type="button" aria-pressed="true" data-scenario="lost">Antwort verloren</button></div>
 <ol id="scenario-output" class="trace-steps" aria-live="polite">
@@ -73,7 +75,7 @@ h1,h2,h3,h4{margin:0;line-height:1.04}.hero{display:grid;grid-template-columns:m
 <div class="trace-result" aria-live="polite">
 <dl><div><dt>LABOR / SENDESTATUS</dt><dd id="trace-from">Bestätigt · 2 Versuche</dd></div><div><dt>PRAXIS / DATENBANK</dt><dd id="trace-to">Einmal gespeichert</dd></div></dl>
 <p id="trace-hint">Die Praxis bestätigt beim Retry dieselbe ID. Sie wendet die Nachricht nicht erneut an.</p>
-</div><p class="lab-note">Vereinfachte Darstellung im Browser. Die Desktop-Demo startet zwei echte Dienste mit getrennten SQLite-Datenbanken und fiktiven Laborbefunden.</p>
+</div></div><p class="lab-note">Vereinfachte Darstellung im Browser. Die Desktop-Demo startet zwei echte Dienste mit getrennten SQLite-Datenbanken und fiktiven Laborbefunden.</p>
 </section>
 <div class="lab-source" aria-label="Technische Entscheidungen und Testbelege">
 <div><p class="meta">01 / LABOR</p><strong>Auftrag und Quittung gemeinsam speichern</strong><p>Eine Transaktion schreibt den lokalen Prüfbeleg und den Zustellauftrag. So kann beim Speichern nicht nur eine der beiden Zeilen übrig bleiben.</p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/TransportStore.cs">Outbox im Quellcode ↗</a></div>
@@ -120,23 +122,4 @@ h1,h2,h3,h4{margin:0;line-height:1.04}.hero{display:grid;grid-template-columns:m
 </div></section>
 </main>
 <footer class="wrap foot"><span><strong>Jan Strubreiter</strong> <span>Entwicklerportfolio</span></span><div><a href="#content">Nach oben ↑</a><a href="https://github.com/strbjan">GitHub ↗</a></div></footer>
-<script>
-"use strict";
-const deliveries={
-normal:{steps:[["01 / SENDEN","Auftrag lokal gespeichert."],["02 / EMPFANG","Praxis speichert und bestätigt."],["03 / ABSCHLUSS","Das Labor schließt den Auftrag ab."]],from:"Bestätigt · 1 Versuch",to:"Einmal gespeichert",hint:"Im Normalfall bestätigt die Praxis denselben Auftrag, den sie gespeichert hat."},
-outage:{steps:[["01 / SENDEN","Auftrag lokal gespeichert."],["02 / AUSFALL","Die Praxis antwortet mit HTTP 503."],["03 / WIEDERHOLEN","Der Auftrag bleibt für einen späteren Versuch vorgemerkt."]],from:"Offen · Retry geplant",to:"Noch nicht gespeichert",hint:"Der Auftrag geht nicht verloren, weil er vor dem HTTP-Aufruf in der Outbox steht."},
-lost:{steps:[["01 / SENDEN","Auftrag lokal gespeichert."],["02 / EMPFANG","Die Praxis speichert; ihre Antwort geht verloren."],["03 / WIEDERHOLEN","Dieselbe ID. Kein zweiter Datensatz."]],from:"Bestätigt · 2 Versuche",to:"Einmal gespeichert",hint:"Die Praxis bestätigt beim Retry dieselbe ID. Sie wendet die Nachricht nicht erneut an."}
-};
-const controls=Array.from(document.querySelectorAll("[data-scenario]")),out=document.getElementById("scenario-output");
-for(const button of controls) button.addEventListener("click",()=>{
- const data=deliveries[button.dataset.scenario]; if(!data)return;
- controls.forEach(other=>other.setAttribute("aria-pressed",String(other===button)));
- out.replaceChildren(...data.steps.map(([label,detail])=>{
-   const row=document.createElement("li"), tag=document.createElement("span"), strong=document.createElement("strong");
-   tag.textContent=label;strong.textContent=detail;row.append(tag,strong);return row;
- }));
- document.getElementById("trace-from").textContent=data.from;
- document.getElementById("trace-to").textContent=data.to;
- document.getElementById("trace-hint").textContent=data.hint;
-});
-</script></body></html>
+<script type="module" src="portfolio-console.js"></script></body></html>
