@@ -33,7 +33,7 @@
 }
 
 /* Center rule: stable on touch, responsive to real mouse proximity. */
-.top .home-nav-main {position:relative;display:flex;align-items:center;gap:inherit;--nav-proximity:.95;--nav-rule-opacity:.32}
+.top .home-nav-main {position:relative;display:flex;align-items:center;gap:inherit;--nav-proximity:.95;--nav-rule-opacity:.45}
 @media (max-width:680px) { .top .home-nav-main {flex:1;justify-content:space-between} }
 .top .home-nav-main::after {
   content:"";position:absolute;inset:auto 0 -4px;pointer-events:none;
@@ -48,11 +48,11 @@
 
 /* Tiny junctions stay in the gaps; they fade when the rule shrinks past them. */
 .home-nav-joint {
-  position:absolute;bottom:-4px;width:1px;height:5px;pointer-events:none;
-  background:linear-gradient(180deg,transparent 0%,var(--nav-rule-color,#b8d587) 100%);
+  position:absolute;bottom:-4px;width:2px;height:8px;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,var(--nav-rule-color,#b8d587) 62% 100%);
 }
-.home-nav-joint.joint-1 {left:var(--nav-joint-1,33.33%);opacity:var(--nav-joint-alpha-1,.32)}
-.home-nav-joint.joint-2 {left:var(--nav-joint-2,66.67%);opacity:var(--nav-joint-alpha-2,.32)}
+.home-nav-joint.joint-1 {left:var(--nav-joint-1,33.33%);opacity:var(--nav-joint-alpha-1,.58)}
+.home-nav-joint.joint-2 {left:var(--nav-joint-2,66.67%);opacity:var(--nav-joint-alpha-2,.58)}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .home-nav-joint {transition:opacity 150ms ease-out}
 }

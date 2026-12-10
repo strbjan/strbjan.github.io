@@ -20,7 +20,7 @@
     const half = (.95 - .67 * strength) / 2;
     jointOffsets.forEach((value,index) => {
       const fade = Math.max(0, Math.min(1, (half - Math.abs(value - .5)) * 30));
-      nav.style.setProperty(`--nav-joint-alpha-${index + 1}`, (fade * (.32 + .12 * strength)).toFixed(3));
+      nav.style.setProperty(`--nav-joint-alpha-${index + 1}`, (fade * (.58 + .04 * strength)).toFixed(3));
     });
   }
   function measure() {
@@ -40,7 +40,7 @@
     if (strength === last) return;
     last = strength;
     nav.style.setProperty('--nav-proximity', (.95 - .67 * strength).toFixed(3));
-    nav.style.setProperty('--nav-rule-opacity', (.32 + .12 * strength).toFixed(3));
+    nav.style.setProperty('--nav-rule-opacity', (.45 + .09 * strength).toFixed(3));
     syncJoints(strength);
   }
   function queue() { if (!frame) frame = requestAnimationFrame(measure); }
