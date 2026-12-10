@@ -45,3 +45,14 @@
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .top .home-nav-main::after {transition:transform 150ms ease-out,opacity 150ms ease-out}
 }
+
+/* Tiny junctions stay in the gaps; they fade when the rule shrinks past them. */
+.home-nav-joint {
+  position:absolute;bottom:-4px;width:1px;height:5px;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,var(--nav-rule-color,#b8d587) 100%);
+}
+.home-nav-joint.joint-1 {left:var(--nav-joint-1,33.33%);opacity:var(--nav-joint-alpha-1,.32)}
+.home-nav-joint.joint-2 {left:var(--nav-joint-2,66.67%);opacity:var(--nav-joint-alpha-2,.32)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .home-nav-joint {transition:opacity 150ms ease-out}
+}
