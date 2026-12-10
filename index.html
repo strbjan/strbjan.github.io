@@ -1,39 +1,65 @@
 <!doctype html>
 <html lang="de">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jan Strubreiter · Softwareentwicklung</title>
-<meta name="description" content="Jan Strubreiter. Softwareentwicklung mit C# und .NET. Ausgewählte Projekte aus Wien und Niederösterreich.">
-<meta name="theme-color" content="#111827">
-<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<title>Jan Strubreiter — Softwareentwicklung</title>
+<meta name="description" content="C# und .NET. Drei Fallstudien zu zuverlässigen Anwendungen, verlässlichen Echtzeitdaten und privater lokaler Software.">
+<meta name="theme-color" content="#f5f2e9"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><script defer src="script.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Zum Inhalt</a>
-<header class="wrap top"><a class="word" href="./" aria-label="Startseite"><span>JS.</span> jnstbr</a><nav aria-label="Hauptnavigation"><a href="#projekte">Projekte</a><a href="#profil">Profil</a><a href="https://github.com/strbjan">GitHub ↗</a></nav></header>
-<main id="main" class="wrap">
-<section class="hero" aria-labelledby="name">
-<div><p class="eyebrow"><span class="dot"></span> SOFTWARE DEVELOPMENT / AUSTRIA</p>
+<a class="skip" href="#content">Zum Inhalt</a>
+<header class="wrap top"><a class="word" href="./" aria-label="Jan Strubreiter, Startseite"><span class="monogram">JS<span>.</span></span><span class="wordname">Jan Strubreiter</span></a><nav aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten</a><a href="#profil">Über mich</a><a class="top-external" href="https://github.com/strbjan">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="content">
+<section class="wrap hero" aria-labelledby="name">
+<div class="hero-copy"><p class="meta"><span class="ink-dot"></span> C# / .NET <span class="slash">/</span> ÖSTERREICH</p>
 <h1 id="name">Jan<br>Strubreiter<span>.</span></h1>
-<p class="intro">Ich baue Software mit C# und .NET. Mich interessieren besonders Anwendungen, die Daten verständlich machen und im Alltag tatsächlich helfen.</p>
-<div class="links"><a class="button main" href="#projekte">Projekte ansehen <span aria-hidden="true">↓</span></a><a class="button dark" href="https://github.com/strbjan">GitHub-Profil <span aria-hidden="true">↗</span></a></div>
+<p class="intro">Ich entwickle mit C# und .NET. Wie sich Software verhält, wenn Daten fehlen, eine Verbindung abbricht oder eine Anfrage zweimal ankommt, interessiert mich genauso wie der Normalfall.</p>
+<a class="text-link" href="#arbeiten">Ausgewählte Arbeiten <span aria-hidden="true">↓</span></a>
 </div>
-<aside aria-label="Technischer Schwerpunkt" class="index"><p class="eyebrow">TECHNISCHER SCHWERPUNKT</p><dl>
-<div><dt>01 / Entwickeln</dt><dd>C# · .NET · ASP.NET Core</dd></div><div><dt>02 / Daten</dt><dd>SQL · Entity Framework</dd></div><div><dt>03 / Betrieb</dt><dd>Application Support · Tests</dd></div>
-</dl></aside>
+<aside aria-label="Projektübersicht" class="hero-index">
+<div class="index-head"><span>PROJEKTINDEX</span><span>01—03</span></div>
+<a href="#labrelay"><span>01</span><div><strong>LabRelay</strong><small>Ausfälle und doppelte Zustellung</small></div><b aria-hidden="true">↘</b></a>
+<a href="#linienlage"><span>02</span><div><strong>Linienlage Wien</strong><small>Echtzeit, Fahrplan und Ausfallzustand</small></div><b aria-hidden="true">↘</b></a>
+<a href="#applydesk"><span>03</span><div><strong>ApplyDesk</strong><small>Lokaler Import ohne doppelte Einträge</small></div><b aria-hidden="true">↘</b></a>
+</aside>
 </section>
-<section id="projekte" class="projects">
-<header class="section-title"><p class="eyebrow">01 / PORTFOLIO</p><h2>Ausgewählte Projekte.</h2></header>
-<article class="feature">
-<div class="feature-copy"><p class="eyebrow">01 / WIEN · ÖFFENTLICHE DATEN</p><h3>Linienlage Wien</h3><p>Ein Lagebild für den Wiener Öffi-Verkehr. Die Karte verbindet das Liniennetz mit echten Abfahrten und Störungsmeldungen. Echtzeit- und Fahrplandaten bleiben klar getrennt.</p><ul class="stack" aria-label="Technologien"><li>Blazor</li><li>ASP.NET Core</li><li>SQLite</li></ul>
-<div class="links"><a href="https://linienlage-wien.aloftlotus16.chatgpt.site/">Live-Demo ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/Linienlage">Quellcode ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/releases/tag/linienlage-desktop-v1.1.0">Desktop ↗</a></div></div>
-<div class="art" aria-hidden="true"><div class="art-top"><span>LINIENLAGE / 01</span><span>SCHEMATISCHE ILLUSTRATION</span></div>
-<svg viewBox="0 0 400 230" role="presentation"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#1b3842" stroke-width="1"/></pattern></defs><rect width="400" height="230" fill="url(#grid)"/><path d="M270 -20C304 24 249 65 270 124s45 58 51 115" fill="none" stroke="#193d54" stroke-width="22"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 178H104L155 127H222L280 69H370" stroke="#bce9ad" stroke-width="5"/><path d="M41 49H137L171 83V171L219 214H340" stroke="#80c7ec" stroke-width="5"/><path d="M64 202L113 153V103L177 39H324" stroke="#e8a682" stroke-width="5"/></g><g stroke="#dce8e7" fill="#13262d" stroke-width="3"><circle cx="113" cy="169" r="6"/><circle cx="171" cy="127" r="8"/><circle cx="137" cy="49" r="6"/><circle cx="222" cy="127" r="6"/><circle cx="280" cy="69" r="6"/><circle cx="177" cy="39" r="6"/><circle cx="113" cy="103" r="6"/><circle cx="219" cy="214" r="6"/></g></svg></div>
+<section class="wrap projects" id="arbeiten" aria-labelledby="selected">
+<header class="section-bar"><h2 id="selected">Ausgewählte Arbeiten</h2><p class="meta">2026 / CASE STUDIES</p></header>
+<article class="case" id="labrelay">
+<div class="case-title"><p class="meta">01 / .NET · ZUSTELLUNG</p><h3>LabRelay</h3></div>
+<div class="case-grid">
+<figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Originalbild der LabRelay-Desktop-Demo öffnen"><img width="1440" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop zeigt Sender, Empfänger und den Prüfpunkt nach einer verlorenen Bestätigung." fetchpriority="high"></a><figcaption><span>LABRELAY DESKTOP / ECHTER APP-SCREENSHOT</span><span>FIKTIVE DATEN</span></figcaption></figure>
+<div class="case-copy"><h4>Was passiert, wenn der Server speichert, die Antwort aber verloren geht?</h4><p>LabRelay spielt genau diesen Fall mit zwei laufenden .NET-Diensten durch. Der Sender speichert den Auftrag zunächst lokal. Wenn er keine Bestätigung erhält, versucht er es mit derselben ID erneut. Der Empfänger erkennt sie wieder: Der Datensatz landet nur einmal in der Datenbank.</p>
+<dl class="facts"><div><dt>Architektur</dt><dd>Zwei ASP.NET-Core-Dienste, getrennte SQLite-Datenbanken</dd></div><div><dt>Beleg</dt><dd>HTTP-Ausfall, Wiederholung und verlorene Bestätigung im Desktop-Demo</dd></div></dl>
+<div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/LabRelay">Quellcode ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/releases/tag/labrelay-desktop-v1.1.0">Mac &amp; Windows ↗</a></div>
+</div></div>
+<div class="trace">
+<div class="trace-head"><p class="meta">LESBEISPIEL / LABRELAY</p><p>Eine Zustellung, drei Situationen.</p></div>
+<div class="scenario" role="group" aria-label="Zustellszenario wählen"><button type="button" aria-pressed="false" data-scenario="normal">Normal</button><button type="button" aria-pressed="false" data-scenario="outage">Dienst nicht erreichbar</button><button type="button" aria-pressed="true" data-scenario="lost">Antwort verloren</button></div>
+<ol id="scenario-output" class="trace-steps" aria-live="polite">
+<li><span>01 / SENDEN</span><strong>Auftrag lokal gespeichert.</strong></li>
+<li><span>02 / EMPFANG</span><strong>Der Empfänger speichert. Die Antwort kommt nicht an.</strong></li>
+<li><span>03 / WIEDERHOLEN</span><strong>Dieselbe ID. Kein zweiter Datensatz.</strong></li>
+</ol>
+</div>
 </article>
-<div class="tiles">
-<article class="tile"><p class="eyebrow">02 / DESKTOP · ORGANISATION</p><h3>ApplyDesk</h3><p>Ein lokales Bewerbungsboard mit getrennten Ansichten für neue Stellen und laufende Bewerbungen. Statusverlauf und private Notizen bleiben auf dem Gerät.</p><ul class="stack" aria-label="Technologien"><li>C#</li><li>ASP.NET Core</li><li>macOS</li></ul><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/ApplyDesk">Quellcode ↗</a></article>
-<article class="tile"><p class="eyebrow">03 / WEB · QUIZ</p><h3>DEEP CUT</h3><p>Ein Hip-Hop-Quiz, in dem seltene Album-Picks dich tiefer tauchen lassen. Spielbar auf Deutsch und Englisch, mit gemischten oder gezielt nischigen Fragen.</p><ul class="stack" aria-label="Technologien"><li>Browser-Game</li><li>SVG</li><li>Mehrsprachig</li></ul><a href="https://deepcut-hiphop.aloftlotus16.chatgpt.site/">Quiz spielen ↗</a></article>
-</div>
+<article class="case" id="linienlage">
+<div class="case-title"><p class="meta">02 / BLAZOR · OPEN DATA</p><h3>Linienlage Wien</h3></div>
+<div class="case-grid">
+<figure class="map-panel" aria-label="Schematische Illustration der Wiener Linienkarte">
+<div class="map-head"><span>WIEN / NETZKARTE</span><span>SCHEMATISCHE ILLUSTRATION</span></div>
+<svg viewBox="0 0 640 345" aria-hidden="true"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#28434a" stroke-width="1"/></pattern></defs><rect width="640" height="345" fill="url(#grid)"/><path d="M455 -26C414 58 492 98 437 171s69 109 46 191" fill="none" stroke="#2b556a" stroke-width="30"/><path d="M483 -20C445 63 523 94 470 181s60 102 49 184" fill="none" stroke="#284654" stroke-width="5"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M53 268H178L251 194H360L452 102H586" stroke="#bddea9" stroke-width="6"/><path d="M73 80H214L277 143V252L355 313H551" stroke="#76bad3" stroke-width="6"/><path d="M110 304L183 229V151L280 52H538" stroke="#edac91" stroke-width="6"/></g><g stroke="#e1eeeb" fill="#192d31" stroke-width="3"><circle cx="183" cy="263" r="7"/><circle cx="277" cy="194" r="10"/><circle cx="214" cy="80" r="7"/><circle cx="360" cy="194" r="7"/><circle cx="452" cy="102" r="7"/><circle cx="280" cy="52" r="7"/><circle cx="183" cy="151" r="7"/><circle cx="355" cy="313" r="7"/></g><g fill="#e1eeeb" font-size="12" font-family="system-ui,sans-serif"><text x="298" y="215">KNOTEN</text><text x="484" y="98">DONAU</text></g></svg>
+</figure>
+<div class="case-copy"><h4>Eine fehlgeschlagene Abfrage ist nicht dasselbe wie „keine Störung“.</h4><p>Die Karte kombiniert Fahrplandaten mit aktuellen Abfahrten und Meldungen der Wiener Linien. Bei einem Ausfall zeigt sie den letzten brauchbaren Stand mit Zeitstempel. Sie kennzeichnet Planzeiten und trennt Beispieldaten vom Live-Modus.</p><dl class="facts"><div><dt>Architektur</dt><dd>Blazor WebAssembly, ASP.NET Core, EF Core und SQLite</dd></div><div><dt>Beleg</dt><dd>Öffentliche Live-Demo und geprüfte Mac-/Windows-Bundles</dd></div></dl><div class="links"><a href="https://linienlage-wien.aloftlotus16.chatgpt.site/">Live-Demo ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/Linienlage">Quellcode ↗</a></div></div>
+</div></article>
+<article class="case" id="applydesk">
+<div class="case-title"><p class="meta">03 / C# · LOKALE ANWENDUNG</p><h3>ApplyDesk</h3></div>
+<div class="case-grid">
+<figure class="image-panel board"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" aria-label="Originalbild des ApplyDesk-Demoboards öffnen"><img width="1440" height="900" loading="lazy" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" alt="ApplyDesk-Bewerbungsboard mit fünf Statusspalten und fiktiven Stellen."></a><figcaption><span>APPLYDESK / ECHTER APP-SCREENSHOT</span><span>FIKTIVE DATEN</span></figcaption></figure>
+<div class="case-copy"><h4>Was passiert, wenn derselbe Import zweimal durchläuft?</h4><p>ApplyDesk hält Stellenvorschläge und tatsächliche Bewerbungen getrennt. Stabile Ereignis-IDs verhindern doppelte Einträge. Manuelle Notizen und Statusentscheidungen bleiben beim erneuten Import erhalten, und die Bewerbungsdaten bleiben lokal.</p><dl class="facts"><div><dt>Architektur</dt><dd>ASP.NET Core, lokales Board mit Statusverlauf und Importprotokoll</dd></div><div><dt>Beleg</dt><dd>HTTP-Tests für Import, Wiederholung und lokale Speicherung</dd></div></dl><div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/ApplyDesk">Quellcode ↗</a></div></div>
+</div></article>
 </section>
-<section id="profil" class="about"><div><p class="eyebrow">02 / HINTERGRUND</p><h2>Entwicklung trifft Betrieb.</h2></div><p>Meine Ausbildung zum Applikationsentwickler habe ich im Bundesrechenzentrum abgeschlossen. Neben der Entwicklung kenne ich auch die andere Seite: Fehler nachvollziehen, Anwendungen betreuen und Lösungen im Team dokumentieren.</p></section>
+<section class="wrap about" id="profil"><div><p class="meta">ÜBER MICH</p><h2>Entwicklung und Betrieb.</h2></div><div><p>Meine Lehre zum Applikationsentwickler habe ich im Bundesrechenzentrum abgeschlossen. Ich bringe Erfahrung aus der .NET-Entwicklung und dem 2nd- und 3rd-Level-Support mit. An der Kombination gefällt mir, dass man Code nicht nur schreibt, sondern auch versteht, wie er sich im Betrieb verhält.</p><p class="extras">Abseits davon: <a href="https://deepcut-hiphop.aloftlotus16.chatgpt.site/">DEEP CUT</a>, ein spielbares Hip-Hop-Quiz.</p></div></section>
 </main>
-<footer class="wrap foot"><span>Jan Strubreiter</span><a href="https://github.com/strbjan">Mehr auf GitHub ↗</a></footer>
+<footer class="wrap foot"><span>Jan Strubreiter</span><a href="https://github.com/strbjan">GitHub-Profil ↗</a></footer>
 </body></html>
