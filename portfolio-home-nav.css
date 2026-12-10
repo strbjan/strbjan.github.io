@@ -56,3 +56,43 @@
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .home-nav-joint {transition:opacity 150ms ease-out}
 }
+
+/* Home links are type on a rail, rather than a row of outlined buttons. */
+.top .home-nav :is(.home-nav-main > a,.top-external) {
+  border-color:transparent;border-radius:4px;
+}
+.top .home-nav > .top-external {
+  border:0;border-left:1px solid color-mix(in srgb,var(--nav-external) 52%,transparent);border-radius:0;
+}
+.top .home-nav :is(.home-nav-main > a,.top-external):hover {
+  background:transparent;color:var(--carbon-accent,var(--signal));
+}
+.top .home-nav > .top-external:is(:hover,:focus-visible) {
+  border-color:color-mix(in srgb,var(--nav-external) 52%,transparent);
+}
+.top .home-nav :is(.home-nav-main > a,.top-external):focus-visible {
+  outline:2px solid currentColor;outline-offset:1px;
+}
+
+/* Project tabs share a hairline; the chosen label gets a thin accent. */
+[data-page=home] .desk-choices {
+  border-bottom:1px solid color-mix(in srgb,var(--front-line) 55%,transparent);
+}
+[data-page=home] .desk-choices a {
+  position:relative;border:0;background:transparent;box-shadow:none;
+  transition:color .16s ease;
+}
+[data-page=home] .desk-choices a::after {
+  content:"";position:absolute;inset:auto clamp(.38rem,1.25vw,.8rem) -1px;
+  height:1px;background:currentColor;opacity:0;pointer-events:none;
+}
+[data-page=home] .desk-choices a:is([aria-selected=true],:hover) {
+  color:var(--front-highlight);background:transparent;
+}
+[data-page=home] .desk-choices a[aria-selected=true]::after {opacity:1}
+[data-page=home] .desk-choices a[aria-selected=true] span {color:inherit}
+[data-page=home] .desk-choices a:focus-visible {outline:2px solid currentColor;outline-offset:-3px;border-radius:4px}
+[data-page=home] .workbench .desk-image img {object-position:center}
+@media (prefers-reduced-motion:reduce) {
+  [data-page=home] .desk-choices a {transition:none}
+}
