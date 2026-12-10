@@ -5,6 +5,17 @@
 <meta name="description" content="C# und .NET. Drei Fallstudien zu zuverlässigen Anwendungen, verlässlichen Echtzeitdaten und privater lokaler Software.">
 <meta name="theme-color" content="#f5f2e9"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css"><script defer src="script.js"></script>
+<style>
+/* LabRelay: technical editorial insert */
+.lab-proof{margin-top:clamp(26px,5vw,58px);background:#172820;color:#f6f2e7;padding:clamp(19px,4vw,48px)}
+.lab-proof .meta{color:#c3dfab}.lab-proof h4{font-size:clamp(1.8rem,4.15vw,3.8rem);line-height:1.04;max-width:23ch;letter-spacing:-.05em}
+.lab-proof .trace{background:none;border:0;padding:0;margin-top:1.6rem}.lab-proof .trace-head p{color:#c3dfab}
+.lab-proof .scenario{gap:.5rem}.lab-proof .scenario button{color:#eef0e5;border-color:#849485;min-height:44px;padding:.45rem .8rem}.lab-proof .scenario button[aria-pressed=true]{background:#d2e6bd;color:#172820;border-color:#d2e6bd}.lab-proof :is(button,a,summary):focus-visible{outline:2px solid #d2e6bd;outline-offset:4px}
+.lab-proof .trace-steps{gap:1px;background:#627767;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #627767;margin-top:1rem}
+.lab-proof .trace-steps li{background:#20352a;border:0;display:block;padding:clamp(12px,2.1vw,22px);min-height:112px}.lab-proof .trace-steps li span{color:#c3dfab}.lab-proof .trace-steps li strong{font-size:clamp(.9rem,1.7vw,1.09rem);line-height:1.4;margin-top:.35rem}
+.lab-note{color:#ccdbcc;font-size:.86rem;margin:.75rem 0 0;max-width:62ch}.lab-source{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,3vw,34px);margin-top:24px}.lab-source>div{border-top:1px solid var(--rule);padding-top:12px}.lab-source strong{display:block;font-size:1.06rem;margin:.1rem 0}.lab-source p:not(.meta){margin:.35rem 0;color:var(--muted);font-size:.92rem}.lab-source a{font-size:.86rem;font-weight:700}
+@media(max-width:600px){.lab-proof .trace-steps,.lab-source{grid-template-columns:1fr}.lab-proof .trace-steps li{min-height:0}.lab-proof .scenario button{flex:1 1 auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Zum Inhalt</a>
@@ -33,14 +44,24 @@
 <dl class="facts"><div><dt>Architektur</dt><dd>Zwei ASP.NET-Core-Dienste, getrennte SQLite-Datenbanken</dd></div><div><dt>Beleg</dt><dd>HTTP-Ausfall, Wiederholung und verlorene Bestätigung im Desktop-Demo</dd></div></dl>
 <div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/LabRelay">Quellcode ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/releases/tag/labrelay-desktop-v1.1.0">Mac &amp; Windows ↗</a></div>
 </div></div>
+<section class="lab-proof" aria-labelledby="lab-proof-title">
+<p class="meta">LABRELAY / FAILURE LAB</p>
+<h4 id="lab-proof-title">Die Praxis hat gespeichert. Das Labor weiß es noch nicht.</h4>
 <div class="trace">
-<div class="trace-head"><p class="meta">LESBEISPIEL / LABRELAY</p><p>Eine Zustellung, drei Situationen.</p></div>
+<div class="trace-head"><p class="meta">01 / SZENARIO WÄHLEN</p></div>
 <div class="scenario" role="group" aria-label="Zustellszenario wählen"><button type="button" aria-pressed="false" data-scenario="normal">Normal</button><button type="button" aria-pressed="false" data-scenario="outage">Dienst nicht erreichbar</button><button type="button" aria-pressed="true" data-scenario="lost">Antwort verloren</button></div>
 <ol id="scenario-output" class="trace-steps" aria-live="polite">
 <li><span>01 / SENDEN</span><strong>Auftrag lokal gespeichert.</strong></li>
 <li><span>02 / EMPFANG</span><strong>Der Empfänger speichert. Die Antwort kommt nicht an.</strong></li>
 <li><span>03 / WIEDERHOLEN</span><strong>Dieselbe ID. Kein zweiter Datensatz.</strong></li>
 </ol>
+</div>
+<p class="lab-note">Vereinfachte Darstellung im Browser. Die Desktop-Demo startet zwei echte Dienste mit getrennten SQLite-Datenbanken und fiktiven Laborbefunden.</p>
+</section>
+<div class="lab-source" aria-label="Technische Entscheidungen und Testbelege">
+<div><p class="meta">01 / LABOR</p><strong>Auftrag und Quittung gemeinsam speichern</strong><p>Eine Transaktion schreibt den lokalen Prüfbeleg und den Zustellauftrag. So kann beim Speichern nicht nur eine der beiden Zeilen übrig bleiben.</p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/TransportStore.cs">Outbox im Quellcode ↗</a></div>
+<div><p class="meta">02 / PRAXIS</p><strong>Die ID ist der Beleg, nicht die HTTP-Antwort</strong><p>Die Praxis prüft die Nachrichten-ID dauerhaft in SQLite. Sie kann eine Wiederholung bestätigen, ohne dieselbe Nachricht nochmals anzuwenden.</p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/Practice.cs">Empfänger im Quellcode ↗</a></div>
+<div><p class="meta">03 / INTEGRATIONSTEST</p><strong>Den Fehler nach dem Commit auslösen</strong><p>Der Test lässt die Bestätigung ausfallen und prüft nach dem Retry beide Datenbanken. Mehrere Sendeversuche bedeuten nicht mehrere gespeicherte Anwendungen.</p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/scripts/transport_test.py">HTTP-Test lesen ↗</a> · <a href="https://github.com/strbjan/dotnet-portfolio/actions/workflows/labrelay.yml">CI-Läufe ↗</a></div>
 </div>
 </article>
 <article class="case" id="linienlage">
