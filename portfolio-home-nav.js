@@ -1,5 +1,5 @@
 (() => {
-  const nav = document.querySelector('.top .home-nav');
+  const nav = document.querySelector('.top .home-nav-main');
   if (!nav) return;
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
   const links = [...nav.querySelectorAll('a[href]')];
@@ -20,7 +20,7 @@
     const strength = + (t * t * (3 - 2 * t)).toFixed(3);
     if (strength === last) return;
     last = strength;
-    nav.style.setProperty('--nav-proximity', (.82 - .59 * strength).toFixed(3));
+    nav.style.setProperty('--nav-proximity', (.95 - .67 * strength).toFixed(3));
     nav.style.setProperty('--nav-rule-opacity', (.32 + .12 * strength).toFixed(3));
   }
   function queue() { if (!frame) frame = requestAnimationFrame(measure); }
