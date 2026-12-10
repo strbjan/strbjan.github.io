@@ -1,19 +1,25 @@
-.reactive-pointer {
-  --pointer-ink: #e6edb8;
-  position:fixed;inset:0;z-index:26;overflow:hidden;contain:strict;
-  pointer-events:none;user-select:none;
-}
-[data-theme="light"] .reactive-pointer {--pointer-ink: #78512f}
-.reactive-pointer[hidden] {display:none}
-.reactive-pointer > span {position:absolute;inset:0 auto auto 0;width:0;height:0}
-.reactive-pointer > span::after {
-  content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;
-  box-sizing:border-box;border:1px solid var(--pointer-ink);border-radius:50%;
-  opacity:.46;transform:scale(.62);
-  transition:transform 150ms ease-out,opacity 140ms ease-out;
-}
-.reactive-pointer[data-state="action"] > span::after {transform:scale(1);opacity:.84}
-.reactive-pointer[data-state="press"] > span::after {transform:scale(.72);opacity:.84}
-@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
-  .reactive-pointer {display:none!important}
+/* A native image cursor is drawn by the OS at the real pointer hotspot (2,2).
+   A missing image reverts to the browser's regular cursor; nothing follows the pointer. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-custom-pointer] {
+    --portfolio-arrow: url("assets/cursor/dark-rest.png") 2 2, auto;
+    --portfolio-arrow-action: url("assets/cursor/dark-action.png") 2 2, pointer;
+    --portfolio-arrow-press: url("assets/cursor/dark-press.png") 2 2, pointer;
+  }
+  html[data-custom-pointer][data-theme="light"] {
+    --portfolio-arrow: url("assets/cursor/light-rest.png") 2 2, auto;
+    --portfolio-arrow-action: url("assets/cursor/light-action.png") 2 2, pointer;
+    --portfolio-arrow-press: url("assets/cursor/light-press.png") 2 2, pointer;
+  }
+  html[data-custom-pointer] body { cursor:var(--portfolio-arrow) }
+  html[data-custom-pointer] :where(p,h1,h2,h3,h4,h5,h6,blockquote,pre,td,th,li,dt,dd):not(:where(a *,button *,[role="button"] *,summary *)) {cursor:text}
+  html[data-custom-pointer] :where(a[href],button:enabled,[role="button"]:not([aria-disabled="true"]),summary) {
+    cursor:var(--portfolio-arrow-action);
+  }
+  html[data-custom-pointer] :where(a[href],button:enabled,[role="button"]:not([aria-disabled="true"]),summary):active {
+    cursor:var(--portfolio-arrow-press);
+  }
+  html[data-custom-pointer] :where(input,textarea,[contenteditable]:not([contenteditable="false"]),[role="textbox"]) {cursor:text}
+  html[data-custom-pointer] :where(select,option,button:disabled,input[type],iframe) {cursor:auto}
+  html[data-custom-pointer] :where(input:is([type="text"],[type="email"],[type="url"],[type="password"],[type="search"],[type="tel"],[type="number"])) {cursor:text}
 }
