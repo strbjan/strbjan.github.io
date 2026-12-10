@@ -106,3 +106,7 @@
     width:92%;margin-inline:auto;object-fit:cover;object-position:center 10%;
   }
 }
+
+/* The title's two inline line boxes get the text cursor, not the whole block. */
+body:not(:has([data-folio-toolbar])) .front-intro #name { cursor: var(--portfolio-arrow, default); }
+body:not(:has([data-folio-toolbar])) .front-intro #name > .home-name-text { cursor: var(--portfolio-beam, text); }
