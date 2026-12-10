@@ -37,3 +37,16 @@
   .top .home-nav > a {min-height:44px;padding-inline:.46rem}
   .top .home-nav > a.top-external {margin-inline-start:0}
 }
+
+/* Center rule: stable on touch, responsive to real mouse proximity. */
+.top .home-nav {position:relative;--nav-proximity:.30;--nav-rule-opacity:.32}
+.top .home-nav::after {
+  content:"";position:absolute;inset:auto 0 -4px;pointer-events:none;
+  height:1px;max-width:180px;margin-inline:auto;border-radius:1px;
+  background:linear-gradient(90deg,transparent 0%,var(--nav-rule-color,#b8d587) 22% 78%,transparent 100%);
+  opacity:var(--nav-rule-opacity);transform:scaleX(var(--nav-proximity));transform-origin:center;
+}
+[data-theme="light"] .top .home-nav {--nav-rule-color:#654524}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .top .home-nav::after {transition:transform 150ms ease-out,opacity 150ms ease-out}
+}
