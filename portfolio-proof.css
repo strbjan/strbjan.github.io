@@ -1,0 +1,22 @@
+
+/* Evidence index: a compact print-like spread between the gallery and the tool shelf. */
+:root{--proof-bg:#1a221d;--proof-card:#222c25;--proof-fg:#f1f0e5;--proof-dim:#bac8b8;--proof-line:#526256;--proof-accent:#d9ebaa}
+:root[data-theme=light]{--proof-bg:#e9eee2;--proof-card:#f2f5ec;--proof-fg:#17231b;--proof-dim:#435347;--proof-line:#aab8a7;--proof-accent:#355e3f}
+.proof-surface{color:var(--proof-fg);background:var(--proof-bg);border-block:1px solid var(--proof-line)}
+.proof-index{padding-block:clamp(34px,6.6vw,84px)}
+.proof-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(12px,4vw,48px);align-items:end;margin-bottom:clamp(15px,3vw,32px)}
+.proof-label{font:650 .69rem/1.45 var(--mono);letter-spacing:.105em;text-transform:uppercase;color:var(--proof-accent)}
+.proof-head h2{color:var(--proof-fg);font:400 clamp(2.15rem,5.6vw,4.7rem)/.99 var(--serif);letter-spacing:-.06em;margin-top:8px;overflow-wrap:anywhere}
+.proof-head>p,.proof-copy{color:var(--proof-dim);font-size:.93rem;max-width:37ch}
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:1px;background:var(--proof-line)}
+.proof-card{display:flex;flex-direction:column;align-items:start;gap:12px;padding:clamp(16px,2.9vw,34px);background:var(--proof-card);min-width:0}
+.proof-card h3{font:400 clamp(1.38rem,2.35vw,2.3rem)/1.07 var(--serif);letter-spacing:-.045em;overflow-wrap:anywhere}
+.proof-card h3 span{color:var(--proof-accent);display:block}
+.proof-card a,.profile-proof a{color:var(--proof-accent);display:inline-flex;align-items:center;gap:.45em;font-size:.81rem;font-weight:700;min-height:44px;text-decoration-thickness:1px}
+.proof-card a{margin-top:auto}
+.proof-card a:hover,.profile-proof a:hover{text-decoration-thickness:2px}
+.proof-card:focus-within{box-shadow:inset 0 2px var(--proof-accent)}
+.profile-proof{margin:clamp(21px,4vw,39px) 0 21px;padding:.9em 1em;color:var(--proof-fg);background:var(--proof-card);border-left:2px solid var(--proof-accent)}
+.profile-proof>p:nth-child(2){font-size:.91rem;margin-top:.36em;color:var(--proof-dim)}
+@media(max-width:720px){.proof-head,.proof-grid{grid-template-columns:minmax(0,1fr)}.proof-card{gap:7px}.proof-card h3 span{display:inline}.proof-head>p{max-width:45ch}}
+
