@@ -1,0 +1,4 @@
+/* Give the tall phone capture a useful wide thumbnail; its lightbox link
+   still shows the full, uncropped capture of the running game. */
+#deep-cut .deepcut-mobile-shot .shot-image{position:relative}
+#deep-cut .deepcut-mobile-shot .shot-image img{position:absolute;inset:0;object-fit:cover;object-position:center 46%}
