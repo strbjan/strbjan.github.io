@@ -7,6 +7,7 @@
     --portfolio-arrow-press: url("assets/cursor/dark-press.png?v=3") 2 2, pointer;
     --portfolio-beam: url("assets/cursor/dark-text.png?v=3") 11 13, text;
     --portfolio-link: url("assets/cursor/dark-link.png?v=2") 11 2, pointer;
+    --portfolio-link-down: url("assets/cursor/dark-link-down.png") 11 2, pointer;
   }
   html[data-custom-pointer][data-theme="light"] {
     --portfolio-arrow: url("assets/cursor/light-rest.png?v=3") 2 2, auto;
@@ -14,6 +15,7 @@
     --portfolio-arrow-press: url("assets/cursor/light-press.png?v=3") 2 2, pointer;
     --portfolio-beam: url("assets/cursor/light-text.png?v=3") 11 13, text;
     --portfolio-link: url("assets/cursor/light-link.png?v=2") 11 2, pointer;
+    --portfolio-link-down: url("assets/cursor/light-link-down.png") 11 2, pointer;
   }
   html[data-custom-pointer] body { cursor:var(--portfolio-arrow) }
   html[data-custom-pointer] :where(p,h1,h2,h3,h4,h5,h6,blockquote,pre,td,th,li,dt,dd):not(:where(a *,button *,[role="button"] *,summary *)) {cursor:var(--portfolio-beam)}
@@ -21,7 +23,7 @@
     cursor:var(--portfolio-link);
   }
   html[data-custom-pointer] :where(a[href],button:enabled,[role="button"]:not([aria-disabled="true"]),summary):active {
-    cursor:var(--portfolio-link);
+    cursor:var(--portfolio-link-down);
   }
   html[data-custom-pointer] :where(a[href],button:enabled,[role="button"],summary) :where(span,svg,path,img,strong,em) {
     cursor:inherit;
