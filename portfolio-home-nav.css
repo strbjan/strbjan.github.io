@@ -1,0 +1,39 @@
+/* Home only: a restrained hover treatment for the primary navigation. */
+.top .home-nav {
+  --nav-hover:#b8d5871a;
+  --nav-line:#b8d58766;
+  --nav-external:#64746588;
+  gap:clamp(3px,.55vw,10px);
+}
+[data-theme="light"] .top .home-nav {
+  --nav-hover:#78523613;
+  --nav-line:#7852368c;
+  --nav-external:#78523660;
+}
+.top .home-nav > a {
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.45em;
+  min-height:40px;padding:.35rem clamp(.52rem,1vw,.86rem);white-space:nowrap;
+  border:1px solid transparent;border-radius:6px;line-height:1.2;
+}
+.top .home-nav > a:not(.top-external)::after {
+  content:"";position:absolute;inset:auto .67rem 5px;height:1px;pointer-events:none;
+  background:var(--nav-line);opacity:0;transform:scaleX(.55);
+}
+.top .home-nav > a.top-external {margin-inline-start:.26rem;border-color:var(--nav-external)}
+.top .home-nav .home-github-mark {width:15px;height:15px;flex:none}
+.top .home-nav > a:hover,.top .home-nav > a:focus-visible {color:inherit;background:var(--nav-hover)}
+.top .home-nav > a.top-external:is(:hover,:focus-visible) {border-color:var(--nav-line)}
+.top .home-nav > a:is(:hover,:focus-visible)::after {opacity:1;transform:scaleX(1)}
+.top .home-nav > a:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference) {
+  .top .home-nav > a {transition:background-color .18s ease,border-color .18s ease,transform .15s ease}
+  .top .home-nav > a::after {transition:opacity .15s ease,transform .2s ease}
+  @media (hover:hover) and (pointer:fine) {
+    .top .home-nav > a:hover {transform:translateY(-1px)}
+    .top .home-nav > a:active {transform:translateY(0)}
+  }
+}
+@media (max-width:680px) {
+  .top .home-nav > a {min-height:44px;padding-inline:.46rem}
+  .top .home-nav > a.top-external {margin-inline-start:0}
+}
