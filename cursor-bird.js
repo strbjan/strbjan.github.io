@@ -20,8 +20,8 @@
     [[8,12],[5,15],[3,18],[3,22],[6,22],[7,20],[10,21],[14,15]],
     [[8,12],[4,11],[1,13],[2,16],[7,18],[12,16]],
   ];
-  const frames = [];
-  function paint(c,frame) {
+  const frames = { dark:[], light:[] };
+  function paint(c,frame,glasses) {
     const rect=(color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
     // Tail, body, head and the beak, stepped by integer pixels.
     rect(edge,1,13,9,3);rect(edge,2,16,6,2);rect(shadow,2,14,7,2);
@@ -30,7 +30,14 @@
     rect(edge,13,6,9,10);rect(edge,15,5,6,12);rect(edge,22,8,2,6);
     rect(feather,14,7,8,8);rect(feather,16,6,5,9);rect(breast,19,9,4,5);
     rect(edge,23,10,4,3);rect(feather,24,11,2,1);
-    rect(edge,21,9,1,2);rect(pale,21,9,1,1);
+    if(glasses) {
+      // A single visible lens in profile, with a temple arm tucked behind the ear cup.
+      const frameColor="#181c1d", lens="#32434b", glint="#718d95";
+      rect(frameColor,16,8,7,1);rect(frameColor,19,9,5,2);rect(frameColor,20,11,3,1);
+      rect(lens,20,9,3,1);rect(lens,21,10,2,1);rect(glint,20,9,1,1);
+    } else {
+      rect(edge,21,9,1,2);rect(pale,21,9,1,1);
+    }
     // Hand-drawn pixel step outlines for four wing poses.
     const poly=(path,color)=>{
       c.fillStyle=color;c.beginPath();c.moveTo(...path[0]);
@@ -54,16 +61,16 @@
     rect(edge,11,8,6,1);rect(edge,10,9,8,5);rect(edge,11,14,6,1);
     rect(headband,11,9,5,5);rect(pads,12,10,4,3);rect(lime,13,10,2,3);
   }
-  for(let i=0;i<4;i++) {
+  for(const [theme,sprites] of Object.entries(frames)) for(let i=0;i<4;i++) {
     const surface=document.createElement("canvas");
     surface.width=28;surface.height=24;
     const brush=surface.getContext("2d",{willReadFrequently:true});
-    paint(brush,i);
+    paint(brush,i,theme==="light");
     // Snap partially covered diagonal pixels to the sprite grid.
     const image=brush.getImageData(0,0,28,24);
     for(let j=3;j<image.data.length;j+=4) image.data[j]=image.data[j]>=127?255:0;
     brush.putImageData(image,0,0);
-    frames.push(surface);
+    sprites.push(surface);
   }
   let raf=0,last=0,moved=0,x=0,y=0,px=0,py=0,heading=1,face=1,visible=false,index=-1;
   const clamp=(n,lo,hi)=>Math.min(Math.max(n,lo),Math.max(lo,hi));
@@ -87,8 +94,10 @@
     y+=dy*(1-Math.exp(-dt/135));
     if(Math.abs(dx)>11 && idle<.5) face=Math.sign(dx);
     const pose=Math.floor(t/(idle>.5?105:78))%4;
-    if(index!==pose) {
-      ctx.clearRect(0,0,28,24);ctx.drawImage(frames[pose],0,0);index=pose;
+    const theme=document.documentElement.dataset.theme==="light" ? "light" : "dark";
+    const sprite=pose+(theme==="light" ? 4 : 0);
+    if(index!==sprite) {
+      ctx.clearRect(0,0,28,24);ctx.drawImage(frames[theme][pose],0,0);index=sprite;
     }
     canvas.style.transform=`translate3d(${Math.round(x)-16}px,${Math.round(y)-14}px,0) scaleX(${face})`;
     raf=requestAnimationFrame(frame);
