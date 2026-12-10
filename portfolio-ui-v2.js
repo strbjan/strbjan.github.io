@@ -100,9 +100,10 @@
  }
  button?.addEventListener("click", () => toggleTheme(button));
  for (const link of document.querySelectorAll("[data-language]")) {
-   link.addEventListener("click", () => {
+   link.addEventListener("click", (event) => {
+     if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
      try { localStorage.setItem("jnstbr-lang", link.dataset.language); } catch {}
-     if (location.hash) link.href = link.getAttribute("href").split("#")[0] + location.hash;
+     if (location.hash && root.dataset.page !== "home") link.href = link.getAttribute("href").split("#")[0] + location.hash;
    });
  }
 })();
