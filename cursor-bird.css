@@ -11,10 +11,10 @@
 
 .cursor-bird-toggle {
   display:inline-grid;place-items:center;min-width:36px;min-height:36px;padding:0;
-  background:transparent;color:inherit;border:1px solid currentColor;border-radius:4px;
+  background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 33%,transparent);border-radius:4px;
   cursor:pointer;vertical-align:middle;
 }
-.cursor-bird-toggle svg{width:20px;height:20px}
+.cursor-bird-toggle svg{width:28px;height:28px}
 .cursor-bird-toggle[aria-pressed="false"] svg{opacity:.55}
 .cursor-bird-toggle:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 .cursor-bird-toggle[hidden]{display:none}

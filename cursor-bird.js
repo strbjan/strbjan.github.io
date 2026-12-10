@@ -19,7 +19,7 @@
   toggle.type="button";
   toggle.setAttribute("aria-label",isEnglish ? "Cursor bird" : "Cursor-Vogel");
   toggle.title=isEnglish ? "Toggle the cursor bird" : "Cursor-Vogel ein- oder ausblenden";
-  toggle.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M5 2h7v1h2v4h1v3h-2v3h-2v1H5v-2H3V7h1V4h1z"/><path fill="#dca064" d="M7 5h5v2h2v2h-2v3H7z"/><path fill="#84b89a" d="M6 3h6v1H6zM4 7h3v4H4z"/><path fill="#d9ed86" d="M5 8h1v2H5z"/><path fill="#303941" d="M11 7h1v1h-1z"/></svg>';
+  toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#202820" d="M7 1h11v2h3v3h1v5h2v5h-3v3h-2v3H8v-2H5v-2H3v-2H1V8h2V5h2V3h2Z"/><path fill="#9ccbb0" d="M7 2h11v2h2v4h-2V5H8v1H6v3H4V6h2V4h1Z"/><path fill="#e1a468" d="M10 6h7v2h2v4h2v1h2v2h-4v3h-2v2H9v-2H7V9h3Z"/><path fill="#f3cb93" d="M15 12h4v4h-2v3h-5v-2h3z"/><path fill="#1e2822" d="M16 9h2v3h-2z"/><path fill="#f4e3b8" d="M16 9h1v1h-1z"/><path fill="#394951" d="M4 8h6v1h2v8h-2v2H4v-2H2v-7h2z"/><path fill="#83b79b" d="M4 10h6v6H4z"/><path fill="#d9ed86" d="M5 11h3v4H5z"/></svg>';
   themeSwitch.insertAdjacentElement("afterend",toggle);
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
