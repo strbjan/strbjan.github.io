@@ -1,0 +1,60 @@
+/* Carbon / Ember is an opt-in homepage palette, not a shared app theme. */
+:root[data-page=home] {
+ --carbon-page:#141414;--carbon-hero:#1c1a18;--carbon-panel:#242220;--carbon-ink:#faf5eb;
+ --carbon-muted:#d8d0c3;--carbon-accent:#ffa34d;--carbon-line:#66615b;
+ --carbon-grid:#a58d76;--carbon-hot:#ff9438;--carbon-peak:#ffc27d;
+}
+:root[data-page=home][data-theme=light] {
+ --carbon-page:#f3f1ed;--carbon-hero:#eeece7;--carbon-panel:#faf9f7;--carbon-ink:#201f1d;
+ --carbon-muted:#514c46;--carbon-accent:#944302;--carbon-line:#a9a199;
+ --carbon-grid:#8f7761;--carbon-hot:#ad4f13;--carbon-peak:#823803;
+}
+:root[data-page=home] {
+ --night:var(--carbon-page);--night2:var(--carbon-panel);--darkline:var(--carbon-line);
+ --cloud:var(--carbon-ink);--hint:var(--carbon-muted);--signal:var(--carbon-accent);
+ --proof-bg:var(--carbon-page);--proof-card:var(--carbon-panel);--proof-fg:var(--carbon-ink);
+ --proof-dim:var(--carbon-muted);--proof-line:var(--carbon-line);--proof-accent:var(--carbon-accent);
+}
+:root[data-page=home] .portfolio-front {
+ --front-bg:var(--carbon-hero);--front-text:var(--carbon-ink);--front-muted:var(--carbon-muted);
+ --front-line:var(--carbon-line);--front-highlight:var(--carbon-accent);--desk-base:var(--carbon-panel);
+ color:var(--carbon-ink);background:var(--carbon-page)
+}
+[data-page=home] .front {background:var(--carbon-hero);overflow:hidden}
+[data-page=home] .front::before {
+ background:linear-gradient(112deg,var(--carbon-page),transparent 80%),
+  repeating-linear-gradient(90deg,transparent 0 57px,color-mix(in srgb,var(--carbon-grid) 12%,transparent) 57px 58px);
+ mask-image:none;
+}
+[data-page=home][data-ember=ready] .front::before {background:linear-gradient(112deg,var(--carbon-page),transparent 77%)}
+[data-page=home] .ember-field {
+ position:absolute;inset:0;pointer-events:none;z-index:-1;width:100%;height:100%;
+ mask-image:linear-gradient(106deg,#0003 6%,#000a 45%,#000 85%);
+}
+[data-page=home] .front-trace,[data-page=home] .front-grid {position:relative}
+[data-page=home] .front h1 em {color:var(--carbon-ink)}
+[data-page=home] .front-tag {border-left:2px solid currentColor;padding-left:.6rem}
+[data-page=home] .front-tag span {display:none}
+[data-page=home] .case-desk {
+ border-top:2px solid var(--carbon-accent);
+ box-shadow:0 12px 37px color-mix(in srgb,var(--carbon-page) 70%,transparent);
+}
+[data-page=home] .front-links a:first-child:link,[data-page=home] .hero-primary:link,
+[data-page=home] .front-links a:first-child:visited,[data-page=home] .hero-primary:visited {
+ background:var(--carbon-accent);color:var(--carbon-page)
+}
+:root[data-page=home] .top .home-nav {
+ --nav-hover:color-mix(in srgb,var(--carbon-accent) 15%,transparent);
+ --nav-line:color-mix(in srgb,var(--carbon-accent) 60%,transparent);
+ --nav-external:var(--carbon-line);
+}
+:root[data-page=home] .top-external,:root[data-page=home] .theme-switch,:root[data-page=home] .language-switch,
+:root[data-page=home] .language-switch a+a {border-color:var(--carbon-line)}
+:root[data-page=home] .language-switch a[aria-current=true],:root[data-page=home] .monogram {
+ background:var(--carbon-accent);color:var(--carbon-page);border-color:var(--carbon-line)
+}
+:root[data-page=home] .theme-switch:hover {background:var(--carbon-panel)}
+[data-page=home] .section-bar .meta,[data-page=home] .tool-band .meta {color:var(--carbon-accent)}
+@media(max-width:760px) {
+ [data-page=home] .ember-field {mask-image:linear-gradient(150deg,#0002 8%,#0008 53%,#000 96%)}
+}
