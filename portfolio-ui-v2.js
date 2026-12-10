@@ -63,7 +63,7 @@
    fadeTimer = setTimeout(() => root.classList.remove("theme-soft-fade"), 270);
  }
  sync();
- function toggleTheme(effect, trigger) {
+ function toggleTheme(trigger) {
    if (active) return;
    const theme = root.dataset.theme === "light" ? "dark" : "light";
    if (reduced.matches || document.visibilityState === "hidden") { apply(theme); return; }
@@ -75,8 +75,7 @@
    const radius = Math.ceil(Math.hypot(Math.max(x, width - x), Math.max(y, height - y))) + 4;
    root.style.setProperty("--theme-reveal-origin", x + "px " + y + "px");
    root.style.setProperty("--theme-reveal-radius", radius + "px");
-   const variation = effect === "eclipse" && theme === "dark" ? "eclipse-close" : effect;
-   root.dataset.themeEffect = variation;
+   root.dataset.themeEffect = theme === "dark" ? "eclipse-close" : "eclipse-open";
    root.classList.add("theme-radial");
    const reset = () => {
      root.classList.remove("theme-radial");
@@ -99,32 +98,7 @@
      fade(theme);
    }
  }
- button?.addEventListener("click", () => toggleTheme("radial", button));
- const top = button?.closest(".top");
- if (top) {
-   const en = root.lang === "en";
-   const group = document.createElement("div");
-   group.className = "theme-lab";
-   group.setAttribute("role", "group");
-   group.setAttribute("aria-label", en ? "Compare theme animations" : "Theme-Animationen vergleichen");
-   const label = document.createElement("span");
-   label.textContent = en ? "Theme preview" : "Theme-Test";
-   group.append(label);
-   const options = [["dimmer","Dimmer"],["wipe",en ? "Diagonal wipe" : "Diagonale"],["eclipse","Eclipse"]];
-   options.forEach(([effect,name],i) => {
-     const choice = document.createElement("button");
-     choice.type = "button";
-     choice.textContent = String(i + 1);
-     choice.dataset.themePreview = effect;
-     choice.title = name;
-     choice.setAttribute("aria-label", (i + 1) + " · " + name);
-     choice.addEventListener("click", () => toggleTheme(effect, choice));
-     group.append(choice);
-   });
-   top.classList.add("top-with-theme-lab");
-   top.append(group);
- }
-
+ button?.addEventListener("click", () => toggleTheme(button));
  for (const link of document.querySelectorAll("[data-language]")) {
    link.addEventListener("click", () => {
      try { localStorage.setItem("jnstbr-lang", link.dataset.language); } catch {}
