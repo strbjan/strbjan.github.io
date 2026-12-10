@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApplyDesk | Jan Strubreiter</title><meta name="description" content="Eine lokale App, die Stellenvorschläge von Bewerbungen trennt und Importe sicher wiederholt."><meta name="theme-color" content="#121716"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="de" href="applydesk.html"><link rel="alternate" hreflang="en" href="applydesk-en.html">
+<script>(()=>{try{const p=localStorage.getItem("jnstbr-theme");document.documentElement.dataset.theme=p==="light"?"light":"dark";}catch{document.documentElement.dataset.theme="dark";}})();</script><link rel="stylesheet" href="portfolio-pages-v2.css">
+</head>
+<body><div class="reading-line" aria-hidden="true"></div>
+<a class="skip" href="#content">Zum Inhalt</a>
+<header class="wrap top">
+<a class="word" href="./" aria-label="Jan Strubreiter, Startseite"><span class="monogram" aria-hidden="true">JS</span><span class="wordname">Jan Strubreiter</span></a>
+<nav aria-label="Hauptnavigation"><a href="./#arbeiten">Projekte</a><a href="profil.html">Profil</a><a class="top-external" href="https://github.com/strbjan">GitHub <span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></nav>
+<div class="site-settings">
+<div class="language-switch" role="group" aria-label="Sprache"><a href="applydesk.html" lang="de" hreflang="de" data-language="de" aria-current="true" aria-label="Deutsch"><svg aria-hidden="true" focusable="false" width="15" height="10" viewBox="0 0 15 10"><path fill="#25252a" d="M0 0h15v4H0z"/><path fill="#e24f49" d="M0 4h15v3H0z"/><path fill="#ffd163" d="M0 7h15v3H0z"/></svg><span>DE</span></a><a href="applydesk-en.html" lang="en" hreflang="en" data-language="en" aria-label="English"><svg aria-hidden="true" focusable="false" width="15" height="10" viewBox="0 0 15 10"><path fill="#26467d" d="M0 0h15v10H0z"/><path stroke="#fff" stroke-width="1.8" d="m0 0 15 10m0-10L0 10"/><path stroke="#fff" stroke-width="3.1" d="M0 5h15M7.5 0v10"/><path stroke="#d95356" stroke-width="1.6" d="M0 5h15M7.5 0v10"/></svg><span>EN</span></a></div>
+<button class="theme-switch" type="button" aria-label="Dunkelmodus" aria-pressed="true" title="Hell/Dunkel umschalten">
+<svg class="theme-sun" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.3"/><path d="M10 1.5v2m0 13v2M1.5 10h2m13 0h2M4 4l1.5 1.5m9 9L16 16M4 16l1.5-1.5m9-9L16 4"/></svg>
+<svg class="theme-moon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12.6A7.4 7.4 0 0 1 7.4 3 7 7 0 1 0 17 12.6Z"/></svg>
+</button></div>
+</header>
+
+<main id="content"><div class="detail-top"><nav class="wrap detail-crumb" aria-label="Brotkrumennavigation"><a href="./#arbeiten">Alle Projekte</a><span aria-hidden="true">/</span><span>ApplyDesk</span></nav></div><div class="work-surface"><div class="wrap detail-layout"><article class="case" id="applydesk">
+<div class="case-title"><p class="meta">03 / C# · LOKALE ANWENDUNG</p><h1>ApplyDesk</h1><div class="project-summary">Bewerbungen organisieren, ohne persönliche Daten in die Cloud zu schicken</div></div>
+<div class="case-grid">
+<figure class="image-panel board"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" aria-label="Originalbild des ApplyDesk-Demoboards öffnen"><img width="1360" height="983" loading="lazy" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" alt="ApplyDesk-Bewerbungsboard mit fünf Statusspalten und fiktiven Stellen."></a><figcaption><span>APPLYDESK / ECHTER APP-SCREENSHOT</span><span>FIKTIVE DATEN</span></figcaption></figure>
+<div class="case-copy"><h2>Was passiert, wenn derselbe Import zweimal durchläuft?</h2><p>ApplyDesk hält Stellenvorschläge und tatsächliche Bewerbungen getrennt. Stabile Ereignis-IDs verhindern doppelte Einträge. Manuelle Notizen und Statusentscheidungen bleiben beim erneuten Import erhalten, und die Bewerbungsdaten bleiben lokal.</p><dl class="facts"><div><dt>Architektur</dt><dd>ASP.NET Core, lokales Board mit Statusverlauf und Importprotokoll</dd></div><div><dt>Beleg</dt><dd>HTTP-Tests für Import, Wiederholung und lokale Speicherung</dd></div></dl><div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/ApplyDesk">Quellcode und lokaler Start <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div></div>
+</div>
+<details class="field-note"><summary>Was ein Import ändern darf und was nicht</summary><div class="note-inner">
+<div><h5>01 / VORSCHLAG</h5><p>Ein importiertes Inserat erscheint unter „Gemerkt“. Es wird keine Bewerbung verschickt.</p></div>
+<div><h5>02 / BESTÄTIGUNG</h5><p>Nur eine eindeutig zugeordnete Bestätigung kann einen passenden, noch nicht weiter bearbeiteten Vorschlag auf „Beworben“ setzen.</p></div>
+<div><h5>03 / WIEDERHOLUNG</h5><p>Stabile Ereignis-IDs werden lokal protokolliert. Ein zweiter Import legt den Eintrag nicht erneut an. <a href="https://github.com/strbjan/dotnet-portfolio/blob/main/ApplyDesk/tests/suggestions.py">Importtest ansehen <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></p></div>
+</div></details></article><nav class="detail-pager" aria-label="Weitere Seiten"><a href="linienlage.html"><small>← ZURÜCK</small><strong>Linienlage Wien</strong></a><a href="profil.html"><small>WEITER →</small><strong>Mein Profil</strong></a></nav></div></div></main>
+<footer class="wrap foot"><span><strong>Jan Strubreiter</strong> <span>Entwicklerportfolio</span></span><div><a href="#content">Nach oben ↑</a><a href="https://github.com/strbjan">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div></footer>
+
+<script defer src="portfolio-ui-v2.js"></script>
+</body></html>

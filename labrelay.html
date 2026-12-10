@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabRelay | Jan Strubreiter</title><meta name="description" content="Was passiert, wenn zwei .NET-Dienste nicht wissen, ob derselbe Befund schon gespeichert wurde?"><meta name="theme-color" content="#121716"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="de" href="labrelay.html"><link rel="alternate" hreflang="en" href="labrelay-en.html">
+<script>(()=>{try{const p=localStorage.getItem("jnstbr-theme");document.documentElement.dataset.theme=p==="light"?"light":"dark";}catch{document.documentElement.dataset.theme="dark";}})();</script><link rel="stylesheet" href="portfolio-pages-v2.css">
+</head>
+<body><div class="reading-line" aria-hidden="true"></div>
+<a class="skip" href="#content">Zum Inhalt</a>
+<header class="wrap top">
+<a class="word" href="./" aria-label="Jan Strubreiter, Startseite"><span class="monogram" aria-hidden="true">JS</span><span class="wordname">Jan Strubreiter</span></a>
+<nav aria-label="Hauptnavigation"><a href="./#arbeiten">Projekte</a><a href="profil.html">Profil</a><a class="top-external" href="https://github.com/strbjan">GitHub <span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></nav>
+<div class="site-settings">
+<div class="language-switch" role="group" aria-label="Sprache"><a href="labrelay.html" lang="de" hreflang="de" data-language="de" aria-current="true" aria-label="Deutsch"><svg aria-hidden="true" focusable="false" width="15" height="10" viewBox="0 0 15 10"><path fill="#25252a" d="M0 0h15v4H0z"/><path fill="#e24f49" d="M0 4h15v3H0z"/><path fill="#ffd163" d="M0 7h15v3H0z"/></svg><span>DE</span></a><a href="labrelay-en.html" lang="en" hreflang="en" data-language="en" aria-label="English"><svg aria-hidden="true" focusable="false" width="15" height="10" viewBox="0 0 15 10"><path fill="#26467d" d="M0 0h15v10H0z"/><path stroke="#fff" stroke-width="1.8" d="m0 0 15 10m0-10L0 10"/><path stroke="#fff" stroke-width="3.1" d="M0 5h15M7.5 0v10"/><path stroke="#d95356" stroke-width="1.6" d="M0 5h15M7.5 0v10"/></svg><span>EN</span></a></div>
+<button class="theme-switch" type="button" aria-label="Dunkelmodus" aria-pressed="true" title="Hell/Dunkel umschalten">
+<svg class="theme-sun" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.3"/><path d="M10 1.5v2m0 13v2M1.5 10h2m13 0h2M4 4l1.5 1.5m9 9L16 16M4 16l1.5-1.5m9-9L16 4"/></svg>
+<svg class="theme-moon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12.6A7.4 7.4 0 0 1 7.4 3 7 7 0 1 0 17 12.6Z"/></svg>
+</button></div>
+</header>
+
+<main id="content"><div class="detail-top"><nav class="wrap detail-crumb" aria-label="Brotkrumennavigation"><a href="./#arbeiten">Alle Projekte</a><span aria-hidden="true">/</span><span>LabRelay</span></nav></div><div class="work-surface"><div class="wrap detail-layout"><article class="case" id="labrelay">
+<div class="case-title"><p class="meta">01 / .NET · ZUSTELLUNG</p><h1>LabRelay</h1><div class="project-summary">Zuverlässige Zustellung zwischen zwei .NET-Diensten</div></div>
+<div class="case-grid">
+<figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Originalbild der LabRelay-Desktop-Demo öffnen"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop zeigt Sender, Empfänger und den Prüfpunkt nach einer verlorenen Bestätigung." fetchpriority="high"></a><figcaption><span>LABRELAY DESKTOP / ECHTER APP-SCREENSHOT</span><span>FIKTIVE DATEN</span></figcaption></figure>
+<div class="case-copy"><h2>Einen Laborbefund zuverlässig zustellen.</h2><p>LabRelay spielt genau diesen Fall mit zwei laufenden .NET-Diensten durch. Der Sender speichert den Auftrag zunächst lokal. Wenn er keine Bestätigung erhält, versucht er es mit derselben ID erneut. Der Empfänger erkennt sie wieder: Der Datensatz landet nur einmal in der Datenbank. Die Demo nutzt synthetische FHIR-R4-Befunde, keine Patientendaten.</p>
+<dl class="facts"><div><dt>Architektur</dt><dd>Zwei ASP.NET-Core-Dienste, getrennte SQLite-Datenbanken</dd></div><div><dt>Beleg</dt><dd>HTTP-Ausfall, Wiederholung und verlorene Bestätigung im Desktop-Demo</dd></div></dl>
+<div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/LabRelay">Quellcode <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a class="primary-link" href="https://github.com/strbjan/dotnet-portfolio/releases/tag/labrelay-desktop-v1.1.0">Für Mac &amp; Windows <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+</div></div>
+<section class="lab-proof" aria-labelledby="lab-proof-title">
+<p class="meta">LABRELAY / FAILURE LAB</p>
+<h2 id="lab-proof-title">Die Praxis hat gespeichert. Das Labor weiß es noch nicht.</h2>
+<div id="delivery-console"><div class="trace">
+<div class="trace-head"><p class="meta">01 / SZENARIO WÄHLEN</p></div>
+<div class="scenario" role="group" aria-label="Zustellszenario wählen"><button type="button" aria-pressed="false" data-scenario="normal">Normal</button><button type="button" aria-pressed="false" data-scenario="outage">Dienst nicht erreichbar</button><button type="button" aria-pressed="true" data-scenario="lost">Antwort verloren</button></div>
+<ol id="scenario-output" class="trace-steps" aria-live="polite">
+<li><span>01 / SENDEN</span><strong>Auftrag lokal gespeichert.</strong></li>
+<li><span>02 / EMPFANG</span><strong>Der Empfänger speichert. Die Antwort kommt nicht an.</strong></li>
+<li><span>03 / WIEDERHOLEN</span><strong>Dieselbe ID. Kein zweiter Datensatz.</strong></li>
+</ol>
+</div>
+<div class="trace-result" aria-live="polite">
+<dl><div><dt>LABOR / SENDESTATUS</dt><dd id="trace-from">Bestätigt · 2 Versuche</dd></div><div><dt>PRAXIS / DATENBANK</dt><dd id="trace-to">Einmal gespeichert</dd></div></dl>
+<p id="trace-hint">Die Praxis bestätigt beim Retry dieselbe ID. Sie wendet die Nachricht nicht erneut an.</p>
+</div></div><p class="lab-note">Vereinfachte Darstellung im Browser. Die Desktop-Demo startet zwei echte Dienste mit getrennten SQLite-Datenbanken und fiktiven Laborbefunden.</p>
+</section>
+<div class="lab-source" aria-label="Technische Entscheidungen und Testbelege">
+<div><p class="meta">01 / LABOR</p><strong>Auftrag und Quittung gemeinsam speichern</strong><p>Eine Transaktion schreibt den lokalen Prüfbeleg und den Zustellauftrag. So kann beim Speichern nicht nur eine der beiden Zeilen übrig bleiben.</p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/TransportStore.cs">Outbox im Quellcode <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+<div><p class="meta">02 / PRAXIS</p><strong>Die ID ist der Beleg, nicht die HTTP-Antwort</strong><p>Die Praxis prüft die Nachrichten-ID dauerhaft in SQLite. Sie kann eine Wiederholung bestätigen, ohne dieselbe Nachricht nochmals anzuwenden.</p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/Practice.cs">Empfänger im Quellcode <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+<div><p class="meta">03 / INTEGRATIONSTEST</p><strong>Den Fehler nach dem Commit auslösen</strong><p>Der Test lässt die Bestätigung ausfallen und prüft nach dem Retry beide Datenbanken. Mehrere Sendeversuche bedeuten nicht mehrere gespeicherte Anwendungen.</p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/scripts/transport_test.py">HTTP-Test lesen <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a> · <a href="https://github.com/strbjan/dotnet-portfolio/actions/workflows/labrelay.yml">CI-Läufe <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+</div>
+</article><nav class="detail-pager" aria-label="Weitere Seiten"><a href="./#arbeiten"><small>← ZURÜCK</small><strong>Alle Projekte</strong></a><a href="linienlage.html"><small>WEITER →</small><strong>Linienlage Wien</strong></a></nav></div></div></main>
+<footer class="wrap foot"><span><strong>Jan Strubreiter</strong> <span>Entwicklerportfolio</span></span><div><a href="#content">Nach oben ↑</a><a href="https://github.com/strbjan">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div></footer>
+<script type="module" src="portfolio-console.js?v=d36ab67c"></script>
+<script defer src="portfolio-ui-v2.js"></script>
+</body></html>
