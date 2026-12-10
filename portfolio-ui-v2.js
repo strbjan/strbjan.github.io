@@ -139,7 +139,20 @@
    shelf.scrollTo({left:leftFor(i),behavior:reduced.matches?"auto":"smooth"});
  };
  prev.addEventListener("click",()=>go(active()-1));next.addEventListener("click",()=>go(active()+1));
- shelf.addEventListener("scroll",update,{passive:true});addEventListener("resize",update,{passive:true});
+ let pendingFrame=0;
+ const scheduleUpdate=()=>{
+   if(pendingFrame) return;
+   pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;update();});
+ };
+ shelf.addEventListener("scroll",scheduleUpdate,{passive:true});
+ window.addEventListener("resize",scheduleUpdate,{passive:true});
+ window.addEventListener("load",scheduleUpdate,{once:true});
+ if("ResizeObserver" in window){
+   const watchLayout=new ResizeObserver(scheduleUpdate);
+   watchLayout.observe(shelf);
+   slides.forEach(slide=>watchLayout.observe(slide));
+ }
+ scheduleUpdate();
  shelf.addEventListener("keydown",event=>{
    if(event.target!==shelf)return;
    const keys={ArrowLeft:active()-1,ArrowRight:active()+1,Home:0,End:slides.length-1};
