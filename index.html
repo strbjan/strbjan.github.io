@@ -5,8 +5,9 @@
 <link rel="alternate" hreflang="de" href="./"><link rel="alternate" hreflang="en" href="en.html">
 <script>(()=>{try{const p=localStorage.getItem("jnstbr-theme");document.documentElement.dataset.theme=p==="light"?"light":"dark";const l=localStorage.getItem("jnstbr-lang");if(l==="en"&&document.documentElement.lang==="de"&&/\/(?:index\.html)?$/.test(location.pathname)&&!location.search&&!location.hash){location.replace(new URL("en.html?view=gallery",location.href));}}catch{document.documentElement.dataset.theme="dark";}})();</script><link rel="stylesheet" href="portfolio-pages-v2.css?v=tools-01">
 <link rel="stylesheet" href="portfolio-proof.css?v=1">
+<link rel="stylesheet" href="portfolio-front-v3.css"><script defer src="portfolio-front-v3.js"></script>
 </head>
-<body><div class="reading-line" aria-hidden="true"></div>
+<body class="portfolio-front"><div class="reading-line" aria-hidden="true"></div>
 <a class="skip" href="#content">Zum Inhalt</a>
 <header class="wrap top" id="top" tabindex="-1">
 <a class="word" href="./?view=gallery" aria-label="Jan Strubreiter, Startseite"><span class="monogram" aria-hidden="true">JS</span><span class="wordname">Jan Strubreiter</span></a>
@@ -19,45 +20,33 @@
 </button></div>
 </header>
 
-<main id="content"><section class="hero wrap" aria-labelledby="name">
-<div class="hero-atmosphere" aria-hidden="true">
-<svg class="ambient-paths" viewBox="0 0 1240 640" fill="none" preserveAspectRatio="xMidYMid slice" focusable="false">
-<defs><linearGradient id="ambient-ink"><stop stop-color="#7c9a84" stop-opacity=".04"/><stop offset=".64" stop-color="#9bb19b" stop-opacity=".25"/><stop offset="1" stop-color="#c5e87f" stop-opacity=".18"/></linearGradient></defs>
-<g stroke="url(#ambient-ink)" vector-effect="non-scaling-stroke" stroke-width="1">
-<path d="M-20 439h152l78 78h214l66-66h206l85-85h164l78 78h244"/>
-<path d="M-20 461h146l78 78h231l67-67h201l85-85h146l77 77h252"/>
-<path d="M-20 489h133l73 73h591l77-77h105l59 59h250"/>
-<path d="M492 -9v86l59 59h230l83-83h184l48 48h164"/>
-<path d="M514 -9v76l49 49h207l83-83h204l48 48h155"/>
-<path d="M660 136v76l43 43h153l96 96h311M1035 446v105l50 50v51"/>
-</g>
-<g fill="#c6e887" fill-opacity=".29"><circle cx="551" cy="136" r="3"/><circle cx="781" cy="136" r="3"/><circle cx="781" cy="366" r="3"/><circle cx="435" cy="539" r="2"/><circle cx="953" cy="351" r="3"/><circle cx="1085" cy="601" r="3"/></g>
-<path class="ambient-pulse" d="M-20 439h152l78 78h214l66-66h206l85-85h164l78 78h244" stroke="#ddff91" stroke-width="1.5" pathLength="100"/>
-</svg></div>
-<div class="hero-copy">
-<p class="meta hero-kicker"><span class="ink-dot" aria-hidden="true"></span> SOFTWAREENTWICKLUNG <span aria-hidden="true">/</span> ÖSTERREICH</p>
-<h1 id="name">Jan<br>Strubreiter<span>.</span></h1>
-<p class="hero-role">C# / .NET <span aria-hidden="true">·</span> Entwicklung &amp; Betrieb</p>
-<p class="intro">Ich entwickle mit C# und .NET. Am BRZ habe ich außerdem IT-Support gemacht. Wenn etwas nicht funktioniert, will ich im Log sehen, wo es schiefläuft, und den Fehler im Test nachstellen können.</p>
-<div class="hero-actions"><a class="hero-primary" href="#arbeiten">Projekte ansehen <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="profil.html">Mein Profil <span aria-hidden="true">→</span></a></div>
+<main id="content">
+<section class="front" aria-labelledby="name">
+<div class="front-trace" aria-hidden="true"><div class="wrap"><span>JS / FOLIO</span><span>WIEN &amp; NIEDERÖSTERREICH</span><span>PROJEKTINDEX / 01–03</span></div></div>
+<div class="front-grid wrap">
+ <div class="front-intro">
+ <p class="front-tag"><span></span>ENTWICKLUNG / IT-BETRIEB</p>
+ <h1 id="name">Jan<br><em>Strubreiter.</em></h1>
+ <p class="front-roles">C# / .NET <span>·</span> Backend &amp; Support</p>
+ <p class="front-text">Ich entwickle mit C# und .NET und habe beim Bundesrechenzentrum Anwendungen betreut. Hier zeige ich an drei Projekten, wie ich Software baue, teste und Fehler eingrenze.</p>
+ <div class="front-links"><a href="#arbeiten">Projekte ansehen <span>↓</span></a><a href="profil.html">Mein Profil <span><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
+ </div>
+ <div class="case-desk">
+  <div class="desk-bar"><strong>DREI PROJEKTE</strong><span>DEMOANSICHT</span></div>
+  <div class="desk-choices" aria-label="Projektvorschau wählen"><a href="labrelay.html" data-case="labrelay"><span>01</span> LabRelay</a><a href="linienlage.html" data-case="linienlage"><span>02</span> Linienlage Wien</a><a href="applydesk.html" data-case="applydesk"><span>03</span> ApplyDesk</a></div>
+  <div class="desk-screens"><article class="desk-case workbench" id="desk-labrelay">
+ <a class="desk-image" href="labrelay.html" aria-label="Fallstudie öffnen: LabRelay"><img src="assets/workbench.webp" alt="" fetchpriority="high" decoding="async"></a>
+ <div class="desk-caption"><div><p>Verlorene Bestätigung · .NET / SQLite</p><h2>Zustellung ohne doppelte Befunde</h2></div><a href="labrelay.html" aria-label="Fallstudie öffnen: LabRelay"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+ </article><article class="desk-case network" id="desk-linienlage" hidden>
+ <a class="desk-image" href="linienlage.html" aria-label="Fallstudie öffnen: Linienlage Wien"><img src="assets/linienlage-network.svg" alt="" loading="lazy" decoding="async"></a>
+ <div class="desk-caption"><div><p>Wiener Linien · Blazor / Open Data</p><h2>Live-Daten von Fahrplan unterscheiden</h2></div><a href="linienlage.html" aria-label="Fallstudie öffnen: Linienlage Wien"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+ </article><article class="desk-case board" id="desk-applydesk" hidden>
+ <a class="desk-image" href="applydesk.html" aria-label="Fallstudie öffnen: ApplyDesk"><img src="assets/dashboard.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="desk-caption"><div><p>Lokaler Import · C# / JSON</p><h2>Bewerbungen und Vorschläge getrennt halten</h2></div><a href="applydesk.html" aria-label="Fallstudie öffnen: ApplyDesk"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+ </article></div>
+ </div>
 </div>
-<aside class="hero-feature" aria-labelledby="featured">
-<div class="feature-top"><span><i></i> 01 / LABRELAY</span><span>ARCHITEKTURSKIZZE</span></div>
-<h2 id="featured">Gespeichert.<br>Aber nicht bestätigt.</h2>
-<div class="feature-diagram" role="img" aria-label="Der Labordienst sendet eine Nachricht an die Praxis. Die Praxis speichert; ihre Antwort geht verloren.">
-<div class="flow-node"><span>01</span><b>LABOR</b><small>Outbox</small></div>
-<div class="flow-edges" aria-hidden="true"><span>HTTP <b>⟶</b></span><span><b>╌</b> ACK fehlt</span></div>
-<div class="flow-node"><span>02</span><b>PRAXIS</b><small>SQLite</small></div>
-</div>
-<p>Eine verlorene HTTP-Antwort darf keinen doppelten Befund erzeugen. Das lässt sich hier Schritt für Schritt nachvollziehen.</p>
-<a class="feature-cta" href="labrelay.html#lab-proof-title">Fehlerfall ausprobieren <span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
-</aside>
 </section>
-<nav class="wrap quick-index" aria-label="Direkt zu den Projekten">
-<a href="labrelay.html"><span>01</span><div><strong>LabRelay</strong><small>Fehlertolerante Zustellung</small></div><b aria-hidden="true">→</b></a>
-<a href="linienlage.html"><span>02</span><div><strong>Linienlage Wien</strong><small>Verkehrsdaten in Echtzeit</small></div><b aria-hidden="true">→</b></a>
-<a href="applydesk.html"><span>03</span><div><strong>ApplyDesk</strong><small>Lokale Daten und sichere Importe</small></div><b aria-hidden="true">→</b></a>
-</nav>
 <div class="work-surface"><section class="wrap home-projects" id="arbeiten" aria-labelledby="selected"><header class="section-bar"><div><p class="meta">01–03 / PROJEKTE</p><h2 id="selected">Ausgewählte Arbeiten</h2></div><p class="section-intro">Drei Projekte, die ich auch im Gespräch vorführen würde.</p></header><div class="shelf-tools"><p class="shelf-hint">Seitlich wischen oder mit den Pfeilen blättern</p><div class="shelf-actions"><output class="shelf-position" aria-live="polite">01 / 03</output><button type="button" aria-controls="project-shelf" aria-label="Vorheriges Projekt" data-shelf-prev disabled><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-controls="project-shelf" aria-label="Nächstes Projekt" data-shelf-next><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div><div class="project-shelf" id="project-shelf" role="region" aria-label="Seitlich blätterbare Projektvorschauen" tabindex="0"><article id="labrelay" class="project-preview"><a href="labrelay.html"><div class="preview-media"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop zeigt Sender, Empfänger und den Prüfpunkt nach einer verlorenen Bestätigung." loading="lazy" decoding="async"></div><div class="preview-copy"><p class="meta">01 / .NET-ZUSTELLUNG</p><h3>LabRelay</h3><p>Was passiert, wenn zwei .NET-Dienste nicht wissen, ob derselbe Befund schon gespeichert wurde?</p><span class="preview-link">Fallstudie öffnen <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a></article>
 <article id="linienlage" class="project-preview"><a href="linienlage.html"><div class="preview-media"><figure class="map-panel"><div class="map-head"><span>WIEN / NETZKARTE</span><span>8 LINIEN · 168 STATIONEN</span></div><img src="assets/linienlage-network.svg" alt="Echte Linienverläufe und ausgewählte Stationen in Wien aus den Linienlage-Netzdaten." width="750" height="680" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 42%;"><figcaption class="map-head"><span>STATISCHE VORSCHAU · NICHT LIVE</span><span>STADT WIEN / WIENER LINIEN · CC BY 4.0</span></figcaption></figure></div><div class="preview-copy"><p class="meta">02 / BLAZOR · OPEN DATA</p><h3>Linienlage Wien</h3><p>Eine Wiener Öffi-Karte, die Live-Daten, Fahrplan und ältere Daten klar auseinanderhält.</p><span class="preview-link">Fallstudie öffnen <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a></article>
 <article id="applydesk" class="project-preview"><a href="applydesk.html"><div class="preview-media"><img width="1360" height="983" loading="lazy" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" alt="ApplyDesk-Bewerbungsboard mit fünf Statusspalten und fiktiven Stellen."></div><div class="preview-copy"><p class="meta">03 / C# · LOKALE DATEN</p><h3>ApplyDesk</h3><p>Eine lokale App, die Stellenvorschläge von Bewerbungen trennt und Importe sicher wiederholt.</p><span class="preview-link">Fallstudie öffnen <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a></article></div></section></div><section class="proof-surface" aria-labelledby="proof-index-title"><div class="wrap proof-index">

@@ -5,8 +5,9 @@
 <link rel="alternate" hreflang="de" href="./"><link rel="alternate" hreflang="en" href="en.html">
 <script>(()=>{try{const p=localStorage.getItem("jnstbr-theme");document.documentElement.dataset.theme=p==="light"?"light":"dark";const l=localStorage.getItem("jnstbr-lang");if(l==="en"&&document.documentElement.lang==="de"&&/\/(?:index\.html)?$/.test(location.pathname)&&!location.search&&!location.hash){location.replace(new URL("en.html?view=gallery",location.href));}}catch{document.documentElement.dataset.theme="dark";}})();</script><link rel="stylesheet" href="portfolio-pages-v2.css?v=tools-01">
 <link rel="stylesheet" href="portfolio-proof.css?v=1">
+<link rel="stylesheet" href="portfolio-front-v3.css"><script defer src="portfolio-front-v3.js"></script>
 </head>
-<body><div class="reading-line" aria-hidden="true"></div>
+<body class="portfolio-front"><div class="reading-line" aria-hidden="true"></div>
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top" id="top" tabindex="-1">
 <a class="word" href="en.html?view=gallery" aria-label="Jan Strubreiter, home"><span class="monogram" aria-hidden="true">JS</span><span class="wordname">Jan Strubreiter</span></a>
@@ -19,45 +20,33 @@
 </button></div>
 </header>
 
-<main id="content"><section class="hero wrap" aria-labelledby="name">
-<div class="hero-atmosphere" aria-hidden="true">
-<svg class="ambient-paths" viewBox="0 0 1240 640" fill="none" preserveAspectRatio="xMidYMid slice" focusable="false">
-<defs><linearGradient id="ambient-ink"><stop stop-color="#7c9a84" stop-opacity=".04"/><stop offset=".64" stop-color="#9bb19b" stop-opacity=".25"/><stop offset="1" stop-color="#c5e87f" stop-opacity=".18"/></linearGradient></defs>
-<g stroke="url(#ambient-ink)" vector-effect="non-scaling-stroke" stroke-width="1">
-<path d="M-20 439h152l78 78h214l66-66h206l85-85h164l78 78h244"/>
-<path d="M-20 461h146l78 78h231l67-67h201l85-85h146l77 77h252"/>
-<path d="M-20 489h133l73 73h591l77-77h105l59 59h250"/>
-<path d="M492 -9v86l59 59h230l83-83h184l48 48h164"/>
-<path d="M514 -9v76l49 49h207l83-83h204l48 48h155"/>
-<path d="M660 136v76l43 43h153l96 96h311M1035 446v105l50 50v51"/>
-</g>
-<g fill="#c6e887" fill-opacity=".29"><circle cx="551" cy="136" r="3"/><circle cx="781" cy="136" r="3"/><circle cx="781" cy="366" r="3"/><circle cx="435" cy="539" r="2"/><circle cx="953" cy="351" r="3"/><circle cx="1085" cy="601" r="3"/></g>
-<path class="ambient-pulse" d="M-20 439h152l78 78h214l66-66h206l85-85h164l78 78h244" stroke="#ddff91" stroke-width="1.5" pathLength="100"/>
-</svg></div>
-<div class="hero-copy">
-<p class="meta hero-kicker"><span class="ink-dot" aria-hidden="true"></span> SOFTWARE DEVELOPMENT <span aria-hidden="true">/</span> AUSTRIA</p>
-<h1 id="name">Jan<br>Strubreiter<span>.</span></h1>
-<p class="hero-role">C# / .NET <span aria-hidden="true">·</span> Development &amp; operations</p>
-<p class="intro">I work with C# and .NET. My time at Austria’s Federal Computing Centre also included IT support. When something breaks, I want to find it in the logs and reproduce it in a test.</p>
-<div class="hero-actions"><a class="hero-primary" href="#arbeiten">Explore projects <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="about.html">My background <span aria-hidden="true">→</span></a></div>
+<main id="content">
+<section class="front" aria-labelledby="name">
+<div class="front-trace" aria-hidden="true"><div class="wrap"><span>JS / FOLIO</span><span>VIENNA &amp; LOWER AUSTRIA</span><span>PROJECT INDEX / 01–03</span></div></div>
+<div class="front-grid wrap">
+ <div class="front-intro">
+ <p class="front-tag"><span></span>SOFTWARE / IT OPERATIONS</p>
+ <h1 id="name">Jan<br><em>Strubreiter.</em></h1>
+ <p class="front-roles">C# / .NET <span>·</span> Backend &amp; support</p>
+ <p class="front-text">I build with C# and .NET and have supported applications at Austria’s Federal Computing Centre. These three projects show how I build software, test it and track down what went wrong.</p>
+ <div class="front-links"><a href="#arbeiten">Explore projects <span>↓</span></a><a href="about.html">About me <span><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
+ </div>
+ <div class="case-desk">
+  <div class="desk-bar"><strong>THREE PROJECTS</strong><span>DEMO PREVIEW</span></div>
+  <div class="desk-choices" aria-label="Choose project preview"><a href="labrelay-en.html" data-case="labrelay"><span>01</span> LabRelay</a><a href="linienlage-en.html" data-case="linienlage"><span>02</span> Linienlage Wien</a><a href="applydesk-en.html" data-case="applydesk"><span>03</span> ApplyDesk</a></div>
+  <div class="desk-screens"><article class="desk-case workbench" id="desk-labrelay">
+ <a class="desk-image" href="labrelay-en.html" aria-label="Open case study: LabRelay"><img src="assets/workbench.webp" alt="" fetchpriority="high" decoding="async"></a>
+ <div class="desk-caption"><div><p>Lost acknowledgement · .NET / SQLite</p><h2>Reliable delivery without duplicate results</h2></div><a href="labrelay-en.html" aria-label="Open case study: LabRelay"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+ </article><article class="desk-case network" id="desk-linienlage" hidden>
+ <a class="desk-image" href="linienlage-en.html" aria-label="Open case study: Linienlage Wien"><img src="assets/linienlage-network.svg" alt="" loading="lazy" decoding="async"></a>
+ <div class="desk-caption"><div><p>Vienna transit · Blazor / Open Data</p><h2>Distinguish live departures from timetables</h2></div><a href="linienlage-en.html" aria-label="Open case study: Linienlage Wien"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+ </article><article class="desk-case board" id="desk-applydesk" hidden>
+ <a class="desk-image" href="applydesk-en.html" aria-label="Open case study: ApplyDesk"><img src="assets/dashboard.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="desk-caption"><div><p>Local imports · C# / JSON</p><h2>Keep applications separate from job leads</h2></div><a href="applydesk-en.html" aria-label="Open case study: ApplyDesk"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+ </article></div>
+ </div>
 </div>
-<aside class="hero-feature" aria-labelledby="featured">
-<div class="feature-top"><span><i></i> 01 / LABRELAY</span><span>ARCHITECTURE SKETCH</span></div>
-<h2 id="featured">Saved.<br>But not acknowledged.</h2>
-<div class="feature-diagram" role="img" aria-label="The lab sends a message to the practice, which saves it. The acknowledgement is lost.">
-<div class="flow-node"><span>01</span><b>LAB</b><small>Outbox</small></div>
-<div class="flow-edges" aria-hidden="true"><span>HTTP <b>⟶</b></span><span><b>╌</b> ACK lost</span></div>
-<div class="flow-node"><span>02</span><b>PRACTICE</b><small>SQLite</small></div>
-</div>
-<p>A lost HTTP response must not create a duplicate report. See exactly what happens at each step.</p>
-<a class="feature-cta" href="labrelay-en.html#lab-proof-title">Try the failure scenario <span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
-</aside>
 </section>
-<nav class="wrap quick-index" aria-label="Jump to a project">
-<a href="labrelay-en.html"><span>01</span><div><strong>LabRelay</strong><small>Fault-tolerant delivery</small></div><b aria-hidden="true">→</b></a>
-<a href="linienlage-en.html"><span>02</span><div><strong>Linienlage Wien</strong><small>Real-time transit data</small></div><b aria-hidden="true">→</b></a>
-<a href="applydesk-en.html"><span>03</span><div><strong>ApplyDesk</strong><small>Local data and safe imports</small></div><b aria-hidden="true">→</b></a>
-</nav>
 <div class="work-surface"><section class="wrap home-projects" id="arbeiten" aria-labelledby="selected"><header class="section-bar"><div><p class="meta">01–03 / PROJECTS</p><h2 id="selected">Selected work</h2></div><p class="section-intro">Three projects I’d be happy to walk through in an interview.</p></header><div class="shelf-tools"><p class="shelf-hint">Swipe or use the arrow buttons</p><div class="shelf-actions"><output class="shelf-position" aria-live="polite">01 / 03</output><button type="button" aria-controls="project-shelf" aria-label="Previous project" data-shelf-prev disabled><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-controls="project-shelf" aria-label="Next project" data-shelf-next><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div><div class="project-shelf" id="project-shelf" role="region" aria-label="Swipeable project previews" tabindex="0"><article id="labrelay" class="project-preview"><a href="labrelay-en.html"><div class="preview-media"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop shows the sender, receiver and the checkpoint after a lost acknowledgement." loading="lazy" decoding="async"></div><div class="preview-copy"><p class="meta">01 / .NET DELIVERY</p><h3>LabRelay</h3><p>Explore what happens when two .NET services disagree about whether a report was saved.</p><span class="preview-link">Read case study <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a></article>
 <article id="linienlage" class="project-preview"><a href="linienlage-en.html"><div class="preview-media"><figure class="map-panel"><div class="map-head"><span>WIEN / NETWORK</span><span>8 LINES · 168 STATIONS</span></div><img src="assets/linienlage-network.svg" alt="Actual routes and selected stations across Vienna from the Linienlage network data." width="750" height="680" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 42%;"><figcaption class="map-head"><span>STATIC VIEW · NOT LIVE</span><span>CITY OF VIENNA / WIENER LINIEN · CC BY 4.0</span></figcaption></figure></div><div class="preview-copy"><p class="meta">02 / BLAZOR · OPEN DATA</p><h3>Linienlage Wien</h3><p>Explore a Vienna transit map that marks live, scheduled and stale data differently.</p><span class="preview-link">Read case study <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a></article>
 <article id="applydesk" class="project-preview"><a href="applydesk-en.html"><div class="preview-media"><img width="1360" height="983" loading="lazy" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" alt="ApplyDesk board with five stages and fictional job listings."></div><div class="preview-copy"><p class="meta">03 / C# · LOCAL STORAGE</p><h3>ApplyDesk</h3><p>See how a local app separates leads from applications and keeps imports safe to repeat.</p><span class="preview-link">Read case study <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a></article></div></section></div><section class="proof-surface" aria-labelledby="proof-index-title"><div class="wrap proof-index">
