@@ -96,3 +96,13 @@
 @media (prefers-reduced-motion:reduce) {
   [data-page=home] .desk-choices a {transition:none}
 }
+
+/* Show the full demo board with room around the outer lanes. The frame uses
+   the screenshot's exact background so the inset reads as part of the app. */
+[data-page=home] #desk-applydesk .desk-image {background:#17181c}
+[data-page=home] #desk-applydesk .desk-image img {object-fit:contain;object-position:center}
+@media (max-width:760px) {
+  [data-page=home] #desk-applydesk .desk-image img {
+    width:92%;margin-inline:auto;object-fit:cover;object-position:center 10%;
+  }
+}
