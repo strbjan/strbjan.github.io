@@ -21,7 +21,7 @@
 <main id="content"><div class="detail-top"><nav class="wrap detail-crumb" aria-label="Breadcrumb"><a href="en.html?view=gallery#arbeiten">All projects</a><span aria-hidden="true">/</span><span>LabRelay</span></nav></div><div class="work-surface"><div class="wrap detail-layout"><article class="case" id="labrelay">
 <div class="lab-intro">
 <p class="meta"><!--folio:text01-->LABRELAY / .NET<!--/folio:text01--></p>
-<h1><!--folio:text02-->The report arrived. The reply never did.<!--/folio:text02--></h1>
+<h1><!--folio:text02-->Sent twice. Saved once.<!--/folio:text02--></h1>
 <p class="lab-lede">A practice saves a lab report, but its reply never reaches the lab. If the lab sends the same report again, does the practice end up with two copies?</p>
 </div>
 <section class="lab-proof lab-replay" aria-labelledby="lab-proof-title" data-lab-replay>
@@ -35,10 +35,10 @@
 <div class="lab-actions"><button type="button" data-advance></button></div>
 </div>
 <div class="lab-observation" data-observation aria-live="polite" aria-atomic="true"></div>
-<noscript><p>After the second attempt: 2 persisted rows in the control, 1 in LabRelay. Enable JavaScript to step through both attempts.</p></noscript>
-<p class="lab-note"><!--folio:text13-->The control saves every valid delivery. LabRelay recognises the same message ID.<!--/folio:text13-->
-<!--folio:text14-->This page replays measurements from a local run. It doesn't send any reports.<!--/folio:text14-->
-<a href="labrelay-retry.json">Recorded data (JSON)</a></p>
+<noscript><p>After the second attempt: 2 persisted rows without duplicate protection, 1 with LabRelay. Enable JavaScript to step through both attempts.</p></noscript>
+<p class="lab-note"><!--folio:text13-->The version without duplicate protection saves every delivery again. LabRelay recognises the same message ID.<!--/folio:text13-->
+<!--folio:text14-->Recorded from a local test with two real .NET services and separate SQLite databases. This page doesn't send reports.<!--/folio:text14-->
+<a href="labrelay-retry.json">Recorded data (JSON)</a> · <a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/scripts/retry_comparison.py">Read the comparison test</a></p>
 </section>
 <div class="case-grid lab-desktop">
 <figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Open the original LabRelay desktop screenshot"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop shows the sender, receiver and the checkpoint after a lost acknowledgement." loading="lazy"></a><figcaption><span><!--folio:text03-->LABRELAY DESKTOP / ACTUAL APP SCREENSHOT<!--/folio:text03--></span><span><!--folio:text04-->SYNTHETIC DATA<!--/folio:text04--></span></figcaption></figure>

@@ -21,7 +21,7 @@
 <main id="content"><div class="detail-top"><nav class="wrap detail-crumb" aria-label="Brotkrumennavigation"><a href="./?view=gallery#arbeiten">Alle Projekte</a><span aria-hidden="true">/</span><span>LabRelay</span></nav></div><div class="work-surface"><div class="wrap detail-layout"><article class="case" id="labrelay">
 <div class="lab-intro">
 <p class="meta"><!--folio:text01-->LABRELAY / .NET<!--/folio:text01--></p>
-<h1><!--folio:text02-->Der Befund ist da. Die Bestätigung fehlt.<!--/folio:text02--></h1>
+<h1><!--folio:text02-->Zweimal gesendet. Nur einmal gespeichert.<!--/folio:text02--></h1>
 <p class="lab-lede">Eine Praxis speichert einen Laborbefund, aber die Bestätigung geht verloren. Wenn das Labor denselben Befund noch einmal schickt, landet er dann zweimal in der Praxisakte?</p>
 </div>
 <section class="lab-proof lab-replay" aria-labelledby="lab-proof-title" data-lab-replay>
@@ -35,10 +35,10 @@
 <div class="lab-actions"><button type="button" data-advance></button></div>
 </div>
 <div class="lab-observation" data-observation aria-live="polite" aria-atomic="true"></div>
-<noscript><p>Nach dem zweiten Sendeversuch: 2 gespeicherte Zeilen in der Kontrolle, 1 in LabRelay. Aktiviere JavaScript, um beide Schritte zu sehen.</p></noscript>
-<p class="lab-note"><!--folio:text13-->Die Kontrolle speichert jede gültige Zustellung neu. LabRelay erkennt dieselbe Nachrichten-ID wieder.<!--/folio:text13-->
-<!--folio:text14-->Diese Seite spielt die Messdaten eines lokalen Laufs ab. Sie sendet keine Befunde.<!--/folio:text14-->
-<a href="labrelay-retry.json">Messdaten (JSON)</a></p>
+<noscript><p>Nach dem zweiten Sendeversuch: 2 gespeicherte Zeilen ohne Duplikatschutz, 1 mit LabRelay. Aktiviere JavaScript, um beide Schritte zu sehen.</p></noscript>
+<p class="lab-note"><!--folio:text13-->Die Variante ohne Duplikatschutz speichert jede Zustellung neu. LabRelay erkennt dieselbe Nachrichten-ID wieder.<!--/folio:text13-->
+<!--folio:text14-->Aufzeichnung eines Tests mit zwei echten .NET-Diensten und getrennten SQLite-Datenbanken. Diese Seite sendet keine Befunde.<!--/folio:text14-->
+<a href="labrelay-retry.json">Messdaten (JSON)</a> · <a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/scripts/retry_comparison.py">Test nachlesen</a></p>
 </section>
 <div class="case-grid lab-desktop">
 <figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Originalbild der LabRelay-Desktop-Demo öffnen"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop zeigt Sender, Empfänger und den Prüfpunkt nach einer verlorenen Bestätigung." loading="lazy"></a><figcaption><span><!--folio:text03-->LABRELAY DESKTOP / ECHTER APP-SCREENSHOT<!--/folio:text03--></span><span><!--folio:text04-->FIKTIVE DATEN<!--/folio:text04--></span></figcaption></figure>
