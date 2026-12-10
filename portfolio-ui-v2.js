@@ -45,7 +45,63 @@
  }
 })();
 
-(()=>{const btn=document.querySelector(".theme-switch");const root=document.documentElement;const sync=()=>btn.setAttribute("aria-pressed",String((root.dataset.theme||"dark")==="dark"));sync();btn.addEventListener("click",()=>{const t=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=t;sync();try{localStorage.setItem("jnstbr-theme",t);}catch{}});for(const a of document.querySelectorAll("[data-language]")){a.addEventListener("click",()=>{try{localStorage.setItem("jnstbr-lang",a.dataset.language);}catch{} if(location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});}})();
+(() => {
+ const button = document.querySelector(".theme-switch");
+ const root = document.documentElement;
+ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+ let active = null, fadeTimer = 0;
+ const sync = () => button?.setAttribute("aria-pressed", String(root.dataset.theme !== "light"));
+ function apply(theme) {
+   root.dataset.theme = theme;
+   sync();
+   try { localStorage.setItem("jnstbr-theme", theme); } catch {}
+ }
+ function fade(theme) {
+   clearTimeout(fadeTimer);
+   root.classList.add("theme-soft-fade");
+   apply(theme);
+   fadeTimer = setTimeout(() => root.classList.remove("theme-soft-fade"), 270);
+ }
+ sync();
+ button?.addEventListener("click", () => {
+   if (active) return;
+   const theme = root.dataset.theme === "light" ? "dark" : "light";
+   if (reduced.matches || document.visibilityState === "hidden") { apply(theme); return; }
+   if (typeof document.startViewTransition !== "function" ||
+       !globalThis.CSS?.supports?.("selector(::view-transition-new(root))")) { fade(theme); return; }
+   const rect = button.getBoundingClientRect();
+   const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+   const width = document.documentElement.clientWidth, height = window.innerHeight;
+   const radius = Math.ceil(Math.hypot(Math.max(x, width - x), Math.max(y, height - y))) + 4;
+   root.style.setProperty("--theme-reveal-origin", x + "px " + y + "px");
+   root.style.setProperty("--theme-reveal-radius", radius + "px");
+   root.classList.add("theme-radial");
+   try {
+     const view = document.startViewTransition(() => apply(theme));
+     active = view;
+     view.ready.catch(() => {});
+     const cleanup = () => {
+       if (active !== view) return;
+       active = null;
+       root.classList.remove("theme-radial");
+       root.style.removeProperty("--theme-reveal-origin");
+       root.style.removeProperty("--theme-reveal-radius");
+     };
+     view.finished.then(cleanup, cleanup);
+   } catch {
+     root.classList.remove("theme-radial");
+     root.style.removeProperty("--theme-reveal-origin");
+     root.style.removeProperty("--theme-reveal-radius");
+     fade(theme);
+   }
+ });
+ for (const link of document.querySelectorAll("[data-language]")) {
+   link.addEventListener("click", () => {
+     try { localStorage.setItem("jnstbr-lang", link.dataset.language); } catch {}
+     if (location.hash) link.href = link.getAttribute("href").split("#")[0] + location.hash;
+   });
+ }
+})();
 "use strict";
 (() => {
  const shelf=document.querySelector(".project-shelf");
