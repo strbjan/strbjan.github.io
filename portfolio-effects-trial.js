@@ -4,11 +4,27 @@
   const work = document.querySelector('.home-projects .section-bar');
   if (!tabs.length || !work) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = 'portfolio-effects-trial.css?v=1';
+  css.rel = 'stylesheet'; css.href = 'portfolio-effects-trial.css?v=2';
   css.addEventListener('load',init,{once:true});
   document.head.append(css);
   function init(){
     document.documentElement.dataset.effects = 'trial';
+    const de = document.documentElement.lang === 'de';
+    const strip = document.createElement('div');
+    strip.className = 'trial-strip';
+    strip.innerHTML = '<div class="trial-label"><strong>EFFECTS TRIAL</strong><span></span></div><div class="trial-trace" aria-hidden="true"></div><button type="button"></button>';
+    const trace = strip.querySelector('.trial-trace');
+    const replay = strip.querySelector('button');
+    strip.querySelector('.trial-label span').textContent = de ? 'Projekt wählen oder Puls wiederholen.' : 'Pick a project or replay the pulse.';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const replayLabel = () => {
+      replay.disabled = reduced.matches;
+      replay.textContent = reduced.matches ? (de?'Statisch':'Static') : (de?'Puls wiederholen':'Replay pulse');
+    };
+    reduced.addEventListener('change',replayLabel);
+    replayLabel();
+    tabs[0].parentElement.after(strip);
+    replay.addEventListener('click',()=>{initial=false;show();});
     const ns = 'http://www.w3.org/2000/svg';
     const motifs = new Map([
       ['labrelay', ['M3 19H18V9H31V29H45V19H69', [[3,19],[31,9],[45,29],[69,19]]]],
@@ -19,24 +35,22 @@
     function show() {
       const key = tabs.find(tab => tab.getAttribute('aria-selected') === 'true')?.dataset.case;
       if (!motifs.has(key)) return;
-      const image = document.querySelector('#desk-' + key + ' .desk-image');
-      if (!image) return;
-      for (const old of document.querySelectorAll('.trial-pulse')) old.remove();
-      const [trace, points] = motifs.get(key);
+      if (!document.querySelector('#desk-' + key)) return;
+      const [line, points] = motifs.get(key);
       const svg = document.createElementNS(ns, 'svg');
       svg.setAttribute('class', 'trial-pulse trial-pulse-' + key);
       svg.setAttribute('viewBox', '0 0 74 38');
       svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('focusable', 'false');
       const path = document.createElementNS(ns, 'path');
-      path.setAttribute('d',trace); path.setAttribute('pathLength','1');
+      path.setAttribute('d',line); path.setAttribute('pathLength','1');
       svg.append(path);
       for(const [x,y] of points){
         const dot = document.createElementNS(ns,'circle');
         dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','2');
         svg.append(dot);
       }
-      image.append(svg); last = key;
+      trace.replaceChildren(svg); last = key;
     }
     const getCurrent = () => tabs.find(tab => tab.getAttribute('aria-selected') === 'true')?.dataset.case;
     const tabObserver = new MutationObserver(() => {
@@ -55,6 +69,7 @@
     const ember = new IntersectionObserver(entries=>{
       if(entries.some(entry=>entry.isIntersecting)){work.classList.add('trial-ember');ember.disconnect();}
     },{threshold:.3});
+    work.classList.add('trial-ember-edge');
     ember.observe(work);
   }
 })();
