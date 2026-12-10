@@ -1,12 +1,11 @@
 (() => {
-  const mode = new URLSearchParams(location.search).get('background');
-  if (mode!=='studio' && mode!=='heat') return;
+  const requested = new URLSearchParams(location.search).get('background');
+  if (requested === 'grid') return;
+  const mode = requested === 'studio' || requested === 'heat' ? requested : 'contour';
   const hero = document.querySelector('.front');
   if (!hero) return;
   const root = document.documentElement;
-  const sheet = document.createElement('link');
-  sheet.rel = 'stylesheet';sheet.href = 'portfolio-background-trial.css?v=1';
-  sheet.addEventListener('load',()=>{
+  {
     const layer = document.createElement('div');
     layer.className = 'background-trial';
     layer.setAttribute('aria-hidden','true');
@@ -38,6 +37,5 @@
     window.addEventListener('scroll',scroll,{passive:true});
     reduce.addEventListener('change',()=>update(0,0));
     fine.addEventListener('change',()=>update(0,0));
-  },{once:true});
-  document.head.append(sheet);
+  }
 })();

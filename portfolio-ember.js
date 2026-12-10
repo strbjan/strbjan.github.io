@@ -1,6 +1,6 @@
 (() => {
   const trialBackground=new URLSearchParams(location.search).get('background');
-  if(trialBackground==='studio'||trialBackground==='heat') return;
+  if(trialBackground!=='grid') return;
   const root=document.documentElement;
   const hero=document.querySelector('.front');
   if(!hero) return;
