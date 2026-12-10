@@ -1,0 +1,5 @@
+/* The profile intro has a fixed pale color for dark mode; use the profile's
+   normal readable foreground in light mode, without changing either palette. */
+:root[data-theme=light] .profile .profile-lead {
+  color: var(--cloud);
+}
