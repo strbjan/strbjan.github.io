@@ -15,6 +15,26 @@
 .lab-proof .trace-steps li{background:#20352a;border:0;display:block;padding:clamp(12px,2.1vw,22px);min-height:112px}.lab-proof .trace-steps li span{color:#c3dfab}.lab-proof .trace-steps li strong{font-size:clamp(.9rem,1.7vw,1.09rem);line-height:1.4;margin-top:.35rem}
 .lab-note{color:#ccdbcc;font-size:.86rem;margin:.75rem 0 0;max-width:62ch}.lab-source{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,3vw,34px);margin-top:24px}.lab-source>div{border-top:1px solid var(--rule);padding-top:12px}.lab-source strong{display:block;font-size:1.06rem;margin:.1rem 0}.lab-source p:not(.meta){margin:.35rem 0;color:var(--muted);font-size:.92rem}.lab-source a{font-size:.86rem;font-weight:700}
 @media(max-width:600px){.lab-proof .trace-steps,.lab-source{grid-template-columns:1fr}.lab-proof .trace-steps li{min-height:0}.lab-proof .scenario button{flex:1 1 auto}}
+
+/* Editorial navigation and case-study field notes */
+.hero{position:relative;isolation:isolate;padding-top:clamp(54px,8vw,105px);padding-bottom:clamp(45px,6.8vw,86px)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:10% 0 0 55%;pointer-events:none;background:radial-gradient(ellipse at 63% 46%,#dfe5d6 0%,transparent 68%)}
+.hero-copy .meta{letter-spacing:.14em}.hero .intro{max-width:38ch;text-wrap:pretty}
+.hero-actions{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:1.55rem;font-size:.86rem;font-weight:700}
+.hero-primary{padding:.68rem .95rem;text-decoration:none;background:#20372a;color:#fffdf1;display:inline-flex;align-items:center;gap:1.2rem;min-height:44px}.hero-primary:hover{background:#36553b}
+.hero-secondary{display:inline-flex;align-items:center;min-height:44px}
+.hero-index{padding:15px 18px 4px;background:rgba(252,250,242,.85);border:1px solid #aeb8a9;box-shadow:6px 6px 0 #dce2d3}
+.index-head{padding:.3rem 0 .7rem}.hero-index>a:last-child{border-bottom:0}
+.start-label{display:block;color:var(--forest);font-size:.68rem;letter-spacing:.1em;font-family:ui-monospace,monospace;margin-top:.32rem}
+.project-summary{display:flex;align-items:baseline;gap:8px 17px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:.89rem}
+.field-note{margin-top:24px;border-block:1px solid #b5bdaf}
+.field-note summary{list-style:none;padding:.73rem .25rem;display:flex;align-items:center;gap:.8rem;cursor:pointer;font-weight:710;min-height:46px}.field-note summary::-webkit-details-marker{display:none}
+.field-note summary:before{content:"+";display:grid;place-items:center;flex:0 0 24px;height:24px;color:#294536;border:1px solid #879386}.field-note[open] summary:before{content:"−"}
+.field-note summary:focus-visible{outline:2px solid #3a714b;outline-offset:3px}
+.field-note .note-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 0 16px 2.2rem}
+.note-inner h5{margin:0 0 .4rem;color:#315437;font:660 .71rem/1.35 ui-monospace,monospace;letter-spacing:.08em}
+.note-inner p{margin:0;font-size:.88rem;color:#3e483c}.note-inner a{font-weight:680}
+@media(max-width:750px){.hero:before{inset:8% 0 0 14%}.hero-index{margin-right:6px}.field-note .note-inner{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -25,19 +45,19 @@
 <div class="hero-copy"><p class="meta"><span class="ink-dot"></span> C# / .NET <span class="slash">/</span> ÖSTERREICH</p>
 <h1 id="name">Jan<br>Strubreiter<span>.</span></h1>
 <p class="intro">Ich entwickle mit C# und .NET. Wie sich Software verhält, wenn Daten fehlen, eine Verbindung abbricht oder eine Anfrage zweimal ankommt, interessiert mich genauso wie der Normalfall.</p>
-<a class="text-link" href="#arbeiten">Ausgewählte Arbeiten <span aria-hidden="true">↓</span></a>
+<div class="hero-actions"><a class="hero-primary" href="#lab-proof-title">LabRelay ausprobieren <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#arbeiten">Alle Projekte</a></div>
 </div>
 <aside aria-label="Projektübersicht" class="hero-index">
 <div class="index-head"><span>PROJEKTINDEX</span><span>01—03</span></div>
-<a href="#labrelay"><span>01</span><div><strong>LabRelay</strong><small>Ausfälle und doppelte Zustellung</small></div><b aria-hidden="true">↘</b></a>
-<a href="#linienlage"><span>02</span><div><strong>Linienlage Wien</strong><small>Echtzeit, Fahrplan und Ausfallzustand</small></div><b aria-hidden="true">↘</b></a>
-<a href="#applydesk"><span>03</span><div><strong>ApplyDesk</strong><small>Lokaler Import ohne doppelte Einträge</small></div><b aria-hidden="true">↘</b></a>
+<a href="#labrelay"><span>01</span><div><strong>LabRelay</strong><small>Ausfälle und doppelte Zustellung</small><span class="start-label">INTERAKTIVE FALLSTUDIE</span></div><b aria-hidden="true">↘</b></a>
+<a href="#linienlage"><span>02</span><div><strong>Linienlage Wien</strong><small>Echtzeit, Fahrplan und Ausfallzustand</small><span class="start-label">LIVE-KARTE IM BROWSER</span></div><b aria-hidden="true">↘</b></a>
+<a href="#applydesk"><span>03</span><div><strong>ApplyDesk</strong><small>Lokaler Import ohne doppelte Einträge</small><span class="start-label">DESKTOP UND QUELLCODE</span></div><b aria-hidden="true">↘</b></a>
 </aside>
 </section>
 <section class="wrap projects" id="arbeiten" aria-labelledby="selected">
 <header class="section-bar"><h2 id="selected">Ausgewählte Arbeiten</h2><p class="meta">2026 / CASE STUDIES</p></header>
 <article class="case" id="labrelay">
-<div class="case-title"><p class="meta">01 / .NET · ZUSTELLUNG</p><h3>LabRelay</h3></div>
+<div class="case-title"><p class="meta">01 / .NET · ZUSTELLUNG</p><h3>LabRelay</h3><div class="project-summary">Zuverlässige Zustellung zwischen zwei .NET-Diensten</div></div>
 <div class="case-grid">
 <figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Originalbild der LabRelay-Desktop-Demo öffnen"><img width="1440" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop zeigt Sender, Empfänger und den Prüfpunkt nach einer verlorenen Bestätigung." fetchpriority="high"></a><figcaption><span>LABRELAY DESKTOP / ECHTER APP-SCREENSHOT</span><span>FIKTIVE DATEN</span></figcaption></figure>
 <div class="case-copy"><h4>Was passiert, wenn der Server speichert, die Antwort aber verloren geht?</h4><p>LabRelay spielt genau diesen Fall mit zwei laufenden .NET-Diensten durch. Der Sender speichert den Auftrag zunächst lokal. Wenn er keine Bestätigung erhält, versucht er es mit derselben ID erneut. Der Empfänger erkennt sie wieder: Der Datensatz landet nur einmal in der Datenbank.</p>
@@ -65,20 +85,30 @@
 </div>
 </article>
 <article class="case" id="linienlage">
-<div class="case-title"><p class="meta">02 / BLAZOR · OPEN DATA</p><h3>Linienlage Wien</h3></div>
+<div class="case-title"><p class="meta">02 / BLAZOR · OPEN DATA</p><h3>Linienlage Wien</h3><div class="project-summary">Wiener Öffi-Daten, auch wenn der Live-Feed ausfällt</div></div>
 <div class="case-grid">
 <figure class="map-panel" aria-label="Schematische Illustration der Wiener Linienkarte">
 <div class="map-head"><span>WIEN / NETZKARTE</span><span>SCHEMATISCHE ILLUSTRATION</span></div>
 <svg viewBox="0 0 640 345" aria-hidden="true"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#28434a" stroke-width="1"/></pattern></defs><rect width="640" height="345" fill="url(#grid)"/><path d="M455 -26C414 58 492 98 437 171s69 109 46 191" fill="none" stroke="#2b556a" stroke-width="30"/><path d="M483 -20C445 63 523 94 470 181s60 102 49 184" fill="none" stroke="#284654" stroke-width="5"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M53 268H178L251 194H360L452 102H586" stroke="#bddea9" stroke-width="6"/><path d="M73 80H214L277 143V252L355 313H551" stroke="#76bad3" stroke-width="6"/><path d="M110 304L183 229V151L280 52H538" stroke="#edac91" stroke-width="6"/></g><g stroke="#e1eeeb" fill="#192d31" stroke-width="3"><circle cx="183" cy="263" r="7"/><circle cx="277" cy="194" r="10"/><circle cx="214" cy="80" r="7"/><circle cx="360" cy="194" r="7"/><circle cx="452" cy="102" r="7"/><circle cx="280" cy="52" r="7"/><circle cx="183" cy="151" r="7"/><circle cx="355" cy="313" r="7"/></g><g fill="#e1eeeb" font-size="12" font-family="system-ui,sans-serif"><text x="298" y="215">KNOTEN</text><text x="484" y="98">DONAU</text></g></svg>
 </figure>
-<div class="case-copy"><h4>Eine fehlgeschlagene Abfrage ist nicht dasselbe wie „keine Störung“.</h4><p>Die Karte kombiniert Fahrplandaten mit aktuellen Abfahrten und Meldungen der Wiener Linien. Bei einem Ausfall zeigt sie den letzten brauchbaren Stand mit Zeitstempel. Sie kennzeichnet Planzeiten und trennt Beispieldaten vom Live-Modus.</p><dl class="facts"><div><dt>Architektur</dt><dd>Blazor WebAssembly, ASP.NET Core, EF Core und SQLite</dd></div><div><dt>Beleg</dt><dd>Öffentliche Live-Demo und geprüfte Mac-/Windows-Bundles</dd></div></dl><div class="links"><a href="https://linienlage-wien.aloftlotus16.chatgpt.site/">Live-Demo ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/Linienlage">Quellcode ↗</a></div></div>
-</div></article>
+<div class="case-copy"><h4>Eine fehlgeschlagene Abfrage ist nicht dasselbe wie „keine Störung“.</h4><p>Die Karte kombiniert Fahrplandaten mit aktuellen Abfahrten und Meldungen der Wiener Linien. Bei einem Ausfall zeigt sie den letzten brauchbaren Stand mit Zeitstempel. Sie kennzeichnet Planzeiten und trennt Beispieldaten vom Live-Modus.</p><dl class="facts"><div><dt>Architektur</dt><dd>Blazor WebAssembly, ASP.NET Core, EF Core und SQLite</dd></div><div><dt>Beleg</dt><dd>Öffentliche Live-Demo und geprüfte Mac-/Windows-Bundles</dd></div></dl><div class="links"><a href="https://linienlage-wien.aloftlotus16.chatgpt.site/">Live-Demo ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/releases/tag/linienlage-desktop-v1.1.0">Mac &amp; Windows ↗</a><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/Linienlage">Quellcode ↗</a></div></div>
+</div>
+<details class="field-note"><summary>Drei Zustände. Drei unterschiedliche Aussagen.</summary><div class="note-inner">
+<div><h5>01 / LIVE</h5><p>Die Station zeigt aktuelle Abfahrten aus dem offiziellen Feed. Eine gemeldete Störung auf der Linie bedeutet nicht automatisch, dass jede Station gesperrt ist.</p></div>
+<div><h5>02 / LETZTER STAND</h5><p>Schlägt der Abruf fehl, bleibt eine noch brauchbare Antwort aus SQLite sichtbar. Ihr Alter wird angezeigt.</p></div>
+<div><h5>03 / NICHT VERFÜGBAR</h5><p>Ist kein brauchbarer Stand vorhanden, sagt die App genau das. <a href="https://github.com/strbjan/dotnet-portfolio/tree/main/Linienlage#tests">Tests für Feed-Fehler und Neustart ansehen ↗</a></p></div>
+</div></details></article>
 <article class="case" id="applydesk">
-<div class="case-title"><p class="meta">03 / C# · LOKALE ANWENDUNG</p><h3>ApplyDesk</h3></div>
+<div class="case-title"><p class="meta">03 / C# · LOKALE ANWENDUNG</p><h3>ApplyDesk</h3><div class="project-summary">Bewerbungen organisieren, ohne persönliche Daten in die Cloud zu schicken</div></div>
 <div class="case-grid">
 <figure class="image-panel board"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" aria-label="Originalbild des ApplyDesk-Demoboards öffnen"><img width="1440" height="900" loading="lazy" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/ApplyDesk/docs/dashboard.png" alt="ApplyDesk-Bewerbungsboard mit fünf Statusspalten und fiktiven Stellen."></a><figcaption><span>APPLYDESK / ECHTER APP-SCREENSHOT</span><span>FIKTIVE DATEN</span></figcaption></figure>
-<div class="case-copy"><h4>Was passiert, wenn derselbe Import zweimal durchläuft?</h4><p>ApplyDesk hält Stellenvorschläge und tatsächliche Bewerbungen getrennt. Stabile Ereignis-IDs verhindern doppelte Einträge. Manuelle Notizen und Statusentscheidungen bleiben beim erneuten Import erhalten, und die Bewerbungsdaten bleiben lokal.</p><dl class="facts"><div><dt>Architektur</dt><dd>ASP.NET Core, lokales Board mit Statusverlauf und Importprotokoll</dd></div><div><dt>Beleg</dt><dd>HTTP-Tests für Import, Wiederholung und lokale Speicherung</dd></div></dl><div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/ApplyDesk">Quellcode ↗</a></div></div>
-</div></article>
+<div class="case-copy"><h4>Was passiert, wenn derselbe Import zweimal durchläuft?</h4><p>ApplyDesk hält Stellenvorschläge und tatsächliche Bewerbungen getrennt. Stabile Ereignis-IDs verhindern doppelte Einträge. Manuelle Notizen und Statusentscheidungen bleiben beim erneuten Import erhalten, und die Bewerbungsdaten bleiben lokal.</p><dl class="facts"><div><dt>Architektur</dt><dd>ASP.NET Core, lokales Board mit Statusverlauf und Importprotokoll</dd></div><div><dt>Beleg</dt><dd>HTTP-Tests für Import, Wiederholung und lokale Speicherung</dd></div></dl><div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/ApplyDesk">Quellcode und lokaler Start ↗</a></div></div>
+</div>
+<details class="field-note"><summary>Was ein Import ändern darf und was nicht</summary><div class="note-inner">
+<div><h5>01 / VORSCHLAG</h5><p>Ein importiertes Inserat erscheint unter „Gemerkt“. Es wird keine Bewerbung verschickt.</p></div>
+<div><h5>02 / BESTÄTIGUNG</h5><p>Nur eine eindeutig zugeordnete Bestätigung kann einen passenden, noch nicht weiter bearbeiteten Vorschlag auf „Beworben“ setzen.</p></div>
+<div><h5>03 / WIEDERHOLUNG</h5><p>Stabile Ereignis-IDs werden lokal protokolliert. Ein zweiter Import legt den Eintrag nicht erneut an. <a href="https://github.com/strbjan/dotnet-portfolio/blob/main/ApplyDesk/tests/suggestions.py">Importtest ansehen ↗</a></p></div>
+</div></details></article>
 </section>
 <section class="wrap about" id="profil"><div><p class="meta">ÜBER MICH</p><h2>Entwicklung und Betrieb.</h2></div><div><p>Meine Lehre zum Applikationsentwickler habe ich im Bundesrechenzentrum abgeschlossen. Ich bringe Erfahrung aus der .NET-Entwicklung und dem 2nd- und 3rd-Level-Support mit. An der Kombination gefällt mir, dass man Code nicht nur schreibt, sondern auch versteht, wie er sich im Betrieb verhält.</p><p class="extras">Abseits davon: <a href="https://deepcut-hiphop.aloftlotus16.chatgpt.site/">DEEP CUT</a>, ein spielbares Hip-Hop-Quiz.</p></div></section>
 </main>
