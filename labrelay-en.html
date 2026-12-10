@@ -4,7 +4,7 @@
 <title>LabRelay | Jan Strubreiter</title><meta name="description" content="Explore what happens when two .NET services disagree about whether a report was saved."><meta name="theme-color" content="#121716"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="de" href="labrelay.html"><link rel="alternate" hreflang="en" href="labrelay-en.html">
 <script>(()=>{try{const p=localStorage.getItem("jnstbr-theme");document.documentElement.dataset.theme=p==="light"?"light":"dark";}catch{document.documentElement.dataset.theme="dark";}})();</script><link rel="stylesheet" href="portfolio-pages-v2.css?v=eclipse-01">
-<link rel="stylesheet" href="cursor-bird.css?v=2"><script defer src="cursor-bird.js?v=4"></script><link rel="stylesheet" href="reactive-pointer.css?v=6"><script defer src="reactive-pointer.js?v=4"></script></head>
+<link rel="stylesheet" href="cursor-bird.css?v=2"><script defer src="cursor-bird.js?v=4"></script><link rel="stylesheet" href="reactive-pointer.css?v=6"><script defer src="reactive-pointer.js?v=4"></script><link rel="stylesheet" href="labrelay-retry.css?v=1"></head>
 <body><div class="reading-line" aria-hidden="true"></div>
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top" id="top" tabindex="-1">
@@ -19,30 +19,33 @@
 </header>
 
 <main id="content"><div class="detail-top"><nav class="wrap detail-crumb" aria-label="Breadcrumb"><a href="en.html?view=gallery#arbeiten">All projects</a><span aria-hidden="true">/</span><span>LabRelay</span></nav></div><div class="work-surface"><div class="wrap detail-layout"><article class="case" id="labrelay">
-<div class="case-title"><p class="meta"><!--folio:text01-->01 / .NET · DELIVERY<!--/folio:text01--></p><h1><!--folio:text02-->LabRelay<!--/folio:text02--></h1><div class="project-summary">Reliable delivery between two .NET services</div></div>
-<div class="case-grid">
-<figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Open the original LabRelay desktop screenshot"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop shows the sender, receiver and the checkpoint after a lost acknowledgement." fetchpriority="high"></a><figcaption><span><!--folio:text03-->LABRELAY DESKTOP / ACTUAL APP SCREENSHOT<!--/folio:text03--></span><span><!--folio:text04-->SYNTHETIC DATA<!--/folio:text04--></span></figcaption></figure>
-<div class="case-copy"><h2><!--folio:text05-->Delivering a lab report reliably.<!--/folio:text05--></h2><p><!--folio:text06-->LabRelay recreates this failure across two running .NET services. The sender saves the job locally and retries with the same ID if no acknowledgement arrives. The receiver recognises that ID and stores the record only once. The demo uses synthetic FHIR R4 reports, never patient data.<!--/folio:text06--></p>
+<div class="lab-intro">
+<p class="meta"><!--folio:text01-->LABRELAY / .NET<!--/folio:text01--></p>
+<h1><!--folio:text02-->The report arrived. The reply never did.<!--/folio:text02--></h1>
+<p class="lab-lede">A practice saves a lab report, but its reply never reaches the lab. If the lab sends the same report again, does the practice end up with two copies?</p>
+</div>
+<section class="lab-proof lab-replay" aria-labelledby="lab-proof-title" data-lab-replay>
+<header class="lab-replay-head">
+<div><p class="meta"><!--folio:text11-->HTTP TEST / RECORDED RUN<!--/folio:text11--></p>
+<h2 id="lab-proof-title"><!--folio:text12-->One report, sent twice<!--/folio:text12--></h2></div>
+<p class="lab-fixture">Fictional lab report · No patient data</p>
+</header>
+<div class="lab-stepper" hidden>
+<p class="meta" data-step-label></p>
+<div class="lab-actions"><button type="button" data-advance></button></div>
+</div>
+<div class="lab-observation" data-observation aria-live="polite" aria-atomic="true"></div>
+<noscript><p>After the second attempt: 2 persisted rows in the control, 1 in LabRelay. Enable JavaScript to step through both attempts.</p></noscript>
+<p class="lab-note"><!--folio:text13-->The control saves every valid delivery. LabRelay recognises the same message ID.<!--/folio:text13-->
+<!--folio:text14-->This page replays measurements from a local run. It doesn't send any reports.<!--/folio:text14-->
+<a href="labrelay-retry.json">Recorded data (JSON)</a></p>
+</section>
+<div class="case-grid lab-desktop">
+<figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Open the original LabRelay desktop screenshot"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop shows the sender, receiver and the checkpoint after a lost acknowledgement." loading="lazy"></a><figcaption><span><!--folio:text03-->LABRELAY DESKTOP / ACTUAL APP SCREENSHOT<!--/folio:text03--></span><span><!--folio:text04-->SYNTHETIC DATA<!--/folio:text04--></span></figcaption></figure>
+<div class="case-copy"><h2><!--folio:text05-->Two services, two databases<!--/folio:text05--></h2><p><!--folio:text06-->LabRelay recreates this failure across two running .NET services. The sender saves the job locally and retries with the same ID if no acknowledgement arrives. The receiver recognises that ID and stores the record only once. The demo uses synthetic FHIR R4 reports, never patient data.<!--/folio:text06--></p>
 <dl class="facts"><div><dt><!--folio:text07-->Architecture<!--/folio:text07--></dt><dd><!--folio:text08-->Two ASP.NET Core services with separate SQLite databases<!--/folio:text08--></dd></div><div><dt><!--folio:text09-->Evidence<!--/folio:text09--></dt><dd><!--folio:text10-->HTTP outage, retry and lost acknowledgement in the desktop demo<!--/folio:text10--></dd></div></dl>
 <div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/LabRelay">Source code <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a class="primary-link" href="https://github.com/strbjan/dotnet-portfolio/releases/tag/labrelay-desktop-v1.1.0">Download for Mac &amp; Windows <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
 </div></div>
-<section class="lab-proof" aria-labelledby="lab-proof-title">
-<p class="meta"><!--folio:text11-->LABRELAY / FAILURE LAB<!--/folio:text11--></p>
-<h2 id="lab-proof-title"><!--folio:text12-->The practice saved it. The lab doesn't know yet.<!--/folio:text12--></h2>
-<div id="delivery-console"><div class="trace">
-<div class="trace-head"><p class="meta"><!--folio:text13-->01 / CHOOSE A SCENARIO<!--/folio:text13--></p></div>
-<div class="scenario" role="group" aria-label="Choose a delivery scenario"><button type="button" aria-pressed="false" data-scenario="normal">Normal</button><button type="button" aria-pressed="false" data-scenario="outage">Service unavailable</button><button type="button" aria-pressed="true" data-scenario="lost">Acknowledgement lost</button></div>
-<ol id="scenario-output" class="trace-steps" aria-live="polite">
-<li><span>01 / SEND</span><strong>Job saved locally.</strong></li>
-<li><span>02 / RECEIVE</span><strong>The receiver commits. The response never arrives.</strong></li>
-<li><span>03 / RETRY</span><strong>Same ID. No duplicate record.</strong></li>
-</ol>
-</div>
-<div class="trace-result" aria-live="polite">
-<dl><div><dt>LAB / DELIVERY STATUS</dt><dd id="trace-from">Acknowledged · 2 attempts</dd></div><div><dt>PRACTICE / DATABASE</dt><dd id="trace-to">Saved once</dd></div></dl>
-<p id="trace-hint">The practice acknowledges the same ID on retry without applying the message again.</p>
-</div></div><p class="lab-note"><!--folio:text14-->This browser simulation is simplified. The desktop demo runs two real services with separate SQLite databases and synthetic reports.<!--/folio:text14--></p>
-</section>
 <div class="lab-source" aria-label="Engineering decisions and test evidence">
 <div><p class="meta"><!--folio:text15-->01 / LAB<!--/folio:text15--></p><strong>Save the job and audit receipt together</strong><p><!--folio:text16-->One database transaction writes the audit receipt and the delivery job. Either both rows are saved or neither is.<!--/folio:text16--></p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/TransportStore.cs">Read the outbox code <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
 <div><p class="meta"><!--folio:text17-->02 / PRACTICE<!--/folio:text17--></p><strong>Use the message ID, not the HTTP response</strong><p><!--folio:text18-->The practice checks the durable message ID in SQLite. It can acknowledge a retry without applying the message again.<!--/folio:text18--></p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/Practice.cs">Read the receiver code <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
@@ -50,6 +53,6 @@
 </div>
 </article><nav class="detail-pager" aria-label="More pages"><a href="en.html?view=gallery#arbeiten"><small>← BACK</small><strong>All projects</strong></a><a href="linienlage-en.html"><small>CONTINUE →</small><strong>Linienlage Wien</strong></a></nav></div></div></main>
 <footer class="wrap foot"><span><strong>Jan Strubreiter</strong> <span>Developer portfolio</span></span><div><a href="#top">Back to top ↑</a><a href="https://github.com/strbjan">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div></footer>
-<script type="module" src="portfolio-console.js?v=d36ab67c"></script>
+<script defer src="labrelay-retry.js?v=1"></script>
 <script defer src="portfolio-ui-v2.js?v=eclipse-01"></script>
 </body></html>

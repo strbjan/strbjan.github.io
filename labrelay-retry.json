@@ -1,0 +1,39 @@
+{
+  "reportKey": "demo-lab-a1b2c3d4",
+  "protected": [
+    {
+      "messageId": "msg-da16c880f142a6e45a92755a",
+      "state": "retry",
+      "attempts": 1,
+      "lastOutcome": "ack-timeout",
+      "saved": 1,
+      "duplicateAcks": 0
+    },
+    {
+      "messageId": "msg-da16c880f142a6e45a92755a",
+      "state": "delivered",
+      "attempts": 2,
+      "lastOutcome": "already-applied",
+      "saved": 1,
+      "duplicateAcks": 1
+    }
+  ],
+  "appendOnlyControl": [
+    {
+      "messageId": "msg-da16c880f142a6e45a92755a",
+      "state": "retry",
+      "attempts": 1,
+      "lastOutcome": "ack-timeout",
+      "saved": 1,
+      "duplicateAcks": 0
+    },
+    {
+      "messageId": "msg-da16c880f142a6e45a92755a",
+      "state": "delivered",
+      "attempts": 2,
+      "lastOutcome": "applied",
+      "saved": 2,
+      "duplicateAcks": 0
+    }
+  ]
+}

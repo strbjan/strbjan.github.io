@@ -4,7 +4,7 @@
 <title>LabRelay | Jan Strubreiter</title><meta name="description" content="Was passiert, wenn zwei .NET-Dienste nicht wissen, ob derselbe Befund schon gespeichert wurde?"><meta name="theme-color" content="#121716"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="de" href="labrelay.html"><link rel="alternate" hreflang="en" href="labrelay-en.html">
 <script>(()=>{try{const p=localStorage.getItem("jnstbr-theme");document.documentElement.dataset.theme=p==="light"?"light":"dark";}catch{document.documentElement.dataset.theme="dark";}})();</script><link rel="stylesheet" href="portfolio-pages-v2.css?v=eclipse-01">
-<link rel="stylesheet" href="cursor-bird.css?v=2"><script defer src="cursor-bird.js?v=4"></script><link rel="stylesheet" href="reactive-pointer.css?v=6"><script defer src="reactive-pointer.js?v=4"></script></head>
+<link rel="stylesheet" href="cursor-bird.css?v=2"><script defer src="cursor-bird.js?v=4"></script><link rel="stylesheet" href="reactive-pointer.css?v=6"><script defer src="reactive-pointer.js?v=4"></script><link rel="stylesheet" href="labrelay-retry.css?v=1"></head>
 <body><div class="reading-line" aria-hidden="true"></div>
 <a class="skip" href="#content">Zum Inhalt</a>
 <header class="wrap top" id="top" tabindex="-1">
@@ -19,30 +19,33 @@
 </header>
 
 <main id="content"><div class="detail-top"><nav class="wrap detail-crumb" aria-label="Brotkrumennavigation"><a href="./?view=gallery#arbeiten">Alle Projekte</a><span aria-hidden="true">/</span><span>LabRelay</span></nav></div><div class="work-surface"><div class="wrap detail-layout"><article class="case" id="labrelay">
-<div class="case-title"><p class="meta"><!--folio:text01-->01 / .NET · ZUSTELLUNG<!--/folio:text01--></p><h1><!--folio:text02-->LabRelay<!--/folio:text02--></h1><div class="project-summary">Zuverlässige Zustellung zwischen zwei .NET-Diensten</div></div>
-<div class="case-grid">
-<figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Originalbild der LabRelay-Desktop-Demo öffnen"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop zeigt Sender, Empfänger und den Prüfpunkt nach einer verlorenen Bestätigung." fetchpriority="high"></a><figcaption><span><!--folio:text03-->LABRELAY DESKTOP / ECHTER APP-SCREENSHOT<!--/folio:text03--></span><span><!--folio:text04-->FIKTIVE DATEN<!--/folio:text04--></span></figcaption></figure>
-<div class="case-copy"><h2><!--folio:text05-->Einen Laborbefund zuverlässig zustellen.<!--/folio:text05--></h2><p><!--folio:text06-->LabRelay spielt genau diesen Fall mit zwei laufenden .NET-Diensten durch. Der Sender speichert den Auftrag zunächst lokal. Wenn er keine Bestätigung erhält, versucht er es mit derselben ID erneut. Der Empfänger erkennt sie wieder: Der Datensatz landet nur einmal in der Datenbank. Die Demo nutzt synthetische FHIR-R4-Befunde, keine Patientendaten.<!--/folio:text06--></p>
+<div class="lab-intro">
+<p class="meta"><!--folio:text01-->LABRELAY / .NET<!--/folio:text01--></p>
+<h1><!--folio:text02-->Der Befund ist da. Die Bestätigung fehlt.<!--/folio:text02--></h1>
+<p class="lab-lede">Eine Praxis speichert einen Laborbefund, aber die Bestätigung geht verloren. Wenn das Labor denselben Befund noch einmal schickt, landet er dann zweimal in der Praxisakte?</p>
+</div>
+<section class="lab-proof lab-replay" aria-labelledby="lab-proof-title" data-lab-replay>
+<header class="lab-replay-head">
+<div><p class="meta"><!--folio:text11-->HTTP-TEST / AUFZEICHNUNG<!--/folio:text11--></p>
+<h2 id="lab-proof-title"><!--folio:text12-->Ein Befund, zweimal gesendet<!--/folio:text12--></h2></div>
+<p class="lab-fixture">Fiktiver Laborbefund · Keine Patientendaten</p>
+</header>
+<div class="lab-stepper" hidden>
+<p class="meta" data-step-label></p>
+<div class="lab-actions"><button type="button" data-advance></button></div>
+</div>
+<div class="lab-observation" data-observation aria-live="polite" aria-atomic="true"></div>
+<noscript><p>Nach dem zweiten Sendeversuch: 2 gespeicherte Zeilen in der Kontrolle, 1 in LabRelay. Aktiviere JavaScript, um beide Schritte zu sehen.</p></noscript>
+<p class="lab-note"><!--folio:text13-->Die Kontrolle speichert jede gültige Zustellung neu. LabRelay erkennt dieselbe Nachrichten-ID wieder.<!--/folio:text13-->
+<!--folio:text14-->Diese Seite spielt die Messdaten eines lokalen Laufs ab. Sie sendet keine Befunde.<!--/folio:text14-->
+<a href="labrelay-retry.json">Messdaten (JSON)</a></p>
+</section>
+<div class="case-grid lab-desktop">
+<figure class="image-panel lab"><a href="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" aria-label="Originalbild der LabRelay-Desktop-Demo öffnen"><img width="1136" height="900" src="https://raw.githubusercontent.com/strbjan/dotnet-portfolio/main/LabRelayDesktop/Assets/workbench.webp" alt="LabRelay Desktop zeigt Sender, Empfänger und den Prüfpunkt nach einer verlorenen Bestätigung." loading="lazy"></a><figcaption><span><!--folio:text03-->LABRELAY DESKTOP / ECHTER APP-SCREENSHOT<!--/folio:text03--></span><span><!--folio:text04-->FIKTIVE DATEN<!--/folio:text04--></span></figcaption></figure>
+<div class="case-copy"><h2><!--folio:text05-->Zwei Dienste, zwei Datenbanken<!--/folio:text05--></h2><p><!--folio:text06-->LabRelay spielt genau diesen Fall mit zwei laufenden .NET-Diensten durch. Der Sender speichert den Auftrag zunächst lokal. Wenn er keine Bestätigung erhält, versucht er es mit derselben ID erneut. Der Empfänger erkennt sie wieder: Der Datensatz landet nur einmal in der Datenbank. Die Demo nutzt synthetische FHIR-R4-Befunde, keine Patientendaten.<!--/folio:text06--></p>
 <dl class="facts"><div><dt><!--folio:text07-->Architektur<!--/folio:text07--></dt><dd><!--folio:text08-->Zwei ASP.NET-Core-Dienste, getrennte SQLite-Datenbanken<!--/folio:text08--></dd></div><div><dt><!--folio:text09-->Beleg<!--/folio:text09--></dt><dd><!--folio:text10-->HTTP-Ausfall, Wiederholung und verlorene Bestätigung im Desktop-Demo<!--/folio:text10--></dd></div></dl>
 <div class="links"><a href="https://github.com/strbjan/dotnet-portfolio/tree/main/LabRelay">Quellcode <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a class="primary-link" href="https://github.com/strbjan/dotnet-portfolio/releases/tag/labrelay-desktop-v1.1.0">Für Mac &amp; Windows <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
 </div></div>
-<section class="lab-proof" aria-labelledby="lab-proof-title">
-<p class="meta"><!--folio:text11-->LABRELAY / FAILURE LAB<!--/folio:text11--></p>
-<h2 id="lab-proof-title"><!--folio:text12-->Die Praxis hat gespeichert. Das Labor weiß es noch nicht.<!--/folio:text12--></h2>
-<div id="delivery-console"><div class="trace">
-<div class="trace-head"><p class="meta"><!--folio:text13-->01 / SZENARIO WÄHLEN<!--/folio:text13--></p></div>
-<div class="scenario" role="group" aria-label="Zustellszenario wählen"><button type="button" aria-pressed="false" data-scenario="normal">Normal</button><button type="button" aria-pressed="false" data-scenario="outage">Dienst nicht erreichbar</button><button type="button" aria-pressed="true" data-scenario="lost">Antwort verloren</button></div>
-<ol id="scenario-output" class="trace-steps" aria-live="polite">
-<li><span>01 / SENDEN</span><strong>Auftrag lokal gespeichert.</strong></li>
-<li><span>02 / EMPFANG</span><strong>Der Empfänger speichert. Die Antwort kommt nicht an.</strong></li>
-<li><span>03 / WIEDERHOLEN</span><strong>Dieselbe ID. Kein zweiter Datensatz.</strong></li>
-</ol>
-</div>
-<div class="trace-result" aria-live="polite">
-<dl><div><dt>LABOR / SENDESTATUS</dt><dd id="trace-from">Bestätigt · 2 Versuche</dd></div><div><dt>PRAXIS / DATENBANK</dt><dd id="trace-to">Einmal gespeichert</dd></div></dl>
-<p id="trace-hint">Die Praxis bestätigt beim Retry dieselbe ID. Sie wendet die Nachricht nicht erneut an.</p>
-</div></div><p class="lab-note"><!--folio:text14-->Vereinfachte Darstellung im Browser. Die Desktop-Demo startet zwei echte Dienste mit getrennten SQLite-Datenbanken und fiktiven Laborbefunden.<!--/folio:text14--></p>
-</section>
 <div class="lab-source" aria-label="Technische Entscheidungen und Testbelege">
 <div><p class="meta"><!--folio:text15-->01 / LABOR<!--/folio:text15--></p><strong>Auftrag und Quittung gemeinsam speichern</strong><p><!--folio:text16-->Eine Transaktion schreibt den lokalen Prüfbeleg und den Zustellauftrag. So kann beim Speichern nicht nur eine der beiden Zeilen übrig bleiben.<!--/folio:text16--></p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/TransportStore.cs">Outbox im Quellcode <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
 <div><p class="meta"><!--folio:text17-->02 / PRAXIS<!--/folio:text17--></p><strong>Die ID ist der Beleg, nicht die HTTP-Antwort</strong><p><!--folio:text18-->Die Praxis prüft die Nachrichten-ID dauerhaft in SQLite. Sie kann eine Wiederholung bestätigen, ohne dieselbe Nachricht nochmals anzuwenden.<!--/folio:text18--></p><a href="https://github.com/strbjan/dotnet-portfolio/blob/main/LabRelay/Practice.cs">Empfänger im Quellcode <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
@@ -50,6 +53,6 @@
 </div>
 </article><nav class="detail-pager" aria-label="Weitere Seiten"><a href="./?view=gallery#arbeiten"><small>← ZURÜCK</small><strong>Alle Projekte</strong></a><a href="linienlage.html"><small>WEITER →</small><strong>Linienlage Wien</strong></a></nav></div></div></main>
 <footer class="wrap foot"><span><strong>Jan Strubreiter</strong> <span>Entwicklerportfolio</span></span><div><a href="#top">Nach oben ↑</a><a href="https://github.com/strbjan">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div></footer>
-<script type="module" src="portfolio-console.js?v=d36ab67c"></script>
+<script defer src="labrelay-retry.js?v=1"></script>
 <script defer src="portfolio-ui-v2.js?v=eclipse-01"></script>
 </body></html>

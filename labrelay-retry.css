@@ -1,0 +1,28 @@
+.lab-intro {max-width: 62rem;margin: clamp(2.4rem,7vw,6.6rem) 0 clamp(1.7rem,4vw,3.8rem)}
+.lab-intro h1 {font-size:clamp(2.65rem,6.9vw,6.75rem);letter-spacing:-.06em;line-height:.98;margin:.48em 0 .28em;max-width:14ch;text-wrap:balance}
+.lab-lede {max-width:54ch;font-size:clamp(1.03rem,2.1vw,1.36rem);line-height:1.55;margin-bottom:0}
+.lab-replay {margin:0 0 clamp(3rem,8vw,7.5rem);padding:clamp(1rem,3vw,2.1rem);border-top:3px solid #d8ed9c}
+.lab-replay-head,.lab-stepper {display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.lab-replay-head h2 {margin:.3rem 0 0;font-size:clamp(1.7rem,3.8vw,3.2rem);line-height:1.03}
+.lab-fixture {font:600 .76rem/1.4 system-ui;margin:0}
+.lab-stepper {border-block:1px solid #596c57;margin:1rem 0;padding:.6rem 0}
+.lab-stepper[hidden]{display:none}
+.lab-stepper p {margin:0}
+.lab-actions {display:flex;gap:.45rem;flex-wrap:wrap}
+.lab-actions button {font:inherit;font-weight:700;min-height:44px;padding:.5rem .85rem;color:#17201b;background:#d8ed9c;border:1px solid #d8ed9c;cursor:pointer}
+.lab-actions button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.lab-observation:not(:empty){min-height:14rem}
+.lab-status{margin:0 0 .55rem;line-height:1.35}
+.lab-id{font-size:.77rem;overflow-wrap:anywhere;margin:0 0 .9rem}
+.lab-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #596c57}
+.lab-readout{padding:clamp(.65rem,2.3vw,1.6rem);min-width:0}
+.lab-readout + .lab-readout {border-inline-start:1px solid #596c57}
+.lab-readout h3 {font-size:clamp(.88rem,1.65vw,1.22rem);margin:.1rem 0 .55rem}
+.lab-number {display:block;font-variant-numeric:tabular-nums;font-size:clamp(2.2rem,4.7vw,4.8rem);line-height:1}
+.lab-readout[data-kind=control][data-duplicate] .lab-number{color:#e88e69}
+.lab-readout .meta{margin:.5rem 0 0}
+.lab-readout p:last-child {font-size:.84rem;margin:.75rem 0 0;line-height:1.4}
+.lab-replay .lab-note{font-size:.82rem;margin:1.1rem 0 0;max-width:78ch}
+.lab-note a{white-space:nowrap}
+.lab-desktop {margin-bottom:clamp(2rem,5vw,4.5rem)}
+@media(max-width:420px){.lab-replay{padding:.8rem}.lab-readout{padding:.57rem}.lab-intro h1{font-size:clamp(2.35rem,11vw,2.9rem)}}
