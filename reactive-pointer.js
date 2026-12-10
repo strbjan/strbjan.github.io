@@ -18,7 +18,7 @@
 
   const noTrail="input,textarea,select,iframe,[contenteditable]:not([contenteditable='false']),[role='textbox'],[role='slider']";
   const palette={dark:["#dbe38e","#87cda4","#81bcd4","#e1a97b"],light:["#887044","#4d8170","#487293","#ad6847"]};
-  const life=150, maxLength=52, maxJump=44;
+  const life=185, maxLength=52, maxJump=280;
   let points=[], frame=0, distance=0;
   function reset() {
     cancelAnimationFrame(frame);
@@ -32,11 +32,11 @@
     if(points.length<2 || !eligible.matches || document.hidden) { if(points.length===0 || !eligible.matches || document.hidden) reset();else layer.hidden=true;return; }
     const last=points.at(-1), originX=last.x-half, originY=last.y-half;
     brush.clearRect(0,0,size,size);
-    brush.lineWidth=1.45;brush.lineCap="round";
+    brush.lineWidth=1.65;brush.lineCap="round";
     const colors=palette[root.dataset.theme==="light" ? "light" : "dark"];
     for(let i=1;i<points.length;i++){
       const a=points[i-1],b=points[i];
-      brush.globalAlpha=Math.min(1,Math.max(0,1-(now-b.at)/life))*.65;
+      brush.globalAlpha=Math.min(1,Math.max(0,1-(now-b.at)/life))*.76;
       brush.strokeStyle=colors[Math.floor((b.distance%64)/16)];
       brush.beginPath();brush.moveTo(a.x-originX,a.y-originY);brush.lineTo(b.x-originX,b.y-originY);brush.stroke();
     }
@@ -54,6 +54,16 @@
     if(last){
       const step=Math.hypot(x-last.x,y-last.y);
       if(step<2) return;
+      // Fast mouse events can be farther apart than the whole trail. Keep just
+      // the last short part, with intermediate samples so its colors still vary.
+      const unitX=(x-last.x)/step, unitY=(y-last.y)/step;
+      const start=Math.max(0,step-maxLength);
+      if(start){
+        points=[{x:last.x+unitX*start,y:last.y+unitY*start,at,distance:distance+start}];
+      }
+      for(let offset=start+7;offset<step;offset+=7) {
+        points.push({x:last.x+unitX*offset,y:last.y+unitY*offset,at,distance:distance+offset});
+      }
       distance+=step;
     }
     points.push({x,y,at,distance});
