@@ -1,0 +1,7 @@
+/* The two authentic Windows app captures keep their own proportions. */
+.windows-tool-shot .shot-list{grid-template-columns:minmax(0,1fr)}
+.windows-tool-shot .shot{width:100%;max-width:656px;margin-inline:auto}
+.windows-tool-shot .shot-image{aspect-ratio:656/425}
+.windows-tool-shot--keypress .shot{max-width:400px}
+.windows-tool-shot--keypress .shot-image{aspect-ratio:706/788}
+.windows-tool-shot .shot-note{text-align:center}
