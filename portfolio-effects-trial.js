@@ -1,5 +1,6 @@
 (() => {
-  if (new URLSearchParams(location.search).get('effects') !== 'trial') return;
+  const params=new URLSearchParams(location.search);
+  if (['studio','heat'].includes(params.get('background')) || params.get('effects') !== 'trial') return;
   const tabs = [...document.querySelectorAll('.desk-choices [data-case]')];
   const work = document.querySelector('.home-projects .section-bar');
   if (!tabs.length || !work) return;
