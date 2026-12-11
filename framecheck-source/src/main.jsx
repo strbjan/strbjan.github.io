@@ -93,7 +93,7 @@ function ImportDialog({onClose,onAccept}) {
 }
 function App(){
   const initial=useRef(startState()).current;
-  const [id,setId]=useState(initial.id),[device,setDevice]=useState(initial.device),[theme,setTheme]=useState(initial.theme),[view,setView]=useState(initial.view),[split,setSplit]=useState(initial.split);
+  const [id,setId]=useState(initial.id),[device,setDevice]=useState(initial.device),[theme,setTheme]=useState(initial.theme),[view,setView]=useState(initial.view),[split,setSplit]=useState(initial.split),[reveal,setReveal]=useState(100);
   const [zoom,setZoom]=useState(1),[temp,setTemp]=useState(null),[dialog,setDialog]=useState(false),[toast,setToast]=useState(""),[bounds,setBounds]=useState({w:800,h:600});
   const [focusMode,setFocusMode]=useState(false),[activeRegion,setActiveRegion]=useState(null),[playing,setPlaying]=useState(false),[exporting,setExporting]=useState(false);
   const surface=useRef(null), frame=useRef(null),importBtn=useRef(null), timer=useRef(null), latestLocal=useRef(null), focusBtn=useRef(null), motion=useRef(null);
@@ -154,7 +154,7 @@ function App(){
     if(m[k])switchView(m[k]);
   };window.addEventListener("keydown",key);return ()=>window.removeEventListener("keydown",key);},[dialog,focusMode]);
   function msg(s){setToast(s);clearTimeout(timer.current);timer.current=setTimeout(()=>setToast(""),2500);}
-  function choose(id){stop();setId(id);setView("split");setSplit(id==="overview"?62:50);setZoom(1);if(id==="contrast")setTheme("light");}
+  function choose(id){stop();setId(id);setView("split");setSplit(id==="overview"?62:50);setReveal(100);setZoom(1);if(id==="contrast")setTheme("light");}
   function changeZoom(n){const el=surface.current;const prev=frame.current.getBoundingClientRect();const box=el.getBoundingClientRect();const pos=[(el.scrollLeft+el.clientWidth/2)/Math.max(prev.width,el.clientWidth),(el.scrollTop+el.clientHeight/2)/Math.max(prev.height,el.clientHeight)];setZoom(n);requestAnimationFrame(()=>{const f=frame.current;if(!f)return;el.scrollTo(Math.max(0,pos[0]*Math.max(f.offsetWidth,el.clientWidth)-el.clientWidth/2),Math.max(0,pos[1]*Math.max(f.offsetHeight,box.height)-el.clientHeight/2));});}
   function stop(){if(motion.current!==null)cancelAnimationFrame(motion.current);motion.current=null;setPlaying(false);}
   function switchView(mode){stop();setActiveRegion(null);setView(mode);setZoom(1);surface.current?.scrollTo(0,0);}
@@ -176,7 +176,7 @@ function App(){
   }
   function selectRegion(i){
     const target=marks[i];if(!target)return;
-    stop();setView("diff");setActiveRegion(i);setZoom(1);
+    stop();setView("diff");setActiveRegion(i);setReveal(v=>Math.max(v,Math.min(100,Math.ceil(100*(target.x+target.w)))));setZoom(1);
     requestAnimationFrame(()=>{
       const el=surface.current,f=frame.current;if(!el||!f)return;
       el.scrollTo({top:Math.max(0,(target.y+target.h/2)*f.offsetHeight-el.clientHeight*.5),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
@@ -234,14 +234,22 @@ function App(){
           <div className="surface" ref={surface} data-device={local?"local":device} data-padded={normalization?.padded||undefined} data-zoomed={zoom>1} style={{"--fit-height":fitHeight+"px"}} aria-label="Screenshot canvas" tabIndex={zoom>1?0:undefined}>
             {dual?<div className="dual-stage" ref={frame} style={{width:layoutW,height:h+29,"--width":width+"px","--height":h+"px"}}>
               {["before","after"].map(side=><div className="dual-pane" key={side}><div className="dual-label mono">{side}</div><img src={file(side)} alt={side+" screenshot"} width={pair.w} height={pair.h} draggable="false"/></div>)}
-            </div>:<div className="frame" ref={frame} style={{width,height:h,"--split":split+"%"}}>
-              <img src={file(view==="diff"?"diff":view==="before"?"before":"after")} alt={view==="diff"?"Changed pixels highlighted in lime":view==="before"?"Before screenshot":"After screenshot"} draggable="false" width={pair.w} height={pair.h}/>
+            </div>:<div className="frame" ref={frame} style={{width,height:h,"--split":split+"%","--reveal":reveal+"%"}}>
+              <img src={file(view==="before"?"before":"after")} alt={view==="before"?"Before screenshot":"After screenshot"} draggable="false" width={pair.w} height={pair.h}/>
               {view==="split"&&<><img className="old-layer" src={file("before")} alt="Before screenshot" draggable="false" width={pair.w} height={pair.h}/><div className="divider" aria-hidden="true"><div className="handle"><Icon name="flip" size={20}/></div></div>
               <input className="scrubber" type="range" min="0" max="100" step="1" value={split} aria-label="Before and after divider" onChange={e=>{stop();setSplit(+e.target.value);}}/></>}
-              {view==="diff" && region && <div className="region-box" aria-hidden="true" style={{left:region.x*100+"%",top:region.y*100+"%",width:region.w*100+"%",height:region.h*100+"%"}}><span>{activeRegion+1}</span></div>}
+              {view==="diff"&&<>
+                <div className="diff-reveal">
+                  <img src={file("diff")} alt="Changed pixels highlighted in lime" draggable="false" width={pair.w} height={pair.h}/>
+                  {region&&<div className="region-box" aria-hidden="true" style={{left:region.x*100+"%",top:region.y*100+"%",width:region.w*100+"%",height:region.h*100+"%"}}><span>{activeRegion+1}</span></div>}
+                </div>
+                <div className="divider diff-divider" aria-hidden="true"/>
+                <div className="handle diff-handle" aria-hidden="true"><Icon name="flip" size={20}/></div>
+                <input className="scrubber" type="range" min="0" max="100" step="1" value={reveal} aria-label="Reveal changes" aria-valuetext={reveal===100?"All changes shown":reveal===0?"After screenshot only":reveal+"% of the diff shown"} onChange={e=>setReveal(+e.target.value)}/>
+              </>}
             </div>}
           </div>
-          <div className="view-footer"><span><i className="legend-before"/> Before</span><span><i className="legend-after"/> After</span>{view==="diff"&&<span><i className="legend-diff"/> Changed</span>}<span className="surface-size mono">{pair.w} × {pair.h} px</span></div>
+          <div className="view-footer">{view!=="diff"&&<span><i className="legend-before"/> Before</span>}<span><i className="legend-after"/> After</span>{view==="diff"&&<span><i className="legend-diff"/> Reveal changes · {reveal}%</span>}<span className="surface-size mono">{pair.w} × {pair.h} px</span></div>
           {normalization&&<div className="normalization-note"><strong>Normalized to {pair.w} × {pair.h} px</strong><span>Before {sizeLabel(normalization.originals[0])} px · After {sizeLabel(normalization.originals[1])} px</span><span>{normalization.downsampledForSafety?"Large originals were reduced before comparison. ":""}Centered and downscaled as needed. No crop or stretch.{normalization.padded?" Padding is not scored. Images overlap across "+overlapPercent.toLocaleString("en",{maximumFractionDigits:2})+"% of the canvas.":""}</span></div>}
           <div className="viewer-bottom"><button className="mini-action" onClick={sweep}><Icon name={playing?"stop":"play"} size={14}/>{playing?"Stop sweep":"Play comparison"}</button><button className="mini-action" disabled={exporting} onClick={exportComparison}><Icon name="download" size={15}/>{exporting?"Exporting…":"Export PNG"}</button></div>
         </section>

@@ -88,3 +88,8 @@ dialog .error{color:#ffb1a4}
 }
 .normalization-note{display:grid;gap:3px;padding:8px 11px;border-top:1px solid var(--line);font-size:.77rem;color:var(--muted)}
 .normalization-note strong{color:var(--ink);font-weight:680}
+
+/* The mask and region annotations share the same reveal boundary. */
+.diff-reveal{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal)) 0 0);border-radius:inherit;pointer-events:none}
+.diff-divider{left:var(--reveal)}
+.diff-handle{left:clamp(22px,var(--reveal),calc(100% - 22px));pointer-events:none}
