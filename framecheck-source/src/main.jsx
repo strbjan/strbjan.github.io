@@ -31,10 +31,11 @@ async function loadPicture(file) {
   return bmp;
 }
 function ImportDialog({onClose,onAccept}) {
-  const box=useRef(null);const [files,choose]=useState([]),[status,setStatus]=useState(""),[busy,setBusy]=useState(false);
+  const box=useRef(null);const [files,setFiles]=useState([]),[status,setStatus]=useState(""),[busy,setBusy]=useState(false),[over,setOver]=useState(null);
+  const choose=(i,file)=>{if(!file||busy)return;setStatus("");setFiles(all=>{const next=[...all];next[i]=file;return next;});};
   useEffect(()=>{box.current.showModal();},[]);
   async function submit(e){
-    e.preventDefault();if(busy)return;setBusy(true);setStatus("");
+    e.preventDefault();if(busy||!files[0]||!files[1])return;setBusy(true);setStatus("");
     let a,b,urls=[];
     try {
       a=await loadPicture(files[0]);b=await loadPicture(files[1]);
@@ -55,17 +56,25 @@ function ImportDialog({onClose,onAccept}) {
   }
   return <dialog ref={box} onCancel={e=>{e.preventDefault();onClose();}} aria-labelledby="import-title">
     <form onSubmit={submit}><div className="dialog-head"><div className="eyebrow">LOCAL WORKSPACE</div><button type="button" className="icon-btn" onClick={onClose} aria-label="Close import"><Icon name="close"/></button></div>
-    <h2 id="import-title">Compare your screenshots.</h2><p>No upload, no account. Both files stay in this tab.</p>
-    {["Before","After"].map((txt,i)=><label className="file" key={txt}>{txt}<input type="file" accept="image/png,image/jpeg,image/webp" required onChange={e=>{let f=e.target.files[0];choose(all=>{const next=[...all];next[i]=f;return next;});}}/></label>)}
+    <h2 id="import-title">Compare your screenshots</h2><p>No upload or account. Your screenshots stay in this tab.</p>
+    <div className="import-pair">{["Before","After"].map((txt,i)=><div className="file-slot" key={txt}>
+      <input className="sr-only" id={"import-file-"+i} type="file" aria-label={txt+" screenshot"} accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>choose(i,e.target.files[0])}/>
+      <label className="file" data-over={over===i} data-ready={Boolean(files[i])} htmlFor={"import-file-"+i}
+        onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect=busy?"none":"copy";if(!busy)setOver(i);}}
+        onDragLeave={e=>{if(!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)))setOver(null);}}
+        onDrop={e=>{e.preventDefault();setOver(null);choose(i,e.dataTransfer.files[0]);}}>
+        <Icon name="import"/><strong>{txt}</strong><span>{files[i]?.name??"Choose or drop a file"}</span>
+      </label>
+    </div>)}</div>
     <p className="fine">PNG, JPEG or WebP. Same dimensions, up to 12 MB each.</p>
     <p className="error" role="alert">{status}</p>
-    <button className="primary" disabled={busy}>{busy?"Comparing…":"Compare images"}</button></form>
+    <button className="primary" disabled={busy||!files[0]||!files[1]}>{busy?"Comparing…":"Compare images"}</button></form>
   </dialog>;
 }
 function App(){
   const initial=useRef(startState()).current;
   const [id,setId]=useState(initial.id),[device,setDevice]=useState(initial.device),[theme,setTheme]=useState(initial.theme),[view,setView]=useState(initial.view),[split,setSplit]=useState(initial.split);
-  const [zoom,setZoom]=useState(1),[temp,setTemp]=useState(null),[dialog,setDialog]=useState(false),[toast,setToast]=useState(""),[w,setW]=useState(800);
+  const [zoom,setZoom]=useState(1),[temp,setTemp]=useState(null),[dialog,setDialog]=useState(false),[toast,setToast]=useState(""),[bounds,setBounds]=useState({w:800,h:600});
   const [focusMode,setFocusMode]=useState(false),[activeRegion,setActiveRegion]=useState(null),[playing,setPlaying]=useState(false),[exporting,setExporting]=useState(false);
   const surface=useRef(null), frame=useRef(null),importBtn=useRef(null), timer=useRef(null), latestLocal=useRef(null), focusBtn=useRef(null), motion=useRef(null);
   const release=demos.find(d=>d.id===id)??demos[0];
@@ -84,17 +93,37 @@ function App(){
   };
   const dual=view==="dual";
   const url=local?"Local images":"jnstbr.com"+release.route;
-  const width=Math.max(1,Math.min(dual?(w-36)/2:w-20,device==="phone"&&!local?390:pair.w)*zoom);
+  const fitWidth=Math.max(1,Math.min(
+    (bounds.w-(dual?12:0))/(dual?2:1),
+    (bounds.h-(dual?29:0))*pair.w/pair.h,
+    Math.max(pair.w,device==="phone"&&!local?390:1440)
+  ));
+  const width=Math.floor(fitWidth*zoom);
   const h=width*pair.h/pair.w;
+  const fitHeight=Math.ceil(fitWidth*pair.h/pair.w)+(dual?29:0);
   const layoutW=dual?width*2+12:width;
   const file=key=>local?pair[key]:asset(pair[key]);
-  useLayoutEffect(()=>{const el=surface.current;const obs=new ResizeObserver(([e])=>setW(e.contentRect.width));obs.observe(el);return ()=>obs.disconnect();},[]);
+  useLayoutEffect(()=>{
+    const el=surface.current;
+    const measure=()=>{
+      const style=getComputedStyle(el);
+      const inline=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight);
+      const block=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+      const w=el.offsetWidth-inline-2;
+      const h=focusMode?el.offsetHeight-block-2:Math.min(1200,Math.max(200,window.innerHeight*.84)-block);
+      setBounds(prev=>prev.w===w&&prev.h===h?prev:{w,h});
+    };
+    measure();
+    const obs=new ResizeObserver(measure);obs.observe(el);
+    window.addEventListener("resize",measure);
+    return ()=>{obs.disconnect();window.removeEventListener("resize",measure);};
+  },[focusMode]);
   useEffect(()=>{surface.current.scrollTo(0,0);setActiveRegion(null);stop();},[id,device,theme]);
   useEffect(()=>{if(!focusMode)return;const previous=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=previous;};},[focusMode]);
   useEffect(()=>{if(!local&&!playing){const q=new URLSearchParams({release:id,device,theme,view,split:String(split)});try{history.replaceState(null,"","#"+q);}catch{/* Browser may throttle rapid history writes. */}}},[id,device,theme,view,split,local,playing]);
   useEffect(()=>()=>{latestLocal.current?.urls.forEach(u=>URL.revokeObjectURL(u));clearTimeout(timer.current);cancelAnimationFrame(motion.current);},[]);
   useEffect(()=>{const key=e=>{
-    if(e.key==="Escape" && focusMode) {e.preventDefault();setFocusMode(false);requestAnimationFrame(()=>focusBtn.current?.focus());return;}
+    if(!dialog && e.key==="Escape" && focusMode) {e.preventDefault();setFocusMode(false);requestAnimationFrame(()=>focusBtn.current?.focus());return;}
     if(dialog||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable)return;
     const k=e.key.toLowerCase(),m={s:"split",d:"diff",b:"before",a:"after",v:"dual"};
     if(k==="f"){e.preventDefault();setFocusMode(v=>!v);requestAnimationFrame(()=>focusBtn.current?.focus());}
@@ -161,19 +190,19 @@ function App(){
   function closeImport(){setDialog(false);requestAnimationFrame(()=>importBtn.current?.focus());}
   function accept(result){latestLocal.current?.urls.forEach(u=>URL.revokeObjectURL(u));latestLocal.current=result;setTemp(result);choose("local");closeImport();}
   return <>
-    <header className="mast"><div className="mast-inner"><div className="brand"><img src={asset("mark.svg")} alt="" width="34" height="34"/><span>framecheck<span className="brand-dot">.</span></span></div><span className="studio-label">RELEASE STUDIO</span><div className="mast-actions"><a className="portfolio" href="https://jnstbr.com/">Portfolio</a><button type="button" className="primary import" ref={importBtn} onClick={()=>setDialog(true)}><Icon name="import"/> Compare files</button></div></div></header>
+    <header className="mast"><div className="mast-inner"><div className="brand"><img src={asset("mark.svg")} alt="" width="34" height="34"/><span>framecheck<span className="brand-dot">.</span></span></div><span className="studio-label">RELEASE STUDIO</span><div className="mast-actions"><a className="portfolio" href="https://jnstbr.com/">Portfolio</a></div></div></header>
     <main data-focus={focusMode?"on":"off"}>
-      <section className="lead"><div><div className="eyebrow"><span className="signal"/> VISUAL RELEASE REVIEW</div><h1>{local?"Local comparison":release.name}<span>.</span></h1><p>{local?"Review two screenshots without sending them anywhere.":release.desc}</p></div><div className="lead-meta"><span className="mono">{local?"LOCAL ONLY":"PORTFOLIO / JNSTBR"}</span><span>{local?"Files in this tab":"Two captured releases"}</span></div></section>
+      <section className="lead"><div><div className="eyebrow"><span className="signal"/> VISUAL RELEASE REVIEW</div><h1>{local?"Local comparison":release.name}<span>.</span></h1><p>{local?"Review two screenshots without sending them anywhere.":release.desc}</p></div><div className="lead-meta"><button type="button" className="primary import" ref={importBtn} onClick={()=>setDialog(true)}><Icon name="import"/>{local?"Compare another pair":"Compare your screenshots"}</button><span>Before &amp; after · on this device</span></div></section>
       <div className="workspace">
         <section className="viewer" aria-label="Screenshot comparison">
           <div className="view-toolbar">
             <Segment label="Comparison view" list={[[ "split","Split","split"],["dual","Dual","dual"],["diff","Diff","diff"],["before","Before"],["after","After"]]} value={view} onChange={switchView}/>
             <div className="viewer-tools">
-              <div className="zoom"><button onClick={()=>changeZoom(Math.max(1,zoom-.25))} disabled={zoom<=1} aria-label="Zoom out">−</button><button className="amount" onClick={()=>changeZoom(1)} aria-label="Reset zoom">{Math.round(zoom*100)}%</button><button onClick={()=>changeZoom(Math.min(2.5,zoom+.25))} disabled={zoom>=2.5} aria-label="Zoom in">+</button></div>
+              <div className="zoom"><button onClick={()=>changeZoom(Math.max(1,zoom-.25))} disabled={zoom<=1} aria-label="Zoom out">−</button><button className="amount" onClick={()=>changeZoom(1)} aria-label="Reset to fit" title="Fit entire image">{zoom===1?"Fit":Math.round(zoom*100)+"%"}</button><button onClick={()=>changeZoom(Math.min(2.5,zoom+.25))} disabled={zoom>=2.5} aria-label="Zoom in">+</button></div>
               <button type="button" className="icon-btn focus-toggle" ref={focusBtn} onClick={toggleFocus} aria-pressed={focusMode} aria-label={focusMode?"Exit focus mode":"Enter focus mode"} title={focusMode?"Exit focus mode (Esc)":"Focus mode (F)"}><Icon name={focusMode?"close":"expand"}/></button>
             </div>
           </div>
-          <div className="surface" ref={surface} data-device={local?"local":device} aria-label="Synchronized scroll area" tabIndex="0">
+          <div className="surface" ref={surface} data-device={local?"local":device} data-zoomed={zoom>1} style={{"--fit-height":fitHeight+"px"}} aria-label="Screenshot canvas" tabIndex={zoom>1?0:undefined}>
             {dual?<div className="dual-stage" ref={frame} style={{width:layoutW,height:h+29,"--width":width+"px","--height":h+"px"}}>
               {["before","after"].map(side=><div className="dual-pane" key={side}><div className="dual-label mono">{side}</div><img src={file(side)} alt={side+" screenshot"} width={pair.w} height={pair.h} draggable="false"/></div>)}
             </div>:<div className="frame" ref={frame} style={{width,height:h,"--split":split+"%"}}>

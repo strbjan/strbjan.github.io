@@ -57,3 +57,27 @@ main[data-focus=on] .viewer{position:fixed;inset:clamp(7px,2.4vw,36px);z-index:1
 .review-footer small,.review-muted{color:#c2cbbd;font-size:.76rem;line-height:1.45;margin:0}
 .review-export{min-height:44px}.review-export .mono{font-size:.64rem;color:#dbe59a}
 @media(min-width:601px){.review-panel select,.review-panel textarea{font-size:.84rem}}
+
+/* The comparison itself uses the available space, not a fixed-height crop. */
+.mast-inner,main{max-width:1800px;padding-inline:clamp(16px,3vw,54px)}
+.lead{padding:27px 0 20px}
+.lead-meta{justify-items:end;gap:6px;flex-shrink:0;text-align:right}
+.lead-meta>span{font-size:.77rem}
+.surface,.surface[data-device=desktop]{display:flex;flex-direction:column;justify-content:safe center;padding:8px;max-height:none;min-height:0;height:calc(var(--fit-height) + 16px);overflow:clip;overscroll-behavior:auto}
+.surface .frame,.surface .dual-stage{flex:none}
+.surface[data-zoomed=true]{overflow:auto;overscroll-behavior:contain}
+main[data-focus=on] .surface{height:auto;flex:1 1 0}
+.import-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.file-slot{position:relative;min-width:0}
+.file-slot .file{min-height:117px;display:grid;align-content:center;justify-items:start;padding:12px;border:1px dashed #646d61;border-radius:10px;background:#1f2421;cursor:pointer;line-height:1.28}
+.file-slot .file span{color:var(--muted);font-size:.78rem;font-weight:450;overflow-wrap:anywhere;max-width:100%}
+.file-slot .file[data-over=true],.file-slot .file[data-ready=true],.file-slot .file:hover{border-color:var(--key);background:#292f23}
+.file-slot .file>svg{color:var(--key)}
+.file-slot input:focus-visible+.file{outline:2px solid var(--key);outline-offset:3px}
+dialog .error{color:#ffb1a4}
+@media (max-width:720px){
+  .portfolio{display:inline}
+  .lead{display:grid;gap:12px;padding:15px 0 13px}
+  .lead-meta{display:flex;flex-wrap:wrap;justify-content:start;align-items:center;text-align:left;gap:5px 10px;margin-bottom:0}
+  .lead-meta .primary{min-height:44px}
+}

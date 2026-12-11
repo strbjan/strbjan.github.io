@@ -18,6 +18,12 @@ npm run build
 
 The Vite build emits self-contained static assets for a subdirectory. Screenshots from local uploads are processed in the tab and are never included in the hash or saved to a server. Local files must share dimensions; the comparator bounds the total image size.
 
+## Compare your own screenshots
+
+Select **Compare your screenshots** next to the workspace title. Choose or drop a **Before** and an **After** image (PNG, JPEG or WebP). Both must share exact dimensions and be at most 12 MB each, 5,000 px per edge and 8 megapixels. The comparison is computed in the tab; there is no upload or sign-in.
+
+The viewer begins at **Fit**, showing the whole image at its aspect ratio. Use **+** and **−** to zoom and pan inside the viewer, or select **Fit** to see the entire image again. Focus mode fits to the expanded viewport.
+
 ## Captures
 
 Sources: this portfolio's public Git revisions, not reconstructed mockups. Chromium rendered each side at 1280 × 790 and 390 × 844, with Light/Dark set independently. Homepage captures begin at the project section, while Profile starts at the top. Remote images in the old homepage were served from byte-matched copies in the historical portfolio snapshot. Other external resources were excluded for reproducibility. The phone preset describes viewport size, not hardware. The difference mask flags per-pixel RGB movement above 22/255, not semantic defects. Change regions group adjacent changed tiles. The studio never labels a pixel change a bug automatically.
