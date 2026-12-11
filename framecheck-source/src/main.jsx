@@ -1,11 +1,12 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
-import {scan,localSafety,locateChanges} from "./pixels.js";
+import {scan,locateChanges} from "./pixels.js";
 import data from "./captures.json";
 import digests from "./capture-digests.json";
 import ReviewPanel from "./ReviewPanel.jsx";
 import {fileFingerprint} from "./review.js";
 import {planNormalization,projectRegions} from "./normalization.js";
+import {inspectImage,decodeImage} from "./image-file.js";
 import "./style.css";
 
 const paths={
@@ -25,12 +26,6 @@ function startState(){
   const q=new URLSearchParams(location.hash.slice(1));
   return {id:demos.some(d=>d.id===q.get("release"))?q.get("release"):"overview",device:q.has("device")?(q.get("device")==="phone"?"phone":"desktop"):(matchMedia("(max-width: 600px)").matches?"phone":"desktop"),theme:q.get("theme")==="light"?"light":"dark",view:["diff","before","after","dual"].includes(q.get("view"))?q.get("view"):"split",split:q.has("split")&&Number.isFinite(+q.get("split"))?Math.min(100,Math.max(0,+q.get("split"))):50};
 }
-async function loadPicture(file) {
-  if(!file || !/^image\/(png|jpeg|webp)$/.test(file.type) || file.size>12000000) throw Error("Choose a PNG, JPEG or WebP under 12 MB.");
-  const bmp=await createImageBitmap(file);
-  if(!localSafety(bmp.width,bmp.height)){bmp.close();throw Error("Images must be at most 5,000 px per edge and 8 megapixels.");}
-  return bmp;
-}
 function ImportDialog({onClose,onAccept}) {
   const box=useRef(null);const [files,setFiles]=useState([]),[status,setStatus]=useState(""),[busy,setBusy]=useState(false),[over,setOver]=useState(null);
   const choose=(i,file)=>{if(!file||busy)return;setStatus("");setFiles(all=>{const next=[...all];next[i]=file;return next;});};
@@ -39,8 +34,18 @@ function ImportDialog({onClose,onAccept}) {
     e.preventDefault();if(busy||!files[0]||!files[1])return;setBusy(true);setStatus("");
     let a,b,urls=[];
     try {
-      a=await loadPicture(files[0]);b=await loadPicture(files[1]);
-      const normalization=a.width===b.width&&a.height===b.height?null:planNormalization(a,b);
+      // Inspect both headers before allocating any decoded bitmaps.
+      const firstSize=await inspectImage(files[0]),secondSize=await inspectImage(files[1]);
+      const firstPhoto=await decodeImage(files[0],firstSize);a=firstPhoto.bitmap;
+      const secondPhoto=await decodeImage(files[1],secondSize);b=secondPhoto.bitmap;
+      const downsized=firstPhoto.reduced||secondPhoto.reduced;
+      const normalization=downsized||a.width!==b.width||a.height!==b.height?planNormalization(a,b):null;
+      if(downsized){
+        normalization.processingSizes=normalization.originals;
+        normalization.originals=[firstPhoto.original,secondPhoto.original];
+        normalization.downsampledForSafety=true;
+        normalization.method="center-fit-source-resize-v1";
+      }
       const c=document.createElement("canvas");c.width=normalization?.width??a.width;c.height=normalization?.height??a.height;
       const ctx=c.getContext("2d",{willReadFrequently:true});
       const blob=async()=>{const image=await new Promise(resolve=>c.toBlob(resolve,"image/png"));if(!image)throw Error("Could not create the comparison image.");return image;};
@@ -81,7 +86,7 @@ function ImportDialog({onClose,onAccept}) {
         <Icon name="import"/><strong>{txt}</strong><span>{files[i]?.name??"Choose or drop a file"}</span>
       </label>
     </div>)}</div>
-    <p className="fine">PNG, JPEG or WebP, up to 12 MB each. Different sizes are fitted automatically.</p>
+    <p className="fine">PNG, JPEG or WebP, up to 20 MiB each. Larger images are automatically reduced for comparison.</p>
     <p className="error" role="alert">{status}</p>
     <button className="primary" disabled={busy||!files[0]||!files[1]}>{busy?"Comparing…":"Compare images"}</button></form>
   </dialog>;
@@ -237,7 +242,7 @@ function App(){
             </div>}
           </div>
           <div className="view-footer"><span><i className="legend-before"/> Before</span><span><i className="legend-after"/> After</span>{view==="diff"&&<span><i className="legend-diff"/> Changed</span>}<span className="surface-size mono">{pair.w} × {pair.h} px</span></div>
-          {normalization&&<div className="normalization-note"><strong>Normalized to {pair.w} × {pair.h} px</strong><span>Before {sizeLabel(normalization.originals[0])} px · After {sizeLabel(normalization.originals[1])} px</span><span>Centered and downscaled as needed. No crop or stretch.{normalization.padded?" Padding is not scored. Images overlap across "+overlapPercent.toLocaleString("en",{maximumFractionDigits:2})+"% of the canvas.":""}</span></div>}
+          {normalization&&<div className="normalization-note"><strong>Normalized to {pair.w} × {pair.h} px</strong><span>Before {sizeLabel(normalization.originals[0])} px · After {sizeLabel(normalization.originals[1])} px</span><span>{normalization.downsampledForSafety?"Large originals were reduced before comparison. ":""}Centered and downscaled as needed. No crop or stretch.{normalization.padded?" Padding is not scored. Images overlap across "+overlapPercent.toLocaleString("en",{maximumFractionDigits:2})+"% of the canvas.":""}</span></div>}
           <div className="viewer-bottom"><button className="mini-action" onClick={sweep}><Icon name={playing?"stop":"play"} size={14}/>{playing?"Stop sweep":"Play comparison"}</button><button className="mini-action" disabled={exporting} onClick={exportComparison}><Icon name="download" size={15}/>{exporting?"Exporting…":"Export PNG"}</button></div>
         </section>
         <aside>
