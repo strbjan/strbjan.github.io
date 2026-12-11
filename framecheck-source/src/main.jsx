@@ -1,0 +1,123 @@
+import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
+import {createRoot} from "react-dom/client";
+import {scan,localSafety} from "./pixels.js";
+import data from "./captures.json";
+import "./style.css";
+
+const paths={
+  brand:"M4 8V4h5m11 4V4h-5M4 16v4h5m11-4v4h-5M12 3v18",desktop:"M3 4h18v13H3z m5 17h8m-4-4v4",phone:"M7 2h10v20H7z m4 17h2",
+  sun:"M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11 1.5 1.5M19 5l-1.5 1.5m-11 11L5 19m11-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z",moon:"M20 14A8 8 0 0 1 10 4 8 8 0 1 0 20 14z",
+  split:"M3 5h18v14H3z m9-16v18",diff:"M4 4h16v16H4z M8 8h2m4 0h2M8 12h2m4 0h2m-8 4h2m4 0h2",flip:"M4 8h15l-4-4m5 12H5l4 4",external:"M13 5h6v6m0-6-9 9m7-1v6H5V7h6",import:"M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5",close:"m6 6 12 12M6 18 18 6",copy:"M8 8h12v12H8z M5 16H4V4h12v1",reset:"M4 12a8 8 0 1 1 2 6m-2-2v-4h4",dot:"M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",focus:"M4 8V4h4m12 4V4h-4M4 16v4h4m12-4v4h-4m-4-9v2m-1-1h2",chev:"m9 6 6 6-6 6",help:"M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"
+};
+function Icon({name,size=17}) {return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;}
+function Segment({label,list,value,onChange}) {return <div className="segment" role="group" aria-label={label}>{list.map(([id,text,icon])=><button key={id} type="button" aria-pressed={value===id} onClick={()=>onChange(id)}>{icon&&<Icon name={icon}/>}<span>{text}</span></button>)}</div>;}
+const demos=[
+  {id:"overview",name:"Homepage refresh",route:"/",old:"346756d4562a51727e601c66dff543f93c137ad5",next:"8e4d47e5564d222954fe994765cc1f72db351330",desc:"ApplyDesk moves into the lead, with a redesigned project switcher.",focus:"Project showcase"},
+  {id:"contrast",name:"Profile contrast",route:"/profil.html",old:"f729f1df528a0d5c34dae6816d99c4a7d5e9f25f",next:"346756d4562a51727e601c66dff543f93c137ad5",desc:"The introductory paragraph gets a readable foreground in Light. Dark stays unchanged.",focus:"Introduction"}
+];
+const asset=(url)=>import.meta.env.BASE_URL+url;
+function startState(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  return {id:demos.some(d=>d.id===q.get("release"))?q.get("release"):"overview",device:q.has("device")?(q.get("device")==="phone"?"phone":"desktop"):(matchMedia("(max-width: 600px)").matches?"phone":"desktop"),theme:q.get("theme")==="light"?"light":"dark",view:["diff","before","after"].includes(q.get("view"))?q.get("view"):"split",split:q.has("split")&&Number.isFinite(+q.get("split"))?Math.min(100,Math.max(0,+q.get("split"))):50};
+}
+async function loadPicture(file) {
+  if(!file || !/^image\/(png|jpeg|webp)$/.test(file.type) || file.size>12000000) throw Error("Choose a PNG, JPEG or WebP under 12 MB.");
+  const bmp=await createImageBitmap(file);
+  if(!localSafety(bmp.width,bmp.height)){bmp.close();throw Error("Images must be at most 5,000 px per edge and 8 megapixels.");}
+  return bmp;
+}
+function ImportDialog({onClose,onAccept}) {
+  const box=useRef(null);const [files,choose]=useState([]),[status,setStatus]=useState(""),[busy,setBusy]=useState(false);
+  useEffect(()=>{box.current.showModal();},[]);
+  async function submit(e){
+    e.preventDefault();if(busy)return;setBusy(true);setStatus("");
+    let a,b,urls=[];
+    try {
+      a=await loadPicture(files[0]);b=await loadPicture(files[1]);
+      if(a.width!==b.width||a.height!==b.height)throw Error("Both screenshots need the exact same width and height.");
+      const c=document.createElement("canvas");c.width=a.width;c.height=a.height;
+      const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(a,0,0);const first=ctx.getImageData(0,0,c.width,c.height);
+      ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(b,0,0);const second=ctx.getImageData(0,0,c.width,c.height);
+      const out=ctx.createImageData(c.width,c.height);const changed=scan(first.data,second.data,out.data);ctx.putImageData(out,0,0);
+      const diff=await new Promise(resolve=>c.toBlob(resolve,"image/png"));if(!diff)throw Error("Could not create the difference image.");
+      urls=[files[0],files[1],diff].map(f=>URL.createObjectURL(f));
+      if(!box.current){urls.forEach(u=>URL.revokeObjectURL(u));return;}
+      onAccept({before:urls[0],after:urls[1],diff:urls[2],urls,w:c.width,h:c.height,pct:100*changed/(c.width*c.height),names:files.map(f=>f.name)});
+    } catch(err){urls.forEach(u=>URL.revokeObjectURL(u));setStatus(err.message);}
+    finally{a?.close();b?.close();setBusy(false);}
+  }
+  return <dialog ref={box} onCancel={e=>{e.preventDefault();onClose();}} aria-labelledby="import-title">
+    <form onSubmit={submit}><div className="dialog-head"><div className="eyebrow">LOCAL WORKSPACE</div><button type="button" className="icon-btn" onClick={onClose} aria-label="Close import"><Icon name="close"/></button></div>
+    <h2 id="import-title">Compare your screenshots.</h2><p>No upload, no account. Both files stay in this tab.</p>
+    {["Before","After"].map((txt,i)=><label className="file" key={txt}>{txt}<input type="file" accept="image/png,image/jpeg,image/webp" required onChange={e=>{let f=e.target.files[0];choose(all=>{const next=[...all];next[i]=f;return next;});}}/></label>)}
+    <p className="fine">PNG, JPEG or WebP. Same dimensions, up to 12 MB each.</p>
+    <p className="error" role="alert">{status}</p>
+    <button className="primary" disabled={busy}>{busy?"Comparing…":"Compare images"}</button></form>
+  </dialog>;
+}
+function App(){
+  const initial=useRef(startState()).current;
+  const [id,setId]=useState(initial.id),[device,setDevice]=useState(initial.device),[theme,setTheme]=useState(initial.theme),[view,setView]=useState(initial.view),[split,setSplit]=useState(initial.split);
+  const [zoom,setZoom]=useState(1),[temp,setTemp]=useState(null),[dialog,setDialog]=useState(false),[toast,setToast]=useState(""),[w,setW]=useState(800),[flash,setFlash]=useState(false);
+  const surface=useRef(null), frame=useRef(null),importBtn=useRef(null), timer=useRef(null), latestLocal=useRef(null);
+  const release=demos.find(d=>d.id===id)??demos[0];
+  const local=id==="local" && !!temp;
+  const pair=local?temp:data[id][device][theme];
+  const url=local?"Local images":"jnstbr.com"+release.route;
+  const width=Math.max(1,Math.min(w-20,device==="phone"&&!local?390:pair.w)*zoom);
+  const h=width*pair.h/pair.w;
+  const file=key=>local?pair[key]:asset(pair[key]);
+  useLayoutEffect(()=>{const el=surface.current;const obs=new ResizeObserver(([e])=>setW(e.contentRect.width));obs.observe(el);return ()=>obs.disconnect();},[]);
+  useEffect(()=>{surface.current.scrollTo(0,0);},[id,device,theme]);
+  useEffect(()=>{if(!local){const q=new URLSearchParams({release:id,device,theme,view,split:String(split)});history.replaceState(null,"","#"+q);}},[id,device,theme,view,split,local]);
+  useEffect(()=>()=>{latestLocal.current?.urls.forEach(u=>URL.revokeObjectURL(u));clearTimeout(timer.current);},[]);
+  useEffect(()=>{const key=e=>{
+    if(dialog||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable)return;
+    const k=e.key.toLowerCase(),m={s:"split",d:"diff",b:"before",a:"after"};
+    if(m[k])setView(m[k]);
+  };window.addEventListener("keydown",key);return ()=>window.removeEventListener("keydown",key);},[dialog]);
+  function msg(s){setToast(s);clearTimeout(timer.current);timer.current=setTimeout(()=>setToast(""),2500);}
+  function choose(id){setId(id);setView("split");setSplit(id==="overview"?62:50);setZoom(1);if(id==="contrast")setTheme("light");}
+  function changeZoom(n){const el=surface.current;const prev=frame.current.getBoundingClientRect();const box=el.getBoundingClientRect();const pos=[(el.scrollLeft+el.clientWidth/2)/Math.max(prev.width,el.clientWidth),(el.scrollTop+el.clientHeight/2)/Math.max(prev.height,el.clientHeight)];setZoom(n);requestAnimationFrame(()=>{const f=frame.current;if(!f)return;el.scrollTo(Math.max(0,pos[0]*Math.max(f.offsetWidth,el.clientWidth)-el.clientWidth/2),Math.max(0,pos[1]*Math.max(f.offsetHeight,box.height)-el.clientHeight/2));});}
+  function focus(){setView("split");setSplit(pair.focusSplit??50);const el=surface.current;el.scrollTo({top:Math.max(0,(frame.current.offsetHeight||h)*(pair.focusY??.45)-el.clientHeight*.55),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setFlash(true);setTimeout(()=>setFlash(false),650);}
+  async function copy(){try{await navigator.clipboard.writeText(location.href);msg("Review link copied");}catch{msg("Copy the current URL from your address bar.");}}
+  function closeImport(){setDialog(false);requestAnimationFrame(()=>importBtn.current?.focus());}
+  function accept(result){latestLocal.current?.urls.forEach(u=>URL.revokeObjectURL(u));latestLocal.current=result;setTemp(result);choose("local");closeImport();}
+  return <>
+    <header className="mast"><div className="mast-inner"><div className="brand"><img src={asset("mark.svg")} alt="" width="34" height="34"/><span>framecheck<span className="brand-dot">.</span></span></div><span className="studio-label">RELEASE STUDIO</span><div className="mast-actions"><a className="portfolio" href="https://jnstbr.com/">Portfolio</a><button type="button" className="primary import" ref={importBtn} onClick={()=>setDialog(true)}><Icon name="import"/> Compare files</button></div></div></header>
+    <main>
+      <section className="lead"><div><div className="eyebrow"><span className="signal"/> VISUAL RELEASE REVIEW</div><h1>{local?"Local comparison":release.name}<span>.</span></h1><p>{local?"Review two screenshots without sending them anywhere.":release.desc}</p></div><div className="lead-meta"><span className="mono">{local?"LOCAL ONLY":"PORTFOLIO / JNSTBR"}</span><span>{local?"Files in this tab":"Two captured releases"}</span></div></section>
+      <div className="workspace">
+        <section className="viewer" aria-label="Screenshot comparison">
+          <div className="view-toolbar">
+            <Segment label="Comparison view" list={[[ "split","Split","split"],["diff","Diff","diff"],["before","Before"],["after","After"]]} value={view} onChange={setView}/>
+            <div className="zoom"><button onClick={()=>changeZoom(Math.max(1,zoom-.25))} disabled={zoom<=1} aria-label="Zoom out">−</button><button className="amount" onClick={()=>changeZoom(1)} aria-label="Reset zoom">{Math.round(zoom*100)}%</button><button onClick={()=>changeZoom(Math.min(2.5,zoom+.25))} disabled={zoom>=2.5} aria-label="Zoom in">+</button></div>
+          </div>
+          <div className="surface" ref={surface} data-device={local?"local":device} aria-label="Synchronized scroll area" tabIndex="0">
+            <div className={"frame "+(flash?"flash":"")} ref={frame} style={{width,height:h,"--split":split+"%"}}>
+              <img src={file(view==="diff"?"diff":view==="before"?"before":"after")} alt={view==="diff"?"Changed pixels highlighted in lime":view==="before"?"Before screenshot":"After screenshot"} draggable="false" width={pair.w} height={pair.h}/>
+              {view==="split"&&<><img className="old-layer" src={file("before")} alt="Before screenshot" draggable="false" width={pair.w} height={pair.h}/><div className="divider" aria-hidden="true"><div className="handle"><Icon name="flip" size={20}/></div></div>
+              <input className="scrubber" type="range" min="0" max="100" step="1" value={split} aria-label="Before and after divider" onChange={e=>setSplit(+e.target.value)}/></>}
+            </div>
+          </div>
+          <div className="view-footer"><span><i className="legend-before"/> Before</span><span><i className="legend-after"/> After</span>{view==="diff"&&<span><i className="legend-diff"/> Changed</span>}<span className="surface-size mono">{pair.w} × {pair.h} px</span></div>
+        </section>
+        <aside>
+          <section className="panel"><div className="panel-title"><span>Capture settings</span><Icon name="focus"/></div>
+            {local?<p className="file-caption">{pair.names.join(" → ")}</p>:<><Segment label="Captured device" list={[["desktop","Desktop","desktop"],["phone","iPhone","phone"]]} value={device} onChange={d=>{setDevice(d);setZoom(1);}}/><Segment label="Captured theme" list={[["light","Light","sun"],["dark","Dark","moon"]]} value={theme} onChange={setTheme}/></>}
+          </section>
+          <section className="panel finding"><div className="eyebrow">PIXEL DIFF</div><div className="stat">{pair.pct===0?"0":pair.pct<.1?"<0.1":pair.pct.toFixed(1)}<small>%</small></div><div className="stat-caption">{pair.pct===0?"No changed pixels detected":"of pixels changed"}</div><button className="text-button" onClick={()=>setView(view==="diff"?"split":"diff")}><Icon name="diff"/>{view==="diff"?"Back to split":"Highlight changes"}</button>
+          {!local&&<button className="text-button focus-btn" onClick={focus}><Icon name="focus"/>{release.focus}</button>}</section>
+          <section className="panel release-panel"><div className="panel-title"><span>Release library</span>{!local&&<button className="icon-btn" type="button" aria-label="Copy review link" title="Copy review link" onClick={copy}><Icon name="copy"/></button>}</div>
+          {demos.map((d,i)=><button type="button" className="release" key={d.id} aria-pressed={d.id===id} onClick={()=>choose(d.id)}><span className="release-number mono">{String(i+1).padStart(2,"0")}</span><span>{d.name}</span><Icon name="chev" size={14}/></button>)}
+          {temp&&<button type="button" className="release" aria-pressed={local} onClick={()=>choose("local")}><span className="release-number mono">03</span><span>Local comparison</span><Icon name="chev" size={14}/></button>}
+          </section>
+        </aside>
+      </div>
+      {!local&&<section className="provenance"><div><div className="eyebrow">CAPTURE SOURCE</div><p>{url} <span>·</span> Chromium screenshots of two Git revisions</p><p className="fine">{device==="phone"?"iPhone-size viewport, not a physical device. ":""}The diff highlights pixel changes over a small RGB tolerance.</p></div><div className="commits">{[["Before",release.old],["After",release.next]].map(([label,sha])=><a key={sha} href={"https://github.com/strbjan/strbjan.github.io/commit/"+sha} target="_blank" rel="noreferrer"><span>{label}</span><code>{sha.slice(0,7)}</code><Icon name="external" size={13}/></a>)}</div></section>}
+    </main>
+    <div role="status" className={toast?"toast":"sr-only"}>{toast}</div>
+    {dialog&&<ImportDialog onClose={closeImport} onAccept={accept}/>}
+  </>;
+}
+createRoot(document.getElementById("root")).render(<App/>);

@@ -1,0 +1,94 @@
+{
+  "overview": {
+    "desktop": {
+      "light": {
+        "before": "captures/overview-desktop-light-before.webp",
+        "after": "captures/overview-desktop-light-after.webp",
+        "diff": "captures/overview-desktop-light-diff.webp",
+        "w": 1280,
+        "h": 790,
+        "pct": 18.92217167721519,
+        "focusY": 0.44,
+        "focusSplit": 62
+      },
+      "dark": {
+        "before": "captures/overview-desktop-dark-before.webp",
+        "after": "captures/overview-desktop-dark-after.webp",
+        "diff": "captures/overview-desktop-dark-diff.webp",
+        "w": 1280,
+        "h": 790,
+        "pct": 18.935324367088608,
+        "focusY": 0.44,
+        "focusSplit": 62
+      }
+    },
+    "phone": {
+      "light": {
+        "before": "captures/overview-phone-light-before.webp",
+        "after": "captures/overview-phone-light-after.webp",
+        "diff": "captures/overview-phone-light-diff.webp",
+        "w": 390,
+        "h": 844,
+        "pct": 16.182099890630695,
+        "focusY": 0.44,
+        "focusSplit": 62
+      },
+      "dark": {
+        "before": "captures/overview-phone-dark-before.webp",
+        "after": "captures/overview-phone-dark-after.webp",
+        "diff": "captures/overview-phone-dark-diff.webp",
+        "w": 390,
+        "h": 844,
+        "pct": 16.223113379511485,
+        "focusY": 0.44,
+        "focusSplit": 62
+      }
+    }
+  },
+  "contrast": {
+    "desktop": {
+      "light": {
+        "before": "captures/contrast-desktop-light-before.webp",
+        "after": "captures/contrast-desktop-light-after.webp",
+        "diff": "captures/contrast-desktop-light-diff.webp",
+        "w": 1280,
+        "h": 790,
+        "pct": 0.7232001582278481,
+        "focusY": 0.31,
+        "focusSplit": 50
+      },
+      "dark": {
+        "before": "captures/contrast-desktop-dark-before.webp",
+        "after": "captures/contrast-desktop-dark-after.webp",
+        "diff": "captures/contrast-desktop-dark-diff.webp",
+        "w": 1280,
+        "h": 790,
+        "pct": 0.0,
+        "focusY": 0.31,
+        "focusSplit": 50
+      }
+    },
+    "phone": {
+      "light": {
+        "before": "captures/contrast-phone-light-before.webp",
+        "after": "captures/contrast-phone-light-after.webp",
+        "diff": "captures/contrast-phone-light-diff.webp",
+        "w": 390,
+        "h": 844,
+        "pct": 2.237209867541621,
+        "focusY": 0.31,
+        "focusSplit": 50
+      },
+      "dark": {
+        "before": "captures/contrast-phone-dark-before.webp",
+        "after": "captures/contrast-phone-dark-after.webp",
+        "diff": "captures/contrast-phone-dark-diff.webp",
+        "w": 390,
+        "h": 844,
+        "pct": 0.0,
+        "focusY": 0.31,
+        "focusSplit": 50
+      }
+    }
+  }
+}
