@@ -2,6 +2,9 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import {scan,localSafety,locateChanges} from "./pixels.js";
 import data from "./captures.json";
+import digests from "./capture-digests.json";
+import ReviewPanel from "./ReviewPanel.jsx";
+import {fileFingerprint} from "./review.js";
 import "./style.css";
 
 const paths={
@@ -41,9 +44,12 @@ function ImportDialog({onClose,onAccept}) {
       ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(b,0,0);const second=ctx.getImageData(0,0,c.width,c.height);
       const out=ctx.createImageData(c.width,c.height);const changed=scan(first.data,second.data,out.data);const regions=locateChanges(out.data,c.width,c.height);ctx.putImageData(out,0,0);
       const diff=await new Promise(resolve=>c.toBlob(resolve,"image/png"));if(!diff)throw Error("Could not create the difference image.");
+      let fingerprints=null;
+      try{fingerprints=[await fileFingerprint(files[0]),await fileFingerprint(files[1])];}
+      catch{/* Private notes remain available for this tab if hashing is unavailable. */}
       urls=[files[0],files[1],diff].map(f=>URL.createObjectURL(f));
       if(!box.current){urls.forEach(u=>URL.revokeObjectURL(u));return;}
-      onAccept({before:urls[0],after:urls[1],diff:urls[2],urls,w:c.width,h:c.height,pct:100*changed/(c.width*c.height),regions,names:files.map(f=>f.name)});
+      onAccept({before:urls[0],after:urls[1],diff:urls[2],urls,w:c.width,h:c.height,pct:100*changed/(c.width*c.height),regions,fingerprints,names:files.map(f=>f.name)});
     } catch(err){urls.forEach(u=>URL.revokeObjectURL(u));setStatus(err.message);}
     finally{a?.close();b?.close();setBusy(false);}
   }
@@ -67,6 +73,15 @@ function App(){
   const pair=local?temp:data[id][device][theme];
   const marks=pair.regions??[];
   const region=activeRegion===null?null:marks[activeRegion];
+  const fingerprints=local?pair.fingerprints:[digests[pair.before],digests[pair.after],digests[pair.diff]];
+  const comparisonProfile=local?"local":[id,device,theme].join(":");
+  const reviewKey=fingerprints?.every(Boolean)?[comparisonProfile,pair.w,pair.h,...fingerprints].join(":"):null;
+  const reviewScope={
+    comparison:local?"local":"release",title:local?"Local comparison":release.name,
+    dimensions:{width:pair.w,height:pair.h},changedPixelsPercent:pair.pct,
+    ...(local?{files:pair.names}:{device,theme,revisions:{before:release.old,after:release.next}}),
+    ...(fingerprints?.every(Boolean)?{sha256:{before:fingerprints[0],after:fingerprints[1],...(local?{}:{diff:fingerprints[2]})}}:{})
+  };
   const dual=view==="dual";
   const url=local?"Local images":"jnstbr.com"+release.route;
   const width=Math.max(1,Math.min(dual?(w-36)/2:w-20,device==="phone"&&!local?390:pair.w)*zoom);
@@ -135,6 +150,13 @@ function App(){
       msg("Comparison exported");
     }catch{msg("Could not export this comparison.");}finally{setExporting(false);}
   }
+  function exportReview(review) {
+    const blob=new Blob([JSON.stringify(review,null,2)+"\n"],{type:"application/json"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="framecheck-"+comparisonProfile.replaceAll(":","-")+"-review.json";
+    link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    msg("Review exported");
+  }
   async function copy(){try{await navigator.clipboard.writeText(location.href);msg("Review link copied");}catch{msg("Copy the current URL from your address bar.");}}
   function closeImport(){setDialog(false);requestAnimationFrame(()=>importBtn.current?.focus());}
   function accept(result){latestLocal.current?.urls.forEach(u=>URL.revokeObjectURL(u));latestLocal.current=result;setTemp(result);choose("local");closeImport();}
@@ -169,7 +191,10 @@ function App(){
             {local?<p className="file-caption">{pair.names.join(" → ")}</p>:<><Segment label="Captured device" list={[["desktop","Desktop","desktop"],["phone","iPhone","phone"]]} value={device} onChange={d=>{setDevice(d);setZoom(1);}}/><Segment label="Captured theme" list={[["light","Light","sun"],["dark","Dark","moon"]]} value={theme} onChange={setTheme}/></>}
           </section>
           <section className="panel finding"><div className="eyebrow">PIXEL DIFF</div><div className="stat">{pair.pct===0?"0":pair.pct<.1?"<0.1":pair.pct.toFixed(1)}<small>%</small></div><div className="stat-caption">{pair.pct===0?"No changed pixels detected":"of pixels changed"}</div><button className="text-button" onClick={()=>switchView(view==="diff"?"split":"diff")}><Icon name="diff"/>{view==="diff"?"Back to split":"Highlight changes"}</button>
-          {marks.length>0&&<div className="region-list"><div className="eyebrow">CHANGED AREAS</div>{marks.map((mark,i)=><button type="button" className="region-row" key={i} aria-pressed={view==="diff"&&activeRegion===i} onClick={()=>selectRegion(i)}><span className="region-id mono">{String(i+1).padStart(2,"0")}</span><span>{marks.length===1&&!local?release.focus:"Region "+(i+1)}</span><Icon name="focus" size={15}/></button>)}</div>}</section>
+          </section>
+          <ReviewPanel key={reviewKey??pair.before} scope={reviewScope} storageKey={reviewKey} marks={marks}
+            selectRegion={selectRegion} regionLabel={i=>marks.length===1&&!local?release.focus:"Region "+(i+1)}
+            activeRegion={view==="diff"?activeRegion:null} onExport={exportReview}/>
           <section className="panel release-panel"><div className="panel-title"><span>Release library</span>{!local&&<button className="icon-btn" type="button" aria-label="Copy review link" title="Copy review link" onClick={copy}><Icon name="copy"/></button>}</div>
           {demos.map((d,i)=><button type="button" className="release" key={d.id} aria-pressed={d.id===id} onClick={()=>choose(d.id)}><span className="release-number mono">{String(i+1).padStart(2,"0")}</span><span>{d.name}</span><Icon name="chev" size={14}/></button>)}
           {temp&&<button type="button" className="release" aria-pressed={local} onClick={()=>choose("local")}><span className="release-number mono">03</span><span>Local comparison</span><Icon name="chev" size={14}/></button>}

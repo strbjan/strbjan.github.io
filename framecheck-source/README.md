@@ -30,3 +30,7 @@ python tools/annotate.py
 ```
 
 This first release has no hosted browser capture service, cloud storage or desktop installers.
+
+## Region review
+
+Open a detected region to highlight it, classify it as Open, Approved or Needs follow-up, and write a note. Filter by status and export all regions and notes as a structured JSON review (PNG comparison export is separate). Notes are saved only in browser storage, keyed to the exact ordered image pair and, for demos, the selected release/device/theme. Re-import the same two local files to reopen their notes. No images are saved to browser storage. Clear the browser's site data to remove local reviews. Exported JSON intentionally includes the notes, screenshot file names (for local comparisons), relative region bounds, and file fingerprints for matching the review to the original pair; it never includes screenshot pixels.

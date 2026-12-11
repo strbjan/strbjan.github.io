@@ -1,1 +1,1 @@
-{"name":"framecheck-studio","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vite","build":"vite build","test":"node --test"},"dependencies":{"react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"vite":"^7.0.0"}}
+{"name":"framecheck-studio","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vite","build":"vite build","test":"node --test","prebuild":"node tools/fingerprint.mjs","predev":"node tools/fingerprint.mjs"},"dependencies":{"react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"vite":"^7.0.0"}}
