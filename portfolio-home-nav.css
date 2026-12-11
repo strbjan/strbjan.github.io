@@ -1,5 +1,7 @@
 /* Home only: a restrained hover treatment for the primary navigation. */
 .top .home-nav {
+  position:relative;
+  --nav-rule-opacity:.45;
   --nav-hover:#b8d5871a;
   --nav-line:#b8d58766;
   --nav-external:#64746588;
@@ -32,27 +34,28 @@
   .top .home-nav > .top-external {margin-inline-start:0}
 }
 
-/* Center rule: stable on touch, responsive to real mouse proximity. */
-.top .home-nav-main {position:relative;display:flex;align-items:center;gap:inherit;--nav-proximity:.95;--nav-rule-opacity:.45}
+/* Full navigation rail, including GitHub. Its glow responds without shortening the line. */
+.top .home-nav-main {display:flex;align-items:center;gap:inherit}
 @media (max-width:680px) { .top .home-nav-main {flex:1;justify-content:space-between} }
-.top .home-nav-main::after {
+.top .home-nav::after {
   content:"";position:absolute;inset:auto 0 -4px;pointer-events:none;
   height:1px;border-radius:1px;
-  background:linear-gradient(90deg,transparent 0%,var(--nav-rule-color,#b8d587) 22% 78%,transparent 100%);
-  opacity:var(--nav-rule-opacity);transform:scaleX(var(--nav-proximity));transform-origin:center;
+  background:linear-gradient(90deg,transparent 0%,var(--nav-rule-color,#b8d587) 13% 87%,transparent 100%);
+  opacity:var(--nav-rule-opacity);
 }
 [data-theme="light"] .top .home-nav {--nav-rule-color:#654524}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .top .home-nav-main::after {transition:transform 150ms ease-out,opacity 150ms ease-out}
+  .top .home-nav::after {transition:opacity 150ms ease-out}
 }
 
-/* Tiny junctions stay in the gaps; they fade when the rule shrinks past them. */
+/* Tiny junctions mark all three gaps. */
 .home-nav-joint {
   position:absolute;bottom:-4px;width:2px;height:8px;pointer-events:none;
   background:linear-gradient(180deg,transparent 0%,var(--nav-rule-color,#b8d587) 62% 100%);
 }
-.home-nav-joint.joint-1 {left:var(--nav-joint-1,33.33%);opacity:var(--nav-joint-alpha-1,.58)}
-.home-nav-joint.joint-2 {left:var(--nav-joint-2,66.67%);opacity:var(--nav-joint-alpha-2,.58)}
+.home-nav-joint.joint-1 {left:var(--nav-joint-1,25%);opacity:var(--nav-joint-alpha-1,.5)}
+.home-nav-joint.joint-2 {left:var(--nav-joint-2,50%);opacity:var(--nav-joint-alpha-2,.5)}
+.home-nav-joint.joint-3 {left:var(--nav-joint-3,75%);opacity:var(--nav-joint-alpha-3,.5)}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .home-nav-joint {transition:opacity 150ms ease-out}
 }
