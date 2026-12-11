@@ -5,6 +5,7 @@ import data from "./captures.json";
 import digests from "./capture-digests.json";
 import ReviewPanel from "./ReviewPanel.jsx";
 import {fileFingerprint} from "./review.js";
+import {planNormalization,projectRegions} from "./normalization.js";
 import "./style.css";
 
 const paths={
@@ -39,18 +40,32 @@ function ImportDialog({onClose,onAccept}) {
     let a,b,urls=[];
     try {
       a=await loadPicture(files[0]);b=await loadPicture(files[1]);
-      if(a.width!==b.width||a.height!==b.height)throw Error("Both screenshots need the exact same width and height.");
-      const c=document.createElement("canvas");c.width=a.width;c.height=a.height;
-      const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(a,0,0);const first=ctx.getImageData(0,0,c.width,c.height);
-      ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(b,0,0);const second=ctx.getImageData(0,0,c.width,c.height);
-      const out=ctx.createImageData(c.width,c.height);const changed=scan(first.data,second.data,out.data);const regions=locateChanges(out.data,c.width,c.height);ctx.putImageData(out,0,0);
-      const diff=await new Promise(resolve=>c.toBlob(resolve,"image/png"));if(!diff)throw Error("Could not create the difference image.");
+      const normalization=a.width===b.width&&a.height===b.height?null:planNormalization(a,b);
+      const c=document.createElement("canvas");c.width=normalization?.width??a.width;c.height=normalization?.height??a.height;
+      const ctx=c.getContext("2d",{willReadFrequently:true});
+      const blob=async()=>{const image=await new Promise(resolve=>c.toBlob(resolve,"image/png"));if(!image)throw Error("Could not create the comparison image.");return image;};
+      const roi=normalization?.overlap??{x:0,y:0,width:c.width,height:c.height};
+      const draw=(bmp,i)=>{
+        const rect=normalization?.rects[i]??roi;
+        ctx.clearRect(0,0,c.width,c.height);
+        ctx.imageSmoothingQuality="high";
+        ctx.drawImage(bmp,rect.x,rect.y,rect.width,rect.height);
+        return ctx.getImageData(roi.x,roi.y,roi.width,roi.height);
+      };
+      const first=draw(a,0),before=normalization?await blob():files[0];
+      const second=draw(b,1),after=normalization?await blob():files[1];
+      const out=ctx.createImageData(roi.width,roi.height);
+      const changed=scan(first.data,second.data,out.data);
+      let regions=locateChanges(out.data,roi.width,roi.height);
+      if(normalization)regions=projectRegions(regions,normalization);
+      ctx.clearRect(0,0,c.width,c.height);ctx.putImageData(out,roi.x,roi.y);
+      const diff=await blob();
       let fingerprints=null;
       try{fingerprints=[await fileFingerprint(files[0]),await fileFingerprint(files[1])];}
       catch{/* Private notes remain available for this tab if hashing is unavailable. */}
-      urls=[files[0],files[1],diff].map(f=>URL.createObjectURL(f));
+      urls=[before,after,diff].map(f=>URL.createObjectURL(f));
       if(!box.current){urls.forEach(u=>URL.revokeObjectURL(u));return;}
-      onAccept({before:urls[0],after:urls[1],diff:urls[2],urls,w:c.width,h:c.height,pct:100*changed/(c.width*c.height),regions,fingerprints,names:files.map(f=>f.name)});
+      onAccept({before:urls[0],after:urls[1],diff:urls[2],urls,w:c.width,h:c.height,pct:100*changed/(roi.width*roi.height),regions,fingerprints,normalization,names:files.map(f=>f.name)});
     } catch(err){urls.forEach(u=>URL.revokeObjectURL(u));setStatus(err.message);}
     finally{a?.close();b?.close();setBusy(false);}
   }
@@ -66,7 +81,7 @@ function ImportDialog({onClose,onAccept}) {
         <Icon name="import"/><strong>{txt}</strong><span>{files[i]?.name??"Choose or drop a file"}</span>
       </label>
     </div>)}</div>
-    <p className="fine">PNG, JPEG or WebP. Same dimensions, up to 12 MB each.</p>
+    <p className="fine">PNG, JPEG or WebP, up to 12 MB each. Different sizes are fitted automatically.</p>
     <p className="error" role="alert">{status}</p>
     <button className="primary" disabled={busy||!files[0]||!files[1]}>{busy?"Comparing…":"Compare images"}</button></form>
   </dialog>;
@@ -83,11 +98,15 @@ function App(){
   const marks=pair.regions??[];
   const region=activeRegion===null?null:marks[activeRegion];
   const fingerprints=local?pair.fingerprints:[digests[pair.before],digests[pair.after],digests[pair.diff]];
+  const normalization=local?pair.normalization:null;
   const comparisonProfile=local?"local":[id,device,theme].join(":");
-  const reviewKey=fingerprints?.every(Boolean)?[comparisonProfile,pair.w,pair.h,...fingerprints].join(":"):null;
+  const overlapPercent=normalization?100*normalization.overlap.width*normalization.overlap.height/(pair.w*pair.h):100;
+  const sizeLabel=({width,height})=>width+" × "+height;
+  const reviewKey=fingerprints?.every(Boolean)?[comparisonProfile,...(normalization?[normalization.method]:[]),pair.w,pair.h,...fingerprints].join(":"):null;
   const reviewScope={
     comparison:local?"local":"release",title:local?"Local comparison":release.name,
     dimensions:{width:pair.w,height:pair.h},changedPixelsPercent:pair.pct,
+    ...(normalization?{normalization}:{}),
     ...(local?{files:pair.names}:{device,theme,revisions:{before:release.old,after:release.next}}),
     ...(fingerprints?.every(Boolean)?{sha256:{before:fingerprints[0],after:fingerprints[1],...(local?{}:{diff:fingerprints[2]})}}:{})
   };
@@ -165,7 +184,7 @@ function App(){
         const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=file(key);
       })));
       const width=Math.max(1,Math.floor(pair.w*Math.min(1,950/pair.w,1820/pair.h))), height=Math.max(1,Math.round(width*pair.h/pair.w));
-      const canvas=document.createElement("canvas");canvas.width=Math.max(400,2*width+72);canvas.height=height+142;
+      const canvas=document.createElement("canvas");canvas.width=Math.max(400,2*width+72);canvas.height=height+(normalization?167:142);
       const ctx=canvas.getContext("2d");
       ctx.fillStyle="#15181a";ctx.fillRect(0,0,canvas.width,canvas.height);
       ctx.fillStyle="#eef496";ctx.font="bold 20px system-ui";ctx.fillText("FRAMECHECK / RELEASE REVIEW",24,36);
@@ -174,6 +193,11 @@ function App(){
       const afterX=Math.max(width+48,200);
       ctx.fillText("AFTER"+(local?"":"  "+release.next.slice(0,7)),afterX,108);
       images.forEach((im,i)=>ctx.drawImage(im,i===0?24:afterX,118,width,height));
+      if(normalization){
+        ctx.fillStyle="#afbab7";ctx.font="14px system-ui";
+        ctx.fillText(normalization.originals.map(sizeLabel).join(" / ")+" px → "+pair.w+" × "+pair.h+" px · Centered fit",24,height+140,canvas.width-48);
+        ctx.fillText(normalization.padded?"Only overlapping image areas are compared.":"Both images cover the full comparison area.",24,height+158,canvas.width-48);
+      }
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw Error();
       const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="framecheck-"+id+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
       msg("Comparison exported");
@@ -202,7 +226,7 @@ function App(){
               <button type="button" className="icon-btn focus-toggle" ref={focusBtn} onClick={toggleFocus} aria-pressed={focusMode} aria-label={focusMode?"Exit focus mode":"Enter focus mode"} title={focusMode?"Exit focus mode (Esc)":"Focus mode (F)"}><Icon name={focusMode?"close":"expand"}/></button>
             </div>
           </div>
-          <div className="surface" ref={surface} data-device={local?"local":device} data-zoomed={zoom>1} style={{"--fit-height":fitHeight+"px"}} aria-label="Screenshot canvas" tabIndex={zoom>1?0:undefined}>
+          <div className="surface" ref={surface} data-device={local?"local":device} data-padded={normalization?.padded||undefined} data-zoomed={zoom>1} style={{"--fit-height":fitHeight+"px"}} aria-label="Screenshot canvas" tabIndex={zoom>1?0:undefined}>
             {dual?<div className="dual-stage" ref={frame} style={{width:layoutW,height:h+29,"--width":width+"px","--height":h+"px"}}>
               {["before","after"].map(side=><div className="dual-pane" key={side}><div className="dual-label mono">{side}</div><img src={file(side)} alt={side+" screenshot"} width={pair.w} height={pair.h} draggable="false"/></div>)}
             </div>:<div className="frame" ref={frame} style={{width,height:h,"--split":split+"%"}}>
@@ -213,13 +237,14 @@ function App(){
             </div>}
           </div>
           <div className="view-footer"><span><i className="legend-before"/> Before</span><span><i className="legend-after"/> After</span>{view==="diff"&&<span><i className="legend-diff"/> Changed</span>}<span className="surface-size mono">{pair.w} × {pair.h} px</span></div>
+          {normalization&&<div className="normalization-note"><strong>Normalized to {pair.w} × {pair.h} px</strong><span>Before {sizeLabel(normalization.originals[0])} px · After {sizeLabel(normalization.originals[1])} px</span><span>Centered and downscaled as needed. No crop or stretch.{normalization.padded?" Padding is not scored. Images overlap across "+overlapPercent.toLocaleString("en",{maximumFractionDigits:2})+"% of the canvas.":""}</span></div>}
           <div className="viewer-bottom"><button className="mini-action" onClick={sweep}><Icon name={playing?"stop":"play"} size={14}/>{playing?"Stop sweep":"Play comparison"}</button><button className="mini-action" disabled={exporting} onClick={exportComparison}><Icon name="download" size={15}/>{exporting?"Exporting…":"Export PNG"}</button></div>
         </section>
         <aside>
           <section className="panel"><div className="panel-title"><span>Capture settings</span><Icon name="focus"/></div>
             {local?<p className="file-caption">{pair.names.join(" → ")}</p>:<><Segment label="Captured device" list={[["desktop","Desktop","desktop"],["phone","iPhone","phone"]]} value={device} onChange={d=>{setDevice(d);setZoom(1);}}/><Segment label="Captured theme" list={[["light","Light","sun"],["dark","Dark","moon"]]} value={theme} onChange={setTheme}/></>}
           </section>
-          <section className="panel finding"><div className="eyebrow">PIXEL DIFF</div><div className="stat">{pair.pct===0?"0":pair.pct<.1?"<0.1":pair.pct.toFixed(1)}<small>%</small></div><div className="stat-caption">{pair.pct===0?"No changed pixels detected":"of pixels changed"}</div><button className="text-button" onClick={()=>switchView(view==="diff"?"split":"diff")}><Icon name="diff"/>{view==="diff"?"Back to split":"Highlight changes"}</button>
+          <section className="panel finding"><div className="eyebrow">PIXEL DIFF</div><div className="stat">{pair.pct===0?"0":pair.pct<.1?"<0.1":pair.pct.toFixed(1)}<small>%</small></div><div className="stat-caption">{pair.pct===0?(normalization?.padded?"No changed pixels in overlap":"No changed pixels detected"):(normalization?.padded?"of overlapping pixels changed":"of pixels changed")}</div><button className="text-button" onClick={()=>switchView(view==="diff"?"split":"diff")}><Icon name="diff"/>{view==="diff"?"Back to split":"Highlight changes"}</button>
           </section>
           <ReviewPanel key={reviewKey??pair.before} scope={reviewScope} storageKey={reviewKey} marks={marks}
             selectRegion={selectRegion} regionLabel={i=>marks.length===1&&!local?release.focus:"Region "+(i+1)}

@@ -1,6 +1,6 @@
 # Framecheck
 
-A React release-review workbench. Compare a captured portfolio release or inspect two same-sized screenshots without uploading them. The viewer supports clipped split, before/after, a difference mask with navigable change regions, linked scrolling, side-by-side, zoom, focus mode, animated comparison, local PNG export, device and theme presets, and deep links for the built-in captures.
+A React release-review workbench. Compare a captured portfolio release or inspect two screenshots without uploading them. The viewer supports clipped split, before/after, a difference mask with navigable change regions, linked scrolling, side-by-side, zoom, focus mode, animated comparison, local PNG export, device and theme presets, and deep links for the built-in captures.
 
 ## Run locally
 
@@ -16,11 +16,11 @@ npm run dev
 npm run build
 ```
 
-The Vite build emits self-contained static assets for a subdirectory. Screenshots from local uploads are processed in the tab and are never included in the hash or saved to a server. Local files must share dimensions; the comparator bounds the total image size.
+The Vite build emits self-contained static assets for a subdirectory. Screenshots from local uploads are processed in the tab and are never included in the hash or saved to a server. The comparator bounds the total image size.
 
 ## Compare your own screenshots
 
-Select **Compare your screenshots** next to the workspace title. Choose or drop a **Before** and an **After** image (PNG, JPEG or WebP). Both must share exact dimensions and be at most 12 MB each, 5,000 px per edge and 8 megapixels. The comparison is computed in the tab; there is no upload or sign-in.
+Select **Compare your screenshots** next to the workspace title. Choose or drop a **Before** and an **After** image (PNG, JPEG or WebP). Each must be at most 12 MB each, 5,000 px per edge and 8 megapixels. The comparison is computed in the tab; there is no upload or sign-in. Equal dimensions retain exact pixel comparison. For different sizes, the common canvas uses the smaller width and height, and each original is centered and scaled down only as needed. Aspect ratio is maintained to the nearest pixel without cropping or stretching, and only the overlapping content is scored. This is center alignment, not automatic feature matching. Original and normalized dimensions are shown in the viewer and exports.
 
 The viewer begins at **Fit**, showing the whole image at its aspect ratio. Use **+** and **−** to zoom and pan inside the viewer, or select **Fit** to see the entire image again. Focus mode fits to the expanded viewport.
 
