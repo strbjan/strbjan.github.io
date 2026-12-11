@@ -110,3 +110,13 @@
 /* The title's two inline line boxes get the text cursor, not the whole block. */
 body:not(:has([data-folio-toolbar])) .front-intro #name { cursor: var(--portfolio-arrow, default); }
 body:not(:has([data-folio-toolbar])) .front-intro #name > .home-name-text { cursor: var(--portfolio-beam, text); }
+
+/* The first project uses the actual studio capture; keep its app controls legible. */
+[data-page=home] .desk-choices {grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-page=home] #desk-framecheck .desk-image,
+[data-page=home] #framecheck .preview-media {background:#15171a}
+[data-page=home] #desk-framecheck .desk-image img,
+[data-page=home] #framecheck .preview-media img {object-position:center top}
+@media (max-width:380px), (min-width:761px) and (max-width:980px) {
+  [data-page=home] .desk-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -9,7 +9,16 @@
         "h": 790,
         "pct": 18.92217167721519,
         "focusY": 0.44,
-        "focusSplit": 62
+        "focusSplit": 62,
+        "regions": [
+          {
+            "x": 0.03125,
+            "y": 0.35443037974683544,
+            "w": 0.53125,
+            "h": 0.6075949367088608,
+            "share": 18.900415348101266
+          }
+        ]
       },
       "dark": {
         "before": "captures/overview-desktop-dark-before.webp",
@@ -19,7 +28,16 @@
         "h": 790,
         "pct": 18.935324367088608,
         "focusY": 0.44,
-        "focusSplit": 62
+        "focusSplit": 62,
+        "regions": [
+          {
+            "x": 0.03125,
+            "y": 0.35443037974683544,
+            "w": 0.53125,
+            "h": 0.6075949367088608,
+            "share": 18.909117879746834
+          }
+        ]
       }
     },
     "phone": {
@@ -31,7 +49,16 @@
         "h": 844,
         "pct": 16.182099890630695,
         "focusY": 0.44,
-        "focusSplit": 62
+        "focusSplit": 62,
+        "regions": [
+          {
+            "x": 0,
+            "y": 0.31990521327014215,
+            "w": 0.8307692307692308,
+            "h": 0.38388625592417064,
+            "share": 16.093693036820998
+          }
+        ]
       },
       "dark": {
         "before": "captures/overview-phone-dark-before.webp",
@@ -41,7 +68,16 @@
         "h": 844,
         "pct": 16.223113379511485,
         "focusY": 0.44,
-        "focusSplit": 62
+        "focusSplit": 62,
+        "regions": [
+          {
+            "x": 0,
+            "y": 0.31990521327014215,
+            "w": 0.8307692307692308,
+            "h": 0.38388625592417064,
+            "share": 16.123769595333577
+          }
+        ]
       }
     }
   },
@@ -55,7 +91,16 @@
         "h": 790,
         "pct": 0.7232001582278481,
         "focusY": 0.31,
-        "focusSplit": 50
+        "focusSplit": 50,
+        "regions": [
+          {
+            "x": 0.5,
+            "y": 0.20253164556962025,
+            "w": 0.4375,
+            "h": 0.1518987341772152,
+            "share": 0.6953125
+          }
+        ]
       },
       "dark": {
         "before": "captures/contrast-desktop-dark-before.webp",
@@ -65,7 +110,8 @@
         "h": 790,
         "pct": 0.0,
         "focusY": 0.31,
-        "focusSplit": 50
+        "focusSplit": 50,
+        "regions": []
       }
     },
     "phone": {
@@ -77,7 +123,16 @@
         "h": 844,
         "pct": 2.237209867541621,
         "focusY": 0.31,
-        "focusSplit": 50
+        "focusSplit": 50,
+        "regions": [
+          {
+            "x": 0,
+            "y": 0.28791469194312796,
+            "w": 0.9,
+            "h": 0.19194312796208532,
+            "share": 2.150625835459959
+          }
+        ]
       },
       "dark": {
         "before": "captures/contrast-phone-dark-before.webp",
@@ -87,7 +142,8 @@
         "h": 844,
         "pct": 0.0,
         "focusY": 0.31,
-        "focusSplit": 50
+        "focusSplit": 50,
+        "regions": []
       }
     }
   }
