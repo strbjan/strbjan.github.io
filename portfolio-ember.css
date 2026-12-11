@@ -50,7 +50,7 @@
 }
 :root[data-page=home] .top-external,:root[data-page=home] .theme-switch,:root[data-page=home] .language-switch,
 :root[data-page=home] .language-switch a+a {border-color:var(--carbon-line)}
-:root[data-page=home] .language-switch a[aria-current=true],:root[data-page=home] .monogram {
+:root[data-page=home] .language-switch a[aria-current=true] {
  background:var(--carbon-accent);color:var(--carbon-page);border-color:var(--carbon-line)
 }
 :root[data-page=home] .theme-switch:hover {background:var(--carbon-panel)}
