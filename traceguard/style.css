@@ -152,3 +152,51 @@ input[type=checkbox] {width:18px;height:18px;accent-color:var(--amber);flex:none
 .guide-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
 .guide-actions .button{font-size:.75rem;min-height:44px}
 @media(max-width:880px){.case-guide{flex-wrap:wrap}.guide-actions{flex-wrap:wrap}}
+
+/* Investigator workspace: an actionable brief, signal lane, and a distinct verdict. */
+.case-console{padding-top:clamp(28px,4vw,50px)}
+.case-mast{padding:0 0 clamp(16px,2.4vw,30px);position:relative}
+.case-mast h1{font-size:clamp(2.6rem,6.1vw,6.2rem);line-height:.91;letter-spacing:-.069em}
+.case-mast h1 em{color:var(--amber);font-family:Georgia,serif;font-weight:400;letter-spacing:-.08em}
+.case-mast .tech-badges{margin-top:16px}
+.case-stamp{border-left:2px solid #d0916a;padding:.7rem 0 .7rem 15px}
+.case-guide{margin:0 0 12px;border:1px solid #45423d;background:linear-gradient(112deg,#25201d,#1b1e20 70%);padding:11px 15px;border-radius:10px}
+.case-kicker{color:#efb38a;margin-bottom:3px}
+.guide-actions .button{background:#242222;border-color:#63524a}
+.guide-actions .button:hover{background:#332820;border-color:#e8a77b}
+.guide-actions .button span{font:650 .61rem ui-monospace,monospace;color:#ffcaa5;border:1px solid #785f50;border-radius:3px;padding:3px}
+.scope-head{background:#192226}
+.scope-head b{color:#edf4f0}
+.scope-head span[aria-hidden]{color:#a1acad;padding-inline:3px}
+.scope-map{background:
+  repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#93aeb322 10%),
+  repeating-linear-gradient(0deg,transparent 0 19px,#a2bdc011 20px),
+  radial-gradient(ellipse at 68% 48%,#39302c,transparent 32%),
+  radial-gradient(ellipse at 64% 46%,#243335,#111719 73%)}
+.scope-edge{stroke:#ffc090;stroke-width:3}
+.scope-node:hover:not(:disabled){box-shadow:0 0 0 3px #8eacae70}
+.scope-node.live:hover:not(:disabled),.scope-node[aria-pressed=true]:hover{box-shadow:0 0 0 3px #efa97d80,0 0 22px #efa97d75}
+.scope-inspector{justify-content:flex-start;background:linear-gradient(150deg,#302722,#20282b 52%,#182126)}
+.scope-match{margin:8px 0 14px}
+.scope-proof{width:100%;margin:0 0 14px}
+.scope-proof .eyebrow{font-size:.64rem;letter-spacing:.07em;margin-bottom:4px}
+.scope-proof ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.scope-proof li{border:1px solid #485b62;background:#172024;border-radius:5px;padding:5px 3px;text-align:center;line-height:1.28}
+.scope-proof li span,.scope-proof li strong{display:block;font-size:.7rem;overflow-wrap:anywhere}
+.scope-proof li span{color:#c3d0d0}
+.scope-proof li[data-match=true] strong{color:#bde1c5}
+.scope-proof li[data-match=false] strong{color:#ffcca7}
+.case-decision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:14px 26px;margin-top:12px;padding:14px clamp(13px,2.3vw,26px);border:1px solid #4d4942;border-radius:10px;background:linear-gradient(120deg,#25211e,#192224)}
+.decision-copy .eyebrow{color:#efb38a}
+.decision-copy h2{font-size:clamp(1.43rem,2.5vw,2.04rem);margin:.24em 0}
+.decision-copy p:last-child{margin:0;color:#d0d6d3;font-size:.88rem}
+.decision-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.decision-options .button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 11px;text-align:left;background:#1a2224;border-color:#536063}
+.decision-options .button span{font:650 .64rem ui-monospace,monospace;color:#bdcbcd}
+.decision-options .button strong{font-size:.94rem}
+.decision-options .button:hover,.decision-options .button[aria-pressed=true]{border-color:#e8a77b;background:#2c2420}
+#decision-result{grid-column:1/-1;margin:0;padding:0;font-size:.83rem;color:#d9e3dd}
+#decision-result[data-result]{border-left:2px solid #e8a77b;padding-left:9px}
+#decision-result[data-result=confirmed]{border-color:#a6d8b7}
+@media(max-width:760px){.case-mast{padding-bottom:17px}.case-mast h1{font-size:clamp(2.55rem,9.1vw,4.2rem)}.scope-inspector{padding:16px}.case-decision{grid-template-columns:1fr}}
+@media(max-width:420px){.case-guide{padding:10px}.guide-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.guide-actions .button{font-size:.69rem;padding:5px;line-height:1.25}.guide-actions .button span{display:none}.scope-head{padding-inline:9px}}

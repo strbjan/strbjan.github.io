@@ -75,6 +75,39 @@
   const pins = [], connections = [];
   let ticker = null, position = events.length-1;
 
+  const signIn = events.find(e => e.id === initial);
+  const proofFields = [["Konto","account"],["Gerät","device"],["Sitzung","session"]];
+  function same(event,key) { return Boolean(signIn?.[key] && event[key] === signIn[key]); }
+
+  function renderProof(event) {
+    const proof = $("scope-proof");
+    proof.replaceChildren();
+    proof.hidden = event.kind !== "export";
+    if (proof.hidden) return;
+    proof.append(el("p","ABGLEICH MIT E06","eyebrow"));
+    const facts = el("ul");
+    for (const [label,key] of proofFields) {
+      const match = same(event,key);
+      const li = el("li");
+      li.dataset.match = String(match);
+      li.append(el("span",label),el("strong",match ? "Gleich" : "Anders"));
+      facts.append(li);
+    }
+    proof.append(facts);
+  }
+
+  function chooseDecision(event) {
+    const proved = proofFields.every(([,key]) => same(event,key));
+    const result = $("decision-result");
+    for (const button of document.querySelectorAll("[data-decision]")) {
+      button.setAttribute("aria-pressed",String(button.dataset.decision === event.id));
+    }
+    result.dataset.result = proved ? "confirmed" : "different";
+    result.textContent = proved
+      ? "Richtig zugeordnet. Konto, Gerät und Sitzung stimmen überein. Ob der Export erlaubt war, bleibt offen."
+      : "Zeitlich nah, aber nicht dieselbe Spur: Konto, Gerät und Sitzung weichen ab. Prüfe den anderen Export.";
+  }
+
   function scopeDetail(event) {
     if (!event) return;
     const matches=findings.filter(r=>r.evidence.includes(event));
@@ -85,6 +118,7 @@
     $("scope-match").textContent=matches.length
       ? "Gehört zu "+matches.map(r=>r.id).join(" und ")+"."
       : "Kein Regelbezug. Zeitliche Nähe allein ist kein Beleg.";
+    renderProof(event);
     for (const pin of pins) pin.setAttribute("aria-pressed",String(pin.dataset.eid===event.id));
   }
   function stopScope() {
@@ -146,6 +180,12 @@
       const index=events.findIndex(e=>e.id===jump.dataset.guidePick);
       if(index<0)return;
       stopScope();revealThrough(Math.max(position,index),false);pins[index].click();pins[index].focus();
+    });
+    for (const button of document.querySelectorAll("[data-decision]")) button.addEventListener("click",()=>{
+      const event = events.find(e => e.id === button.dataset.decision);
+      if (!event) return;
+      chooseDecision(event);
+      stopScope();revealThrough(Math.max(position,events.indexOf(event)),false);pins[events.indexOf(event)].click();
     });
     revealThrough(events.length-1,false);
   }
@@ -229,6 +269,9 @@
   $("reset").addEventListener("click",()=>{
     stopScope();revealThrough(events.length-1,false);active=initial;activeRule=null;source.value="all";only.checked=false;
     for (const c of checklist) c.checked=false;
+    for (const button of document.querySelectorAll("[data-decision]")) button.setAttribute("aria-pressed","false");
+    $("decision-result").textContent="";
+    delete $("decision-result").dataset.result;
     updateChecks();refresh();$("status").textContent="Demo-Fall zurückgesetzt.";
   });
   buildScope();populateRules();refresh();updateChecks();
