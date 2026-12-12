@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TraceGuard: Eine interaktive Cybersecurity-Demo. Prüfe synthetische Anmeldeereignisse, bewerte Hinweise und exportiere einen redigierten Incident-Bericht.">
+  <meta name="color-scheme" content="dark">
+  <title>TraceGuard · Incident Workbench</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../reactive-pointer.css?v=7">
+  <script defer src="../reactive-pointer.js?v=6"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#evidence">Zur Untersuchung</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="TraceGuard Start"><img src="mark.svg" width="31" height="31" alt=""><span>TraceGuard<span class="brand-dot">.</span></span></a>
+      <span class="top-caption">DEFENSIVE SECURITY / WORKBENCH</span>
+      <a class="back" href="https://jnstbr.com/">Portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span class="light-dot"></span> FALL TG-014 <span class="divider">/</span> IDENTITÄT & ZUGRIFF</p>
+        <h1 id="title">Ein Login.<br><em>Mehrere Spuren.</em></h1>
+        <p class="lead">Ein neues Gerät meldet sich an. Kurz danach landen mehrere Dateien im Export. Einzeln sind das Hinweise. Zusammen ergeben sie einen Fall, den du selbst prüfen kannst.</p>
+      </div>
+      <div class="case-card">
+        <p class="eyebrow">01 / UNTERSUCHUNG</p>
+        <p class="case-title">Auffällige Anmeldung</p>
+        <dl><div><dt>Worauf achten?</dt><dd>Identität, Gerät, Sitzung</dd></div><div><dt>Zeitfenster</dt><dd>09:02–09:27 UTC</dd></div></dl>
+        <p class="safe"><span class="light-dot"></span> Synthetische Daten · kein Upload</p>
+      </div>
+    </section>
+    <section class="workbench" aria-labelledby="evidence" id="workbench">
+      <header class="workhead">
+        <div><p class="eyebrow">02 / FALLANALYSE</p><h2 id="evidence" tabindex="-1">Incident Workbench</h2></div>
+        <button id="export" class="button primary" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Bericht exportieren</button>
+      </header>
+      <div class="metrics" aria-label="Fallstatistik">
+        <div><span class="eyebrow">EREIGNISSE</span><strong id="metric-events">–</strong><small>Aus drei Quellen</small></div>
+        <div><span class="eyebrow">REGELTREFFER</span><strong id="metric-signals">–</strong><small>Durch Belege verbunden</small></div>
+        <div><span class="eyebrow">PRIORITÄT</span><strong class="risk" id="metric-risk">–</strong><small>Verdacht, kein bestätigter Vorfall</small></div>
+      </div>
+      <div class="workgrid">
+        <section class="panel timeline" aria-labelledby="event-title">
+          <div class="panel-head"><div><p class="eyebrow">01 / ZEITLINIE</p><h3 id="event-title">Was ist passiert?</h3></div><small id="count" aria-live="polite"></small></div>
+          <div class="timeline-controls">
+            <label for="source">Quelle <select id="source"><option value="all">Alle Quellen</option><option value="identity">Identität</option><option value="device">Gerät</option><option value="audit">Datei-Audit</option></select></label>
+            <label class="filter-toggle"><input type="checkbox" id="related"> Nur korrelierte Ereignisse</label>
+          </div>
+          <ol id="event-list" class="events" aria-label="Ereignisse in UTC"></ol>
+          <noscript>Bitte JavaScript aktivieren, um den Fall zu untersuchen.</noscript>
+        </section>
+        <div class="rail">
+          <section class="panel evidence" aria-labelledby="detail-title">
+            <div class="panel-head"><div><p class="eyebrow">02 / BELEG</p><h3 id="detail-title" tabindex="-1">Details zum Ereignis</h3></div><button type="button" class="button secondary detail-return" id="detail-return">Zeitlinie ↑</button></div>
+            <div id="detail" class="detail" aria-live="polite"></div>
+          </section>
+          <section class="panel signals" aria-labelledby="signal-title">
+            <div class="panel-head"><div><p class="eyebrow">03 / ERKENNUNG</p><h3 id="signal-title">Was fällt auf?</h3></div></div>
+            <div id="rules" class="rule-list"></div>
+          </section>
+        </div>
+      </div>
+      <section class="panel triage" aria-labelledby="triage-title">
+        <div class="panel-head"><div><p class="eyebrow">04 / REAKTION</p><h3 id="triage-title">Nächste Schritte</h3></div><div class="triage-count" id="checked" aria-live="polite">0 / 3</div></div>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-task="0"><span><strong>Anmeldung abgleichen</strong><small>Kontakt über einen bekannten Kanal, nicht über die verdächtige Sitzung.</small></span></label></li>
+          <li><label><input type="checkbox" data-task="1"><span><strong>Umfang eingrenzen und Belege sichern</strong><small>Feststellen, welche Dateien und Schutzbereiche betroffen sein könnten.</small></span></label></li>
+          <li><label><input type="checkbox" data-task="2"><span><strong>Maßnahmen abstimmen</strong><small>Verdacht, bekannte Fakten und nächste Zuständigkeit getrennt dokumentieren.</small></span></label></li>
+        </ul>
+        <div class="triage-footer"><p>Die Checkliste führt keine Aktionen aus. Der redigierte Export enthält keine Konten, Rechner- oder Sitzungskennungen.</p><button class="button secondary" type="button" id="reset">Fall zurücksetzen</button></div>
+      </section>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>TRACEGUARD / DEMO MIT FIKTIVEN EREIGNISSEN</span><a href="https://jnstbr.com/">Jan Strubreiter ↗</a></footer>
+</body>
+</html>

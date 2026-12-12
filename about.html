@@ -6,8 +6,9 @@
 <script>(()=>{try{const p=localStorage.getItem("jnstbr-theme");document.documentElement.dataset.theme=p==="light"?"light":"dark";}catch{document.documentElement.dataset.theme="dark";}})();</script><link rel="stylesheet" href="portfolio-pages-v2.css?v=js-mark-01">
 <link rel="stylesheet" href="portfolio-proof.css?v=1">
 <link rel="stylesheet" href="portfolio-profile-contrast.css?v=1">
-<link rel="stylesheet" href="cursor-bird.css?v=2"><script defer src="cursor-bird.js?v=4"></script><link rel="stylesheet" href="reactive-pointer.css?v=6"><script defer src="reactive-pointer.js?v=4"></script>
+<link rel="stylesheet" href="cursor-bird.css?v=2"><script defer src="cursor-bird.js?v=4"></script><link rel="stylesheet" href="reactive-pointer.css?v=7"><script defer src="reactive-pointer.js?v=4"></script>
 <link rel="stylesheet" href="portfolio-skill-rays.css?v=1">
+<link rel="stylesheet" href="portfolio-profile-workbench.css?v=1">
 <script defer src="portfolio-skill-rays.js?v=1"></script></head>
 <body><div class="reading-line" aria-hidden="true"></div>
 <a class="skip" href="#content">Skip to content</a>
@@ -23,20 +24,43 @@
 </header>
 
 <main id="content"><section class="wrap profile" id="profil" aria-labelledby="profile-title">
-<div class="profile-heading"><p class="meta"><!--folio:text01-->04 / ABOUT<!--/folio:text01--></p><h1 id="profile-title"><!--folio:text02-->Hi, I’m<!--/folio:text02--><br><!--folio:text03-->Jan.<!--/folio:text03--></h1><a class="profile-skills-jump" href="#tech-skills">Explore my tech stack <span aria-hidden="true">↓</span></a></div>
-<div class="profile-content"><p class="profile-lead"><!--folio:profile-->I did my application development apprenticeship at Austria’s Federal Computing Centre (BRZ). I worked on C# and .NET applications there and did second- and third-line IT support.<!--/folio:profile--></p>
-<p class="profile-side"><!--folio:text11-->Before my apprenticeship I studied electronics at a technical school. I also work on cars and collect records. That’s where Vinylify came from: I wanted somewhere to keep track of the records I own and which pressings they are.<!--/folio:text11--></p>
-<aside class="profile-proof"><p class="proof-label"><!--folio:text04-->Try an example<!--/folio:text04--></p><p><!--folio:example-->In LabRelay, I deliberately drop an HTTP response. The test checks that a retry does not store a second copy of the same report.<!--/folio:example--></p><a href="labrelay-en.html#lab-proof-title">See the failure and the test <span aria-hidden="true">→</span></a></aside><dl class="profile-skills">
-<div><dt><!--folio:text05-->Development<!--/folio:text05--></dt><dd><!--folio:text06-->C#, ASP.NET Core, MVC, Entity Framework, SQL Server and PostgreSQL<!--/folio:text06--></dd></div>
-<div><dt><!--folio:text07-->Testing &amp; teamwork<!--/folio:text07--></dt><dd><!--folio:text08-->Unit and integration testing, Git, CI/CD and Scrum<!--/folio:text08--></dd></div>
-<div><dt><!--folio:text09-->IT operations<!--/folio:text09--></dt><dd><!--folio:text10-->Windows Server, Active Directory, Linux, VMware and PowerShell<!--/folio:text10--></dd></div>
+<div class="profile-heading">
+  <p class="meta"><!--folio:text01-->04 / ABOUT<!--/folio:text01--></p>
+  <h1 id="profile-title"><!--folio:text02-->Hi, I’m<!--/folio:text02--><br><span><!--folio:text03-->Jan.<!--/folio:text03--></span></h1>
+  <p class="profile-role">C# / .NET · Testing · IT operations</p>
+  <a class="profile-skills-jump" href="#tech-skills">Explore my tech stack <svg class="profile-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></a>
+</div>
+<div class="profile-content">
+  <p class="profile-hook">I like figuring out what went wrong when software doesn’t behave.</p>
+  <p class="profile-lead"><!--folio:profile-->I trained as an application developer at Austria’s Federal Computing Centre (BRZ). I worked on C# and .NET applications, wrote integration tests and investigated issues in second- and third-line IT support.<!--/folio:profile--></p>
+  <p class="profile-side"><!--folio:text11-->Before BRZ I studied electronics at a technical school. Outside work I fix cars, collect records and build tools I’d like to use myself. Vinylify started because I wanted one place to find my records and tell their pressings apart.<!--/folio:text11--></p>
+  <a class="profile-project-link" href="personal-en.html"><span><strong>Personal projects</strong><small><!--folio:text12-->Vinylify, DEEP CUT and more<!--/folio:text12--></small></span><svg class="profile-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
+</div>
+<section class="profile-practice" aria-labelledby="profile-practice-title">
+  <h2 id="profile-practice-title">How I work</h2>
+  <div><h3>ITIL-informed support</h3><p>When something breaks, I first find out who is affected and what has stopped working. Then I prioritise by impact and urgency. I record what I checked, retest the fix and document anything that still needs attention at handover.</p></div>
+  <div><h3>GDPR in practice</h3><p>I work with as little personal data and as few access permissions as the job requires. When I demonstrate a sensitive workflow in public, I use fictional sample data so people can follow the process without seeing real cases.</p></div>
+</section>
+<aside class="profile-proof">
+  <div class="profile-proof-copy">
+    <p class="proof-label"><!--folio:text04-->LABRELAY / A FAILURE CASE<!--/folio:text04--></p>
+    <p><!--folio:example-->An HTTP response goes missing, so the sender tries again. LabRelay shows why only one report is stored.<!--/folio:example--></p>
+    <a href="labrelay-en.html#lab-proof-title">Try the failure case <svg class="profile-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+  </div>
+  <ol class="profile-trace">
+    <li><span aria-hidden="true">01</span><b>Response lost</b></li><li><span aria-hidden="true">02</span><b>Sent again</b></li><li><span aria-hidden="true">03</span><b>Stored once</b></li>
+  </ol>
+</aside>
+<dl class="profile-skills">
+  <div><dt><!--folio:text05-->Development<!--/folio:text05--></dt><dd><!--folio:text06-->C#, ASP.NET Core, EF Core and SQL<!--/folio:text06--></dd></div>
+  <div><dt><!--folio:text07-->Testing &amp; teamwork<!--/folio:text07--></dt><dd><!--folio:text08-->xUnit, integration tests, Git, CI/CD and Scrum<!--/folio:text08--></dd></div>
+  <div><dt><!--folio:text09-->IT operations<!--/folio:text09--></dt><dd><!--folio:text10-->Windows Server, Active Directory, Linux, VMware and PowerShell<!--/folio:text10--></dd></div>
 </dl>
-<p class="profile-side"><a href="personal-en.html">Personal Projects</a> <!--folio:text12-->with Vinylify and my hip-hop quiz, DEEP CUT.<!--/folio:text12--></p>
-</div></section>
+</section>
 <section class="wrap skill-system" id="tech-skills" aria-labelledby="tech-skills-title">
   <header class="skill-system-head">
     <div><p class="skill-eyebrow">01—06 <span aria-hidden="true">/</span> TOOLKIT</p><h2 id="tech-skills-title">My tech stack</h2></div>
-    <p>What I actually use these tools for.</p>
+    <p>Choose a node to see where I use the tools.</p>
   </header>
   <div class="skill-console" data-skill-console>
     <div class="skill-board" hidden>
