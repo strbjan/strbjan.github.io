@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="dark">
   <title>TraceGuard · Incident Workbench</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=caseboard2">
   <link rel="stylesheet" href="../reactive-pointer.css?v=7">
   <script defer src="../reactive-pointer.js?v=6"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=caseboard2"></script>
 </head>
 <body>
   <a class="skip" href="#evidence">Zur Untersuchung</a>
@@ -18,21 +18,29 @@
     <div class="wrap top-inner">
       <a class="brand" href="./" aria-label="TraceGuard Start"><img src="mark.svg" width="31" height="31" alt=""><span>TraceGuard<span class="brand-dot">.</span></span></a>
       <span class="top-caption">DEFENSIVE SECURITY / WORKBENCH</span>
-      <a class="back" href="https://jnstbr.com/">Portfolio <span aria-hidden="true">↗</span></a>
+      <a class="back" href="https://jnstbr.com/">Portfolio <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
     </div>
   </header>
   <main class="wrap">
-    <section class="hero" aria-labelledby="title">
-      <div>
-        <p class="eyebrow"><span class="light-dot"></span> FALL TG-014 <span class="divider">/</span> IDENTITÄT & ZUGRIFF</p>
-        <h1 id="title">Ein Login.<br><em>Mehrere Spuren.</em></h1>
-        <p class="lead">Ein neues Gerät meldet sich an. Kurz danach landen mehrere Dateien im Export. Einzeln sind das Hinweise. Zusammen ergeben sie einen Fall, den du selbst prüfen kannst.</p>
-      </div>
-      <div class="case-card">
-        <p class="eyebrow">01 / UNTERSUCHUNG</p>
-        <p class="case-title">Auffällige Anmeldung</p>
-        <dl><div><dt>Worauf achten?</dt><dd>Identität, Gerät, Sitzung</dd></div><div><dt>Zeitfenster</dt><dd>09:02–09:27 UTC</dd></div></dl>
-        <p class="safe"><span class="light-dot"></span> Synthetische Daten · kein Upload</p>
+    <section class="case-console" aria-labelledby="title">
+      <header class="case-mast"><div><p class="eyebrow"><span class="light-dot"></span> FALL TG-014 <span class="divider">/</span> IDENTITÄT &amp; ZUGRIFF</p>
+        <h1 id="title">Eine Sitzung unter Verdacht.</h1></div>
+        <div class="case-stamp"><span>ÜBUNGSFALL</span><strong>09:02–09:27 UTC</strong><small>Fiktive Daten · kein Upload</small></div></header>
+      <p class="case-question">Ein unbekanntes Gerät. Zwei Exporte. <strong>Welcher gehört wirklich zur Anmeldung?</strong></p>
+      <div class="case-board">
+        <div class="scope">
+          <div class="scope-head"><p class="eyebrow"><span class="scope-dot"></span> SPURENNETZ</p><span>3 QUELLEN / EREIGNISREIHENFOLGE</span></div>
+          <div class="scope-map" id="scope-map" aria-label="Interaktive Ereigniskarte"><svg id="scope-links" aria-hidden="true" focusable="false" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg></div>
+          <div class="scope-legend"><span><i></i> Belegte Verknüpfung</span><span><i></i> Anderer Kontext</span></div>
+          <div class="scope-transport"><button class="button secondary" id="scope-play" type="button" aria-pressed="false">Ablauf abspielen</button><label for="scope-time" class="scope-time-label">Zeitpunkt</label><input id="scope-time" type="range" min="0" max="8" value="8" step="1" autocomplete="off"><output for="scope-time" id="scope-clock">09:27</output></div>
+        </div>
+        <aside class="scope-inspector" aria-label="Ausgewählte Spur">
+          <p class="eyebrow" id="scope-meta">AKTIVE SPUR</p>
+          <h2 id="scope-title">Anmeldung erfolgreich</h2>
+          <p id="scope-note">Wähle einen Punkt im Spurnetz, um den Beleg zu lesen.</p>
+          <p class="scope-match" id="scope-match"></p>
+          <a class="scope-jump" href="#evidence">Alle Belege und Bericht <span aria-hidden="true">↓</span></a>
+        </aside>
       </div>
     </section>
     <section class="workbench" aria-labelledby="evidence" id="workbench">
@@ -40,7 +48,7 @@
         <div><p class="eyebrow">02 / FALLANALYSE</p><h2 id="evidence" tabindex="-1">Incident Workbench</h2></div>
         <button id="export" class="button primary" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Bericht exportieren</button>
       </header>
-      <div class="metrics" aria-label="Fallstatistik">
+      <div class="metrics" hidden aria-label="Fallstatistik">
         <div><span class="eyebrow">EREIGNISSE</span><strong id="metric-events">–</strong><small>Aus drei Quellen</small></div>
         <div><span class="eyebrow">REGELTREFFER</span><strong id="metric-signals">–</strong><small>Durch Belege verbunden</small></div>
         <div><span class="eyebrow">PRIORITÄT</span><strong class="risk" id="metric-risk">–</strong><small>Verdacht, kein bestätigter Vorfall</small></div>

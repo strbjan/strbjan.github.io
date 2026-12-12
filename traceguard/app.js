@@ -69,13 +69,88 @@
     }
     detail.append(fields);
   }
+  const scope = $("scope-map"), scopeTime = $("scope-time"), scopePlay = $("scope-play");
+  const sources = ["identity", "device", "audit"];
+  const coords = events.map((e,i) => ({x: i===8 ? 94 : 19 + i*9.15, y: 22 + sources.indexOf(e.source)*30}));
+  const pins = [], connections = [];
+  let ticker = null, position = events.length-1;
+
+  function scopeDetail(event) {
+    if (!event) return;
+    const matches=findings.filter(r=>r.evidence.includes(event));
+    $("scope-meta").textContent=event.id+" / "+event.time+" UTC / "+labels[event.source].toUpperCase();
+    $("scope-title").textContent=event.title;
+    $("scope-note").textContent=event.note;
+    $("scope-match").dataset.linked=String(Boolean(matches.length));
+    $("scope-match").textContent=matches.length
+      ? "Gehört zu "+matches.map(r=>r.id).join(" und ")+"."
+      : "Kein Regelbezug. Zeitliche Nähe allein ist kein Beleg.";
+    for (const pin of pins) pin.setAttribute("aria-pressed",String(pin.dataset.eid===event.id));
+  }
+  function stopScope() {
+    if(ticker!==null) clearInterval(ticker);
+    ticker=null;
+    scopePlay.setAttribute("aria-pressed","false");
+    scopePlay.textContent="Ablauf abspielen";
+  }
+  function revealThrough(index,choose=true) {
+    position=Math.max(0,Math.min(events.length-1,index));
+    scopeTime.value=position;
+    scopeTime.setAttribute("aria-valuetext",events[position].time+" UTC");
+    $("scope-clock").textContent=events[position].time;
+    for (let i=0;i<pins.length;i++) pins[i].disabled=i>position;
+    for (const [edge,end] of connections) edge.toggleAttribute("hidden",end>position);
+    if(choose) {
+      source.value="all";only.checked=false;activeRule=null;active=events[position].id;refresh();scopeDetail(events[position]);
+    }
+  }
+  function buildScope() {
+    sources.forEach((source,index)=>{
+      const lane=el("div",undefined,"scope-lane");
+      lane.style.top=(22+index*30)+"%";lane.append(el("span",labels[source]));scope.append(lane);
+    });
+    const joined=new Set();
+    for(const result of findings) {
+      for(let i=1;i<result.evidence.length;i++) {
+        const a=events.indexOf(result.evidence[i-1]), b=events.indexOf(result.evidence[i]);
+        if(joined.has(a+":"+b)) continue;
+        joined.add(a+":"+b);
+        const first=coords[a],last=coords[b],x1=first.x*10,x2=last.x*10,y1=first.y*3,y2=last.y*3, mid=(x1+x2)/2;
+        const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+        path.setAttribute("class","scope-edge");
+        path.setAttribute("d","M"+x1+","+y1+" C"+mid+","+y1+" "+mid+","+y2+" "+x2+","+y2);
+        $("scope-links").append(path);connections.push([path,b]);
+      }
+    }
+    events.forEach((event,index)=>{
+      const button=el("button",undefined,"scope-node"+(related.has(event.id)?" live":""));
+      button.type="button";button.dataset.eid=event.id;
+      button.style.left=coords[index].x+"%";button.style.top=coords[index].y+"%";
+      button.setAttribute("aria-label",event.id+" · "+event.time+" · "+event.title);
+      button.append(el("span",event.id),el("small",event.time));scope.append(button);pins.push(button);
+      button.addEventListener("click",()=>{
+        stopScope(); source.value="all";only.checked=false;activeRule=null;active=event.id;refresh();scopeDetail(event);
+      });
+    });
+    scopeTime.addEventListener("input",()=>{stopScope();revealThrough(Number(scopeTime.value));});
+    scopePlay.addEventListener("click",()=>{
+      if(ticker!==null){stopScope();return;}
+      if(position>=events.length-1) revealThrough(0);
+      scopePlay.setAttribute("aria-pressed","true");scopePlay.textContent="Pause";
+      ticker=setInterval(()=>{
+        revealThrough(position+1);
+        if(position===events.length-1)stopScope();
+      },760);
+    });
+    revealThrough(events.length-1,false);
+  }
   function selectEvent(event) {
     active=event.id;
     for (const button of $("event-list").querySelectorAll(".event")) {
       if (button.dataset.eid===active) button.setAttribute("aria-current","true");
       else button.removeAttribute("aria-current");
     }
-    showDetail(event);
+    showDetail(event);scopeDetail(event);
   }
   function refresh() {
     const list=$("event-list");
@@ -99,6 +174,7 @@
     }
     if (!visible.length) list.append(el("li","Für diese Filterkombination gibt es keine Ereignisse.","empty"));
     showDetail(visible.find(e=>e.id===active));
+    if(pins.length) scopeDetail(visible.find(e=>e.id===active));
   }
   function populateRules() {
     const box=$("rules");
@@ -146,9 +222,9 @@
   for (const c of checklist) c.addEventListener("change",updateChecks);
   $("export").addEventListener("click",save);
   $("reset").addEventListener("click",()=>{
-    active=initial;activeRule=null;source.value="all";only.checked=false;
+    stopScope();revealThrough(events.length-1,false);active=initial;activeRule=null;source.value="all";only.checked=false;
     for (const c of checklist) c.checked=false;
     updateChecks();refresh();$("status").textContent="Demo-Fall zurückgesetzt.";
   });
-  populateRules();refresh();updateChecks();
+  buildScope();populateRules();refresh();updateChecks();
 })();
