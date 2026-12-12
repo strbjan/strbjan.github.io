@@ -7,10 +7,11 @@
   <meta name="color-scheme" content="dark">
   <title>TraceGuard · Incident Workbench</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=caseboard2">
+  <link rel="stylesheet" href="style.css?v=caseboard3">
   <link rel="stylesheet" href="../reactive-pointer.css?v=7">
   <script defer src="../reactive-pointer.js?v=6"></script>
-  <script defer src="app.js?v=caseboard2"></script>
+  <script defer src="app.js?v=caseboard3"></script>
+  <link rel="stylesheet" href="../portfolio-tech-badges.css?v=1">
 </head>
 <body>
   <a class="skip" href="#evidence">Zur Untersuchung</a>
@@ -24,9 +25,12 @@
   <main class="wrap">
     <section class="case-console" aria-labelledby="title">
       <header class="case-mast"><div><p class="eyebrow"><span class="light-dot"></span> FALL TG-014 <span class="divider">/</span> IDENTITÄT &amp; ZUGRIFF</p>
-        <h1 id="title">Eine Sitzung unter Verdacht.</h1></div>
+        <h1 id="title">Eine Sitzung unter Verdacht.</h1><ul class="tech-badges" role="list" aria-label="Technologien"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul></div>
         <div class="case-stamp"><span>ÜBUNGSFALL</span><strong>09:02–09:27 UTC</strong><small>Fiktive Daten · kein Upload</small></div></header>
-      <p class="case-question">Ein unbekanntes Gerät. Zwei Exporte. <strong>Welcher gehört wirklich zur Anmeldung?</strong></p>
+      <div class="case-guide">
+        <p class="case-question"><strong>Was zeigt die Übung?</strong> Wie ein Security-Team prüft, welche Log-Einträge wirklich zu einer verdächtigen Sitzung gehören. Hier kamen zwei Dateiexporte kurz nach dem Login. Nur einer gehört dazu. Fiktive Daten, kein Live-Scanner.</p>
+        <div class="guide-actions" aria-label="Exporte im Spurnetz vergleichen"><button type="button" class="button secondary" data-guide-pick="E07">28 Dateien prüfen</button><button type="button" class="button secondary" data-guide-pick="E08">31 Dateien prüfen</button></div>
+      </div>
       <div class="case-board">
         <div class="scope">
           <div class="scope-head"><p class="eyebrow"><span class="scope-dot"></span> SPURENNETZ</p><span>3 QUELLEN / EREIGNISREIHENFOLGE</span></div>

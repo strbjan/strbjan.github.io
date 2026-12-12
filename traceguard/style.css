@@ -147,3 +147,8 @@ input[type=checkbox] {width:18px;height:18px;accent-color:var(--amber);flex:none
 .scope-inspector{background:linear-gradient(145deg,#2c2622 0%,#202629 52%,#1a2123 100%)}
 #scope-play::before{content:"";display:inline-block;margin-right:6px;border-left:7px solid #e8a77b;border-top:4px solid transparent;border-bottom:4px solid transparent;vertical-align:1px}
 #scope-play[aria-pressed=true]::before{width:7px;height:8px;box-sizing:border-box;border:0;border-left:2px solid #e8a77b;border-right:2px solid #e8a77b;vertical-align:0}
+.case-guide{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;margin:6px 0 17px}
+.case-guide .case-question{margin:0;max-width:71ch;font-size:.94rem;line-height:1.55}
+.guide-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.guide-actions .button{font-size:.75rem;min-height:44px}
+@media(max-width:880px){.case-guide{flex-wrap:wrap}.guide-actions{flex-wrap:wrap}}

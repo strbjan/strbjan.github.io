@@ -142,6 +142,11 @@
         if(position===events.length-1)stopScope();
       },760);
     });
+    for (const jump of document.querySelectorAll("[data-guide-pick]")) jump.addEventListener("click",()=>{
+      const index=events.findIndex(e=>e.id===jump.dataset.guidePick);
+      if(index<0)return;
+      stopScope();revealThrough(Math.max(position,index),false);pins[index].click();pins[index].focus();
+    });
     revealThrough(events.length-1,false);
   }
   function selectEvent(event) {

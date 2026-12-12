@@ -1,0 +1,27 @@
+.tech-badges {
+  --badge-ink: var(--ink,#f4f0e9);
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.28rem .34rem;
+  padding:0;
+  margin:.48rem 0 .65rem;
+  list-style:none;
+  font:620 .68rem/1.26 ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.tech-badges li {
+  list-style:none;
+  margin:0;
+  padding:.2rem .52rem;
+  border-radius:999px;
+  color:var(--badge-ink);
+  background:color-mix(in srgb,var(--badge-ink) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--badge-ink) 29%,transparent);
+  display:inline-flex;
+  white-space:nowrap;
+}
+.desk-caption .tech-badges{font-size:.6rem;margin:.34rem 0 0;gap:.22rem}
+.desk-caption .tech-badges li{padding:.15rem .4rem}
+.project-preview .tech-badges{margin-bottom:.55rem}
+.tool-band .tech-badges{margin:.45rem 0 .6rem}
+@media(max-width:480px){.tech-badges{font-size:.63rem;gap:.25rem}.tech-badges li{padding:.18rem .43rem}}
