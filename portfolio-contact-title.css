@@ -1,0 +1,13 @@
+.contact-intro #contact-title {
+  cursor: var(--portfolio-arrow, default);
+  user-select: none;
+}
+.contact-intro #contact-title > .contact-title-line {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  cursor: var(--portfolio-beam, text);
+  user-select: text;
+}
+.contact-intro #contact-title > .contact-title-lead { color: inherit; }
