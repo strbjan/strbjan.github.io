@@ -200,3 +200,15 @@ input[type=checkbox] {width:18px;height:18px;accent-color:var(--amber);flex:none
 #decision-result[data-result=confirmed]{border-color:#a6d8b7}
 @media(max-width:760px){.case-mast{padding-bottom:17px}.case-mast h1{font-size:clamp(2.55rem,9.1vw,4.2rem)}.scope-inspector{padding:16px}.case-decision{grid-template-columns:1fr}}
 @media(max-width:420px){.case-guide{padding:10px}.guide-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.guide-actions .button{font-size:.69rem;padding:5px;line-height:1.25}.guide-actions .button span{display:none}.scope-head{padding-inline:9px}}
+
+/* An analyst's handoff stays distinct from the automatic findings. */
+.handoff {margin:0 0 16px;padding:16px 18px;background:#1a2224;border:1px solid #465356;border-inline-start:3px solid #8a9da0;border-radius:6px;min-width:0}
+.handoff[data-state="matched"] {border-inline-start-color:#92d2c1}
+.handoff[data-state="different"] {border-inline-start-color:#edb777}
+.handoff h3 {margin:.3rem 0 0;font-size:1.13rem}
+.handoff-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:12px 0 0}
+.handoff-grid div {min-width:0;border-top:1px solid #465356;padding-top:9px}
+.handoff-grid dt {font-size:.77rem;font-weight:650;color:#bdd1d4}
+.handoff-grid dd {margin:3px 0 0;font-size:.86rem;line-height:1.45;color:#edf2f2;overflow-wrap:anywhere}
+@media(max-width:760px){.handoff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.handoff-grid{grid-template-columns:1fr}}
