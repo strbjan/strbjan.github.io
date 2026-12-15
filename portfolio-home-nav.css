@@ -34,6 +34,11 @@
   .top .home-nav > .top-external {margin-inline-start:0}
 }
 
+@media (max-width:380px) {
+  .top .home-nav :is(.home-nav-main > a,.top-external) {padding-inline:.22rem}
+  .top .home-nav .home-github-mark {width:13px;height:13px}
+}
+
 /* Full navigation rail, including GitHub. Its glow responds without shortening the line. */
 .top .home-nav-main {display:flex;align-items:center;gap:inherit}
 @media (max-width:680px) { .top .home-nav-main {flex:1;justify-content:space-between} }
@@ -48,14 +53,15 @@
   .top .home-nav::after {transition:opacity 150ms ease-out}
 }
 
-/* Tiny junctions mark all three gaps. */
+/* Tiny junctions mark the gaps between links. */
 .home-nav-joint {
   position:absolute;bottom:-4px;width:2px;height:8px;pointer-events:none;
   background:linear-gradient(180deg,transparent 0%,var(--nav-rule-color,#b8d587) 62% 100%);
 }
-.home-nav-joint.joint-1 {left:var(--nav-joint-1,25%);opacity:var(--nav-joint-alpha-1,.5)}
-.home-nav-joint.joint-2 {left:var(--nav-joint-2,50%);opacity:var(--nav-joint-alpha-2,.5)}
-.home-nav-joint.joint-3 {left:var(--nav-joint-3,75%);opacity:var(--nav-joint-alpha-3,.5)}
+.home-nav-joint.joint-1 {left:var(--nav-joint-1,20%);opacity:var(--nav-joint-alpha-1,.5)}
+.home-nav-joint.joint-2 {left:var(--nav-joint-2,40%);opacity:var(--nav-joint-alpha-2,.5)}
+.home-nav-joint.joint-3 {left:var(--nav-joint-3,60%);opacity:var(--nav-joint-alpha-3,.5)}
+.home-nav-joint.joint-4 {left:var(--nav-joint-4,80%);opacity:var(--nav-joint-alpha-4,.5)}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .home-nav-joint {transition:opacity 150ms ease-out}
 }
