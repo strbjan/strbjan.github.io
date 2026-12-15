@@ -1,10 +1,12 @@
 # Framecheck
 
+[Open Framecheck](https://jnstbr.com/framecheck/) · [Portfolio](../README.md)
+
 A React release-review workbench. Compare a captured portfolio release or inspect two screenshots without uploading them. The viewer supports clipped split, before/after, a difference mask with navigable change regions, linked scrolling, side-by-side, zoom, focus mode, animated comparison, local PNG export, device and theme presets, and deep links for the built-in captures.
 
 ## Run locally
 
-Copy the tracked production captures into the public directory if you're rebuilding from this repository:
+From `framecheck-source/`, use Node.js 22.12+ (or a supported newer LTS). Copy in the versioned demo captures and icon before rebuilding:
 
 ```sh
 mkdir -p public/captures
@@ -13,10 +15,9 @@ cp ../framecheck/mark.svg public/mark.svg
 npm ci
 npm test
 npm run dev
-npm run build
 ```
 
-The Vite build emits self-contained static assets for a subdirectory. Screenshots from local uploads are processed in the tab and are never included in the hash or saved to a server. The comparator bounds the total image size.
+Open the local URL printed by Vite. Run `npm run build` separately to generate the static bundle in `dist/`; the deployed copy is in [`../framecheck/`](../framecheck/). To review an original release instead of testing a local build, use the public app above. Screenshots from local uploads are processed in the tab and are never included in the hash or saved to a server. The comparator bounds the total image size.
 
 ## Compare your own screenshots
 
@@ -35,7 +36,7 @@ python tools/capture.py --chromium /path/to/chromium --refs-prefix /path/to/expo
 python tools/annotate.py
 ```
 
-This first release has no hosted browser capture service, cloud storage or desktop installers.
+The public version is a browser app. It does not host browser capture jobs, sync reviews across devices, or offer a desktop installer.
 
 In **Diff**, drag **Reveal changes** to wipe between the new screenshot and the pixel mask. Use the arrow keys to adjust, Home to show only After, or End to show the full mask. The wipe only changes what you see; review metrics and exports still cover the whole comparison.
 
