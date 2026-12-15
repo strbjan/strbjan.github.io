@@ -42,7 +42,7 @@
   const $ = id => document.getElementById(id);
   const source = $("source"), only = $("related"), checklist = [...document.querySelectorAll("[data-task]")];
   const initial = events.find(x => x.kind==="sign-in" && related.has(x.id))?.id ?? events[0].id;
-  let active = initial, activeRule = null;
+  let active = initial, activeRule = null, decision = null;
 
   function el(tag, text, cls) {
     const node = document.createElement(tag);
@@ -102,10 +102,33 @@
     for (const button of document.querySelectorAll("[data-decision]")) {
       button.setAttribute("aria-pressed",String(button.dataset.decision === event.id));
     }
+    decision = {event, matched: proved};
+    renderHandoff();
     result.dataset.result = proved ? "confirmed" : "different";
     result.textContent = proved
       ? "Richtig zugeordnet. Konto, Gerät und Sitzung stimmen überein. Ob der Export erlaubt war, bleibt offen."
       : "Zeitlich nah, aber nicht dieselbe Spur: Konto, Gerät und Sitzung weichen ab. Prüfe den anderen Export.";
+  }
+
+  function handoff() {
+    if (!decision) return {
+      choice:"Noch keine Auswahl getroffen.",
+      fact:"Die automatische Regel liefert Hinweise; eine Zuordnung wurde noch nicht bewertet.",
+      open:"Welcher Export gehört zur auffälligen Sitzung?",
+      next:"E07 und E08 nach Konto, Gerät und Sitzung vergleichen."
+    };
+    const {event, matched}=decision;
+    return {
+      choice:event.id+" · "+event.files+" Dateien",
+      fact:matched ? "Konto, Gerät und Sitzung stimmen mit E06 überein." : "Der gewählte Export gehört nicht zu E06: Konto, Gerät und Sitzung weichen ab.",
+      open:matched ? "Zweck und Berechtigung des Exports sind nicht belegt." : "Der Export aus der auffälligen Sitzung ist noch nicht bestätigt.",
+      next:matched ? "Anmeldung und Exportfreigabe über einen bekannten Kanal abgleichen." : "Den anderen Export prüfen und die Zuordnung erneut bewerten."
+    };
+  }
+  function renderHandoff() {
+    const summary=handoff();
+    for(const [key,value] of Object.entries(summary)) $("handoff-"+key).textContent=value;
+    $("handoff").dataset.state=decision ? decision.matched ? "matched" : "different" : "open";
   }
 
   function scopeDetail(event) {
@@ -240,6 +263,7 @@
     $("checked").textContent=n+" / "+steps.length;
   }
   function save() {
+    const summary=handoff();
     const lines=[
       "# TraceGuard | Incident-Bericht TG-014",
       "", "Übungsfall mit synthetischen Daten. Keine Bestätigung eines Sicherheitsvorfalls.",
@@ -247,7 +271,12 @@
       "## Automatische Befunde",
       ...findings.flatMap(x=>["- "+x.id+" / "+x.level+": "+x.title+". "+x.note,
         "  Belege: "+x.evidence.map(e=>e.id+" ("+e.time+" UTC)").join(", ")]),
-      "", "## Geprüfte Belege", ...events.filter(e=>related.has(e.id)).map(e=>"- "+e.id+" / "+e.time+" UTC / "+labels[e.source]+": "+e.title),
+      "", "## Analysten-Übergabe",
+      "- Auswahl: "+summary.choice,
+      "- Belegt: "+summary.fact,
+      "- Offen: "+summary.open,
+      "- Nächster Schritt: "+summary.next,
+      "", "## Korrelierte Belege", ...events.filter(e=>related.has(e.id)).map(e=>"- "+e.id+" / "+e.time+" UTC / "+labels[e.source]+": "+e.title),
       "", "## Reaktion", ...steps.map((s,i)=>"- ["+(checklist[i].checked?"x":" ")+"] "+s),
       "", "Konten, Geräte- und Sitzungskennungen wurden nicht exportiert.",
       "Die Checklistenhäkchen dokumentieren nur den Demo-Zustand; es wurden keine Maßnahmen ausgeführt.", ""
@@ -272,7 +301,8 @@
     for (const button of document.querySelectorAll("[data-decision]")) button.setAttribute("aria-pressed","false");
     $("decision-result").textContent="";
     delete $("decision-result").dataset.result;
+    decision=null;renderHandoff();
     updateChecks();refresh();$("status").textContent="Demo-Fall zurückgesetzt.";
   });
-  buildScope();populateRules();refresh();updateChecks();
+  buildScope();populateRules();refresh();updateChecks();renderHandoff();
 })();
