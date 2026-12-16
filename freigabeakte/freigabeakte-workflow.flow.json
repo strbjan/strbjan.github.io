@@ -1,0 +1,616 @@
+[
+  {
+    "id": "1a00000000000001",
+    "type": "tab",
+    "label": "Freigabeakte · Low-Code Workflow",
+    "disabled": false,
+    "info": "Lokaler Testlauf mit ausschließlich fiktiven Anträgen. Rollen sind simuliert, keine Authentifizierung oder externe Benachrichtigung. Stock Switch-/Change-Knoten routen unabhängig; drei explizite Zustandsknoten begrenzen Zustandsübergänge und Wiederholungen."
+  },
+  {
+    "id": "1a00000000000002",
+    "type": "http in",
+    "z": "1a00000000000001",
+    "name": "POST /freigabe/pruefpfad",
+    "x": 160,
+    "y": 80,
+    "wires": [
+      [
+        "1a00000000000003"
+      ]
+    ],
+    "url": "/freigabe/pruefpfad",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "1a00000000000003",
+    "type": "switch",
+    "z": "1a00000000000001",
+    "name": "Betrag und Testmerkmale prüfen",
+    "x": 440,
+    "y": 80,
+    "wires": [
+      [
+        "1a00000000000004"
+      ],
+      [
+        "1a0000000000000d"
+      ]
+    ],
+    "property": "",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "jsonata_exp",
+        "v": "($type(payload) = \"object\" and $type(payload.cost) = \"number\" and payload.cost >= 0 and payload.cost <= 10000000 and $type(payload.external) = \"boolean\" and $type(payload.data) = \"boolean\")",
+        "vt": "jsonata"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "1a00000000000004",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Fachbereich als Pflichtstation",
+    "x": 740,
+    "y": 80,
+    "wires": [
+      [
+        "1a00000000000005"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "route",
+        "pt": "msg",
+        "to": "[\"fach\"]",
+        "tot": "json"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a00000000000005",
+    "type": "switch",
+    "z": "1a00000000000001",
+    "name": "Externer Dienst?",
+    "x": 170,
+    "y": 160,
+    "wires": [
+      [
+        "1a00000000000006"
+      ],
+      [
+        "1a00000000000007"
+      ]
+    ],
+    "property": "payload.external",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "true"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "1a00000000000006",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Informationssicherheit ergänzen",
+    "x": 420,
+    "y": 130,
+    "wires": [
+      [
+        "1a00000000000007"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "route",
+        "pt": "msg",
+        "to": "$append(route, \"sec\")",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a00000000000007",
+    "type": "switch",
+    "z": "1a00000000000001",
+    "name": "Personenbezugs-Merkmal?",
+    "x": 680,
+    "y": 160,
+    "wires": [
+      [
+        "1a00000000000008"
+      ],
+      [
+        "1a00000000000009"
+      ]
+    ],
+    "property": "payload.data",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "true"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "1a00000000000008",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Datenschutz ergänzen",
+    "x": 910,
+    "y": 130,
+    "wires": [
+      [
+        "1a00000000000009"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "route",
+        "pt": "msg",
+        "to": "$append(route, \"privacy\")",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a00000000000009",
+    "type": "switch",
+    "z": "1a00000000000001",
+    "name": "Budget ab 10.000 €?",
+    "x": 210,
+    "y": 265,
+    "wires": [
+      [
+        "1a0000000000000a"
+      ],
+      [
+        "1a0000000000000b"
+      ]
+    ],
+    "property": "payload.cost",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gte",
+        "v": "10000",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "1a0000000000000a",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Budgetfreigabe ergänzen",
+    "x": 450,
+    "y": 230,
+    "wires": [
+      [
+        "1a0000000000000b"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "route",
+        "pt": "msg",
+        "to": "$append(route, \"budget\")",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a0000000000000b",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Regelversion und Prüfpfad bilden",
+    "x": 710,
+    "y": 265,
+    "wires": [
+      [
+        "1a00000000000016"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"route\":route,\"ruleVersion\":\"V1.0\",\"thresholdEUR\":10000,\"simulation\":true,\"input\":payload}",
+        "tot": "jsonata"
+      },
+      {
+        "t": "set",
+        "p": "statusCode",
+        "pt": "msg",
+        "to": "200",
+        "tot": "num"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a0000000000000c",
+    "type": "http response",
+    "z": "1a00000000000001",
+    "name": "Nur fiktiver Prüfpfad",
+    "x": 990,
+    "y": 305,
+    "wires": [],
+    "statusCode": "",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  {
+    "id": "1a0000000000000d",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Ungültigen Testantrag ablehnen",
+    "x": 720,
+    "y": 350,
+    "wires": [
+      [
+        "1a0000000000000c"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"error\":\"invalid_fixture\"}",
+        "tot": "json"
+      },
+      {
+        "t": "set",
+        "p": "statusCode",
+        "pt": "msg",
+        "to": "422",
+        "tot": "num"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a00000000000014",
+    "type": "http in",
+    "z": "1a00000000000001",
+    "name": "Antrag einreichen",
+    "x": 140,
+    "y": 440,
+    "wires": [
+      [
+        "1a00000000000015"
+      ]
+    ],
+    "url": "/freigabe/antraege",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "1a00000000000015",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Vorgang: submit",
+    "x": 450,
+    "y": 440,
+    "wires": [
+      [
+        "1a00000000000003"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "operation",
+        "pt": "msg",
+        "to": "submit",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a00000000000016",
+    "type": "switch",
+    "z": "1a00000000000001",
+    "name": "Nur Vorschau oder speichern?",
+    "x": 690,
+    "y": 405,
+    "wires": [
+      [
+        "1a00000000000017"
+      ],
+      [
+        "1a00000000000018"
+      ]
+    ],
+    "property": "operation",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "submit",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "1a00000000000018",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Vorschau: Eingabe nicht zurücksenden",
+    "x": 890,
+    "y": 430,
+    "wires": [
+      [
+        "1a0000000000000c"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "delete",
+        "p": "payload.input",
+        "pt": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a00000000000017",
+    "type": "function",
+    "z": "1a00000000000001",
+    "name": "Antrag eindeutig registrieren und protokollieren",
+    "x": 820,
+    "y": 495,
+    "wires": [
+      [
+        "1a0000000000000c"
+      ]
+    ],
+    "func": "\nconst answer=(status,payload)=>{msg.statusCode=status;msg.payload=payload;return msg;};\nconst readState=()=>flow.get(\"requests\")||{};\nconst requestId=v=>typeof v===\"string\"&&/^FA-[A-Z0-9]{1,24}$/.test(v);\nconst event=(record,action,detail={})=>record.audit.push({sequence:record.audit.length+1,at:new Date().toISOString(),action,...detail});\nconst whole=(r)=>({id:r.id,version:r.version,input:r.input,route:r.route,status:r.status,\n  nextRole:r.status===\"in_review\"?r.route[r.index]:null,delivery:r.delivery,audit:r.audit});\n\nconst p=msg.payload.input;\nif(!requestId(p.requestId))return answer(422,{error:\"invalid_request_id\"});\nconst records=readState();\nconst input={cost:p.cost,external:p.external,data:p.data};\nconst existing=records[p.requestId];\nif(existing){\n  if(JSON.stringify(existing.input)!==JSON.stringify(input))return answer(409,{error:\"conflicting_submission\"});\n  return answer(200,{...whole(existing),replayed:true});\n}\nconst rec={id:p.requestId,version:msg.payload.ruleVersion,input,\n   route:msg.payload.route,index:0,status:\"in_review\",delivery:null,audit:[],decisions:{},attempts:{}};\nevent(rec,\"submitted\",{actor:\"requester\"});\nevent(rec,\"routed\",{actor:\"system\",ruleVersion:rec.version,route:rec.route});\nrecords[rec.id]=rec;flow.set(\"requests\",records);\nreturn answer(201,whole(rec));\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "1a0000000000001a",
+    "type": "http in",
+    "z": "1a00000000000001",
+    "name": "Entscheidung je Rolle",
+    "x": 150,
+    "y": 570,
+    "wires": [
+      [
+        "1a0000000000001b"
+      ]
+    ],
+    "url": "/freigabe/entscheidung",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "1a0000000000001b",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Vorgang: decide",
+    "x": 450,
+    "y": 570,
+    "wires": [
+      [
+        "1a0000000000001c"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "operation",
+        "pt": "msg",
+        "to": "decide",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a0000000000001c",
+    "type": "function",
+    "z": "1a00000000000001",
+    "name": "Zulässigen Statuswechsel prüfen und buchen",
+    "x": 805,
+    "y": 570,
+    "wires": [
+      [
+        "1a0000000000000c"
+      ]
+    ],
+    "func": "\nconst answer=(status,payload)=>{msg.statusCode=status;msg.payload=payload;return msg;};\nconst readState=()=>flow.get(\"requests\")||{};\nconst requestId=v=>typeof v===\"string\"&&/^FA-[A-Z0-9]{1,24}$/.test(v);\nconst event=(record,action,detail={})=>record.audit.push({sequence:record.audit.length+1,at:new Date().toISOString(),action,...detail});\nconst whole=(r)=>({id:r.id,version:r.version,input:r.input,route:r.route,status:r.status,\n  nextRole:r.status===\"in_review\"?r.route[r.index]:null,delivery:r.delivery,audit:r.audit});\n\nconst p=msg.payload;\nif(!p||!requestId(p.requestId)||!/^D-[A-Z0-9]{1,24}$/.test(p.decisionId||\"\")||\n  ![\"approved\",\"rejected\"].includes(p.outcome)||![\"fach\",\"sec\",\"privacy\",\"budget\"].includes(p.role)||\n  typeof p.reason!==\"string\"||!p.reason.trim()||p.reason.length>180)return answer(422,{error:\"invalid_decision\"});\nconst records=readState(), r=records[p.requestId];\nif(!r)return answer(404,{error:\"unknown_request\"});\nconst received={role:p.role,outcome:p.outcome,reason:p.reason.trim()};\nconst previous=r.decisions[p.decisionId];\nif(previous)return JSON.stringify(previous)===JSON.stringify(received)\n  ? answer(200,{...whole(r),replayed:true}) : answer(409,{error:\"conflicting_decision\"});\nif(r.status!==\"in_review\"||r.route[r.index]!==p.role)return answer(409,{error:\"invalid_state_or_role\"});\nr.decisions[p.decisionId]=received;\nevent(r,\"decision\",{actor:p.role,outcome:p.outcome,reason:received.reason,decisionId:p.decisionId});\nif(p.outcome===\"rejected\")r.status=\"rejected\";\nelse if(++r.index===r.route.length){\n  r.status=\"approved\";r.delivery={key:r.id+\"/outcome/v1\",status:\"queued\",attempts:0};\n  event(r,\"receipt_queued\",{actor:\"system\",key:r.delivery.key});\n}\nflow.set(\"requests\",records);\nreturn answer(200,whole(r));\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "1a0000000000001e",
+    "type": "http in",
+    "z": "1a00000000000001",
+    "name": "Zustellversuch (Simulation)",
+    "x": 170,
+    "y": 650,
+    "wires": [
+      [
+        "1a0000000000001f"
+      ]
+    ],
+    "url": "/freigabe/zustellung",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "1a0000000000001f",
+    "type": "change",
+    "z": "1a00000000000001",
+    "name": "Vorgang: deliver",
+    "x": 450,
+    "y": 650,
+    "wires": [
+      [
+        "1a00000000000020"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "operation",
+        "pt": "msg",
+        "to": "deliver",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "1a00000000000020",
+    "type": "function",
+    "z": "1a00000000000001",
+    "name": "Fehler oder Retry getrennt von Freigabe buchen",
+    "x": 815,
+    "y": 650,
+    "wires": [
+      [
+        "1a0000000000000c"
+      ]
+    ],
+    "func": "\nconst answer=(status,payload)=>{msg.statusCode=status;msg.payload=payload;return msg;};\nconst readState=()=>flow.get(\"requests\")||{};\nconst requestId=v=>typeof v===\"string\"&&/^FA-[A-Z0-9]{1,24}$/.test(v);\nconst event=(record,action,detail={})=>record.audit.push({sequence:record.audit.length+1,at:new Date().toISOString(),action,...detail});\nconst whole=(r)=>({id:r.id,version:r.version,input:r.input,route:r.route,status:r.status,\n  nextRole:r.status===\"in_review\"?r.route[r.index]:null,delivery:r.delivery,audit:r.audit});\n\nconst p=msg.payload;\nif(!p||!requestId(p.requestId)||!/^V-[A-Z0-9]{1,24}$/.test(p.attemptId||\"\")||\n  ![\"temporary_error\",\"delivered\"].includes(p.outcome))return answer(422,{error:\"invalid_attempt\"});\nconst records=readState(),r=records[p.requestId];\nif(!r)return answer(404,{error:\"unknown_request\"});\nconst previous=r.attempts[p.attemptId];\nif(previous)return previous===p.outcome\n  ?answer(200,{...whole(r),replayed:true}):answer(409,{error:\"conflicting_attempt\"});\nif(r.status!==\"approved\"||r.delivery?.status===\"delivered\")return answer(409,{error:\"delivery_closed\"});\nr.attempts[p.attemptId]=p.outcome;\nr.delivery.attempts++;r.delivery.status=p.outcome;\nevent(r,\"receipt_\"+p.outcome,{actor:\"system\",key:r.delivery.key,attemptId:p.attemptId,attempt:r.delivery.attempts,simulation:true});\nflow.set(\"requests\",records);\nreturn answer(200,whole(r));\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "1a00000000000022",
+    "type": "http in",
+    "z": "1a00000000000001",
+    "name": "Akte mit Ereignissen lesen",
+    "x": 190,
+    "y": 730,
+    "wires": [
+      [
+        "1a00000000000023"
+      ]
+    ],
+    "url": "/freigabe/antraege/:id",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "1a00000000000023",
+    "type": "function",
+    "z": "1a00000000000001",
+    "name": "Status, nächste Rolle und Ereignisse ausgeben",
+    "x": 725,
+    "y": 730,
+    "wires": [
+      [
+        "1a0000000000000c"
+      ]
+    ],
+    "func": "\nconst answer=(status,payload)=>{msg.statusCode=status;msg.payload=payload;return msg;};\nconst readState=()=>flow.get(\"requests\")||{};\nconst requestId=v=>typeof v===\"string\"&&/^FA-[A-Z0-9]{1,24}$/.test(v);\nconst event=(record,action,detail={})=>record.audit.push({sequence:record.audit.length+1,at:new Date().toISOString(),action,...detail});\nconst whole=(r)=>({id:r.id,version:r.version,input:r.input,route:r.route,status:r.status,\n  nextRole:r.status===\"in_review\"?r.route[r.index]:null,delivery:r.delivery,audit:r.audit});\n\nconst id=msg.req.params.id;\nif(!requestId(id))return answer(422,{error:\"invalid_request_id\"});\nconst r=readState()[id];return r?answer(200,whole(r)):answer(404,{error:\"unknown_request\"});\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  }
+]

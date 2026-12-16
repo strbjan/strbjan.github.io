@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freigabeakte · Prozesssimulation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="mark"><span>FA</span> Freigabeakte</div><nav class="head-links" aria-label="Seitennavigation"><a href="../">Portfolio</a><a href="en.html" lang="en">EN</a></nav></header>
+<main>
+<section class="hero"><p class="kicker">PROZESSWERKSTATT / 01</p><h1>Freigabeakte<span>.</span></h1><p>Ein beantragter externer Dienst verändert den Freigabeweg: Datenschutz, Informationssicherheit und Budgetprüfung kommen je nach Risiko dazu. Jede Entscheidung und jeder Zustellversuch bleiben nachvollziehbar.</p><div class="small">Node-RED · Prozessdesign · QA · ausschließlich fiktive Daten</div></section>
+<section class="proof evidence-first" aria-labelledby="run-title">
+<p class="kicker">AUSGEFÜHRTER WORKFLOW / 02</p><h2 id="run-title">Vom Antrag bis zur Entscheidung.</h2>
+<p>Der lokale Workflow verarbeitet Anträge in Node-RED. Acht parallele Einreichungen desselben Antrags erzeugten im Test nur eine Akte. Ein absichtlich ausgelöster Zustellfehler wurde separat wiederholt, ohne die Freigabe neu zu starten.</p>
+<div class="proof-grid"><article><h3>01 · Prüfpfad</h3><p>Unabhängige Regeln für externen Dienst, Personenbezug und Budget. Beim Grenzwert von 10.000 € kommt die Budgetfreigabe dazu.</p></article><article><h3>02 · Entscheidungen</h3><p>Nur der nächste vorgesehene Schritt wird angenommen. Falsche Reihenfolge, leere Begründung und widersprüchliche Wiederholung werden abgewiesen.</p></article><article><h3>03 · Zustellauftrag</h3><p>Freigabe und Zustellung sind getrennt. Der Testfehler verändert die Entscheidung nicht. Es werden keine echten Nachrichten gesendet.</p></article></div>
+<div class="proof-actions"><button type="button" class="primary" id="show-run" aria-controls="recorded-run" aria-expanded="false">Ausgeführten Testlauf anzeigen</button><a href="NACHWEIS-AKTE-FA-FULL.json" download>Protokoll (JSON)</a><a href="freigabeakte-workflow.flow.json" download>Node-RED-Workflow</a><a href="TESTERGEBNIS-WORKFLOW.txt">Testnachweise</a><a href="WORKFLOW.md">Lokal reproduzieren</a></div>
+<p id="run-status" role="status"></p><ol id="recorded-run" class="run-strip" hidden></ol>
+</section>
+<section class="sandbox-label" aria-labelledby="practice-title"><p class="kicker">INTERAKTIVE SIMULATION / 03</p><h2 id="practice-title">Selbst einen Fall durchspielen</h2><p>Diese öffentliche Oberfläche simuliert die Rollen im Browser. Der oben verlinkte Testlauf stammt aus dem separat ausgeführten Node-RED-Workflow.</p></section>
+<div class="board"><aside><h2>Fallauswahl</h2><nav id="cases" aria-label="Testfälle"></nav><details><summary>Regeln V1.0</summary><ul><li>Fachbereich bei jedem Fall.</li><li>Externer Dienst? Informationssicherheit.</li><li>Personenbezug? Datenschutz.</li><li>Ab €10.000: Budgetfreigabe.</li></ul></details></aside>
+<div class="work"><section class="card" id="case"></section><section class="card" id="audit"></section></div></div>
+<section class="proof" aria-labelledby="proof-title"><p class="kicker">GRENZEN / 04</p><h2 id="proof-title">Was hier getestet wurde.</h2><p>17 lokale HTTP-Tests prüfen Regeln, Zustandswechsel, Parallelverhalten und den Fehlerfall. Fiktive Rollen sind kein Berechtigungssystem; der lokale Workflow speichert nur während seiner Laufzeit. Der <a href="POWER-AUTOMATE-PLAN.md">Übertragungsplan für Power Automate</a> ist ein Entwurf, kein in Microsoft ausgeführter Flow.</p></section>
+</main><script type="module" src="ui.mjs"></script><script type="module" src="proof.mjs"></script>
+</body></html>
