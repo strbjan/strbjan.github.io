@@ -1,0 +1,106 @@
+{
+  "id": "FA-FULL",
+  "version": "V1.0",
+  "input": {
+    "cost": 14750,
+    "external": true,
+    "data": true
+  },
+  "route": [
+    "fach",
+    "sec",
+    "privacy",
+    "budget"
+  ],
+  "status": "approved",
+  "nextRole": null,
+  "delivery": {
+    "key": "FA-FULL/outcome/v1",
+    "status": "delivered",
+    "attempts": 2
+  },
+  "audit": [
+    {
+      "sequence": 1,
+      "at": "2026-12-16T12:45:53.266Z",
+      "action": "submitted",
+      "actor": "requester"
+    },
+    {
+      "sequence": 2,
+      "at": "2026-12-16T12:45:53.266Z",
+      "action": "routed",
+      "actor": "system",
+      "ruleVersion": "V1.0",
+      "route": [
+        "fach",
+        "sec",
+        "privacy",
+        "budget"
+      ]
+    },
+    {
+      "sequence": 3,
+      "at": "2026-12-16T12:45:53.277Z",
+      "action": "decision",
+      "actor": "fach",
+      "outcome": "approved",
+      "reason": "Fiktives Prüfergebnis",
+      "decisionId": "D-01"
+    },
+    {
+      "sequence": 4,
+      "at": "2026-12-16T12:45:53.280Z",
+      "action": "decision",
+      "actor": "sec",
+      "outcome": "approved",
+      "reason": "Fiktives Prüfergebnis",
+      "decisionId": "D-02"
+    },
+    {
+      "sequence": 5,
+      "at": "2026-12-16T12:45:53.281Z",
+      "action": "decision",
+      "actor": "privacy",
+      "outcome": "approved",
+      "reason": "Fiktives Prüfergebnis",
+      "decisionId": "D-03"
+    },
+    {
+      "sequence": 6,
+      "at": "2026-12-16T12:45:53.282Z",
+      "action": "decision",
+      "actor": "budget",
+      "outcome": "approved",
+      "reason": "Fiktives Prüfergebnis",
+      "decisionId": "D-04"
+    },
+    {
+      "sequence": 7,
+      "at": "2026-12-16T12:45:53.282Z",
+      "action": "receipt_queued",
+      "actor": "system",
+      "key": "FA-FULL/outcome/v1"
+    },
+    {
+      "sequence": 8,
+      "at": "2026-12-16T12:45:53.283Z",
+      "action": "receipt_temporary_error",
+      "actor": "system",
+      "key": "FA-FULL/outcome/v1",
+      "attemptId": "V-01",
+      "attempt": 1,
+      "simulation": true
+    },
+    {
+      "sequence": 9,
+      "at": "2026-12-16T12:45:53.285Z",
+      "action": "receipt_delivered",
+      "actor": "system",
+      "key": "FA-FULL/outcome/v1",
+      "attemptId": "V-02",
+      "attempt": 2,
+      "simulation": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+OK: Vorschau verarbeitet alle Prüfregeln und gibt keine Eingabefelder aus
+OK: Acht parallele Einreichungen erzeugen eine Akte; abweichende Dublette wird abgewiesen
+OK: Falsche Reihenfolge und leere Begründung werden blockiert
+OK: Wiederholte Freigabe lässt Station unverändert; abweichende Kopie wird abgewiesen
+OK: Vier Entscheidungen führen zu einem Zustellauftrag
+OK: Zustellfehler und Retry verändern keine Freigabe und buchen erfolgreich nur einen Zustellabschluss
+OK: Ablehnung stoppt Folgeschritte und erzeugt keinen Zustellauftrag
+OK: Unbekannte Akte und ungültige Einreichungs-ID liefern klare Fehler
