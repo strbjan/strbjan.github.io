@@ -8,11 +8,11 @@ Ich entwickle Webanwendungen vom Interface bis zur Datenbank, mit Schwerpunkt **
 
 | Projekt | Was du ausprobieren kannst |
 | --- | --- |
+| [Vinylify](https://jnstbr.com/personal.html#vinylledger) | In Discover nach Genre, Land und Jahrzehnt stöbern; Sammlung, Pressungen und Preisvergleich im Projektporträt ansehen. |
 | [Framecheck](https://jnstbr.com/framecheck/) | Zwei Website-Stände oder eigene Screenshots vergleichen, Unterschiede anzeigen und einzelne Regionen prüfen. Eigene Bilder bleiben im Browser. |
 | [ApplyDesk](https://jnstbr.com/applydesk.html) | Aufbau eines Bewerbungsboards mit Stellenimport, Karte und Profilanalyse ansehen. Die öffentliche Projektseite verwendet Beispieldaten; das persönliche Board ist nicht öffentlich. |
 | [Linienlage Wien](https://jnstbr.com/linienlage.html) | Wiener Öffis auf der Karte erkunden und sehen, wie die App Live- und Fahrplandaten unterscheidet. |
 | [LabRelay](https://jnstbr.com/labrelay.html) | Einen verlorenen HTTP-Response nachspielen und vergleichen, wie sich eine erneute Zustellung mit und ohne Dublettenschutz auswirkt. |
-| [Vinylify](https://jnstbr.com/personal.html#vinylledger) | In Discover nach Genre, Land und Jahrzehnt stöbern; Sammlung, Pressungen und Preisvergleich im Projektporträt ansehen. |
 | [TraceGuard](https://jnstbr.com/traceguard/) | Einen simulierten Sicherheitsvorfall anhand von Ereignissen und Belegen untersuchen. Die Demo arbeitet ausschließlich mit synthetischen Daten. |
 
 Weitere Projekte: [Eigene Projekte](https://jnstbr.com/personal.html), [DEEP CUT](https://deepcut.jnstbr.com/) und [Tools](https://jnstbr.com/tools.html).
