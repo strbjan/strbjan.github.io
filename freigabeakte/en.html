@@ -1,7 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Approval Ledger · Workflow case study</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Approval Ledger · Workflow case study</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"></head>
 <body><header><div class="mark"><span>FA</span> Approval Ledger</div><nav class="head-links" aria-label="Navigation"><a href="../en.html">Portfolio</a><a href="./" lang="de">DE</a></nav></header>
-<main><section class="hero"><p class="kicker">WORKFLOW CASE STUDY</p><h1>Approval Ledger<span>.</span></h1><p>A request for an external service is routed through security, data protection and budget approval as needed. Each decision and notification attempt is recorded separately.</p><div class="small">Node-RED · Process design · QA · Synthetic data only</div></section>
-<section class="proof"><p class="kicker">EXECUTED WORKFLOW</p><h2>One request, up to four approvals.</h2><p>A local Node-RED workflow was exercised with 17 HTTP test cases. Eight parallel submissions created one record. When simulated delivery failed, the retry did not repeat approval.</p><div class="proof-grid"><article><h3>01 · Routing</h3><p>Independent checks for external services, personal data and a €10,000 budget threshold.</p></article><article><h3>02 · Decisions</h3><p>Required rationale, ordered stages and idempotent retries. A rejected request creates no notification task.</p></article><article><h3>03 · Delivery</h3><p>A separate task tracks retries without altering the approved decision. No real notifications are sent.</p></article></div>
+<main><section class="studio" data-studio aria-labelledby="studio-title">
+<div class="studio-intro"><div><div class="tag">Work sample 01 / Process design</div><h1 id="studio-title">What needs review before a tool goes live?</h1></div>
+<p>A fictional document portal needs approval. Change the request, act as the reviewers, and recover delivery without approving it twice.</p></div>
+<div class="desk">
+<div class="intake"><span class="tag">01 / Request</span><h2>Introduce a document portal</h2><p class="sub">Fictional case · Browser simulation</p>
+<fieldset aria-label="Request attributes">
+<label class="tog"><input id="studio-external" type="checkbox" checked>External supplier</label>
+<label class="tog"><input id="studio-personal" type="checkbox" checked>Personal data</label>
+<label for="studio-cost">Budget in euro</label><input id="studio-cost" type="number" value="14750" min="0" max="10000000" step="1" required aria-describedby="studio-threshold"><small id="studio-threshold" class="threshold">Budget approval from €10,000</small>
+</fieldset>
+<div class="mobile-route" aria-live="polite"></div><div class="taskbar"><button class="cta" id="studio-go" type="button" disabled>Submit request</button><button type="button" id="studio-reject" hidden>Reject</button><button type="button" id="studio-reset" hidden>Start over</button></div>
+<div class="links"><a href="#run-title">View the recorded Node-RED run</a></div>
+</div>
+<div class="flow-view"><div class="flow-head"><span class="tag">02 / Review path</span><span class="badge">Draft</span></div>
+<ol class="nodes" aria-label="Review steps"></ol>
+<div class="decision" id="studio-message" role="status">The review path changes as you change the input.</div>
+</div></div>
+<details class="ledger"><summary>Decision log (<span class="event-count">0</span>)</summary>
+<p class="empty-log">No events yet. Submit the request to start.</p><ol class="event-list"></ol></details>
+<noscript><p>The exercise requires JavaScript. You can still download the test log.</p></noscript>
+</section>
+<section class="proof"><p class="kicker">EXECUTED WORKFLOW</p><h2 id="run-title">One request, up to four approvals.</h2><p>A local Node-RED workflow was exercised with 17 HTTP test cases. Eight parallel submissions created one record. When simulated delivery failed, the retry did not repeat approval.</p><div class="proof-grid"><article><h3>01 · Routing</h3><p>Independent checks for external services, personal data and a €10,000 budget threshold.</p></article><article><h3>02 · Decisions</h3><p>Required rationale, ordered stages and idempotent retries. A rejected request creates no notification task.</p></article><article><h3>03 · Delivery</h3><p>A separate task tracks retries without altering the approved decision. No real notifications are sent.</p></article></div>
 <div class="proof-actions"><button type="button" class="primary" id="show-run" aria-controls="recorded-run" aria-expanded="false">Show recorded test run</button><a href="NACHWEIS-AKTE-FA-FULL.json" download>Execution log (JSON)</a><a href="freigabeakte-workflow.flow.json" download>Node-RED workflow</a><a href="./">Interactive simulation (German)</a><a href="WORKFLOW.md">Run locally</a></div><p id="run-status" role="status"></p><ol id="recorded-run" class="run-strip" hidden></ol></section>
 <section class="proof"><h2>Scope and limitations</h2><p>The public walkthrough is a browser simulation. The actual workflow ran on a local machine with synthetic data, simulated roles and in-memory state. The Power Automate port is a design, not an executed Microsoft workflow.</p></section>
-</main><script type="module" src="proof.mjs"></script></body></html>
+</main><script type="module" src="proof.mjs"></script><script type="module" src="studio.mjs"></script></body></html>
