@@ -36,6 +36,8 @@ python tools/capture.py --chromium /path/to/chromium --refs-prefix /path/to/expo
 python tools/annotate.py
 ```
 
+The production build includes a small audience-measurement script referenced from the portfolio root (`/site-analytics.js`). It reports only the fixed Framecheck view name, a coarse device class, and a coarse source category; no screenshot, image metadata, saved review, file name, URL or tracking identifier is reported. DNT/GPC opts out. Local development is excluded. The build post-step adds the common disclosure and script to the generated HTML, without bundling or changing React code. Use the same portfolio-root script and CSS when publishing a new build.
+
 The public version is a browser app. It does not host browser capture jobs, sync reviews across devices, or offer a desktop installer.
 
 In **Diff**, drag **Reveal changes** to wipe between the new screenshot and the pixel mask. Use the arrow keys to adjust, Home to show only After, or End to show the full mask. The wipe only changes what you see; review metrics and exports still cover the whole comparison.
