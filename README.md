@@ -17,6 +17,10 @@ Ich entwickle Webanwendungen vom Interface bis zur Datenbank, mit Schwerpunkt **
 
 Weitere Projekte: [Eigene Projekte](https://jnstbr.com/personal.html), [DEEP CUT](https://deepcut.jnstbr.com/) und [Tools](https://jnstbr.com/tools.html).
 
+## Reichweitenmessung
+
+Auf dem veröffentlichten Portfolio werden Seitenaufrufe und nur grobe Kategorien für Geräteklasse und Herkunft zentral gezählt. Der Messaufruf enthält keine Tracking-Cookies, Kennungen, URLs, Aktivitäten, Formulareingaben, Dateien oder Screenshots. DNT/GPC wird respektiert. Er ist nicht für eindeutige Besucherzahlen geeignet; jeder neu geöffnete Seitenaufruf ist ein Zählereignis, soweit die Anfrage ankommt. Ein getrennt abgefragter, bereits bestehender Vinylify-Login blendet den privaten Admin-Link ausschließlich für den bestätigten Owner ein. Lokale Builds und unbekannte URLs erfassen keine Messwerte.
+
 ## Lokal starten
 
 Die Portfolio-Seiten bestehen aus statischem HTML, CSS und JavaScript. Starte im Repo-Ordner einen lokalen Webserver:
