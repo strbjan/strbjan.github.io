@@ -212,3 +212,28 @@ input[type=checkbox] {width:18px;height:18px;accent-color:var(--amber);flex:none
 .handoff-grid dd {margin:3px 0 0;font-size:.86rem;line-height:1.45;color:#edf2f2;overflow-wrap:anywhere}
 @media(max-width:760px){.handoff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.handoff-grid{grid-template-columns:1fr}}
+
+
+/* Optional evidence comparison: readable without relying on colour. */
+.case-compare {margin-top:12px;border:1px solid #485356;border-radius:10px;background:#1a2224;overflow:hidden}
+.case-compare summary {cursor:pointer;min-height:54px;padding:13px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;list-style:none}
+.case-compare summary::-webkit-details-marker{display:none}
+.case-compare summary::after {content:"+";font:700 1.15rem ui-monospace,monospace;color:var(--amber)}
+.case-compare[open] summary::after{content:"−"}
+.case-compare summary .eyebrow{display:block;color:var(--amber);font-size:.64rem}
+.case-compare summary strong{font-size:.95rem;display:block;margin-top:3px}
+.compare-toggle-hint{margin-left:auto;color:var(--muted);font-size:.76rem}
+.compare-body{padding:0 18px 14px;border-top:1px solid #414a4c}
+.compare-body p{font-size:.84rem;color:var(--muted);margin:10px 0}
+.compare-table-wrap{overflow-x:auto;max-width:100%;border:1px solid #405156;border-radius:5px}
+.compare-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.81rem}
+.compare-table caption{text-align:left;padding:9px 10px;background:#172024;color:#e5c4a8;font-weight:650}
+.compare-table th,.compare-table td{padding:10px;border-top:1px solid #405156;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.compare-table thead th{background:#242d2f;font-size:.8rem}
+.compare-table small{display:block;font-size:.7rem;color:var(--muted);margin-top:4px}
+.compare-table tbody td[data-match=true] {background:#253832;color:#d9f6e3}
+.compare-table tbody td[data-match=false]{background:#372c23;color:#ffddbe}
+.compare-table td[data-match=true] small{color:#bde1c5}
+.compare-table td[data-match=false] small{color:#ffcca7}
+.compare-caveat{border-left:2px solid #e8a77b;padding-left:9px}
+@media(max-width:660px){.case-compare summary{padding:11px 12px}.compare-toggle-hint{display:none}.compare-body{padding:0 10px 10px}.compare-table th,.compare-table td{padding:7px 5px;font-size:.71rem}.compare-table th:first-child{width:21%}.compare-table small{font-size:.65rem}}
