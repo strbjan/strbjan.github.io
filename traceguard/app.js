@@ -96,6 +96,37 @@
     proof.append(facts);
   }
 
+  function renderComparison() {
+    const target = $("compare-table");
+    const exports = events.filter(e => e.kind === "export");
+    const table = el("table",undefined,"compare-table");
+    const caption = el("caption","Vergleich mit Anmeldung "+signIn.id+" · "+signIn.time+" UTC");
+    const head = el("thead"), headings=el("tr");
+    for (const [label, event] of [["Merkmal",null],["Anmeldung",signIn],...exports.map(e=>["Export",e])]) {
+      const cell=el("th",label);cell.scope="col";
+      if(event) cell.append(el("small",event.id+" · "+event.time+" UTC"));
+      headings.append(cell);
+    }
+    head.append(headings);
+    const body=el("tbody");
+    for(const [label,key] of proofFields){
+      const row=el("tr"), name=el("th",label);name.scope="row";row.append(name);
+      row.append(el("td",signIn[key]));
+      for(const event of exports) {
+        const match=same(event,key), cell=el("td",event[key]??"Nicht belegt");
+        cell.dataset.match=event[key] ? String(match):"unknown";
+        cell.append(el("small",event[key] ? match?"Gleich":"Anders":"Unbekannt"));
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    const filesRow=el("tr"), filesLabel=el("th","Dateien");
+    filesLabel.scope="row";filesRow.append(filesLabel,el("td","–"));
+    for(const event of exports) filesRow.append(el("td",String(event.files)));
+    body.append(filesRow);
+    table.append(caption,head,body);target.replaceChildren(table);
+  }
+
   function chooseDecision(event) {
     const proved = proofFields.every(([,key]) => same(event,key));
     const result = $("decision-result");
@@ -301,8 +332,9 @@
     for (const button of document.querySelectorAll("[data-decision]")) button.setAttribute("aria-pressed","false");
     $("decision-result").textContent="";
     delete $("decision-result").dataset.result;
-    decision=null;renderHandoff();
+    decision=null;renderHandoff();$("compare-evidence").open=false;
     updateChecks();refresh();$("status").textContent="Demo-Fall zurückgesetzt.";
   });
-  buildScope();populateRules();refresh();updateChecks();renderHandoff();
+  buildScope();populateRules();refresh();updateChecks();renderHandoff();renderComparison();
 })();
+
