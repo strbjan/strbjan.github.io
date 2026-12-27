@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="dark">
   <title>TraceGuard · Incident Workbench</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=handoff1">
+  <link rel="stylesheet" href="style.css?v=compare1">
   <link rel="stylesheet" href="../reactive-pointer.css?v=7">
   <script defer src="../reactive-pointer.js?v=6"></script>
-  <script defer src="app.js?v=handoff1"></script>
+  <script defer src="app.js?v=compare1"></script>
   <link rel="stylesheet" href="../portfolio-tech-badges.css?v=1">
 <link rel="stylesheet" href="/site-analytics.css?v=1">
 <script defer src="/site-analytics.js?v=1"></script>
@@ -49,6 +49,14 @@
           <a class="scope-jump" href="#evidence">Alle Belege und Bericht <span aria-hidden="true">↓</span></a>
         </aside>
       </div>
+      <details class="case-compare" id="compare-evidence">
+        <summary><span><span class="eyebrow">01B / BELEGVERGLEICH</span><strong>Exporte nebeneinander prüfen</strong></span><span class="compare-toggle-hint">Konto · Gerät · Sitzung</span></summary>
+        <div class="compare-body" id="compare-body">
+          <p>Vergleiche die belegten Demo-Kennungen mit der auffälligen Anmeldung. Zeitliche Nähe allein reicht nicht aus.</p>
+          <div class="compare-table-wrap" id="compare-table"></div>
+          <p class="compare-caveat">Eine Übereinstimmung ordnet den Export einer Sitzung zu. Sie beweist keinen Missbrauch.</p>
+        </div>
+      </details>
       <section class="case-decision" aria-labelledby="decision-title">
         <div class="decision-copy">
           <p class="eyebrow">02 / EINORDNEN</p>
@@ -118,3 +126,4 @@
 <p class="jnstbr-analytics-info">Reichweitenmessung: Seitenaufrufe, Geräteklasse und Herkunftskategorie werden zentral als Summen ausgewertet. Für die Messung werden keine Tracking-Cookies, Kennungen oder URLs übertragen; Do Not Track und Global Privacy Control werden respektiert.</p>
 </body>
 </html>
+
